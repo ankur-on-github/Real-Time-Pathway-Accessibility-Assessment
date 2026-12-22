@@ -87,7 +87,16 @@ def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0) -> A
             lo = mid + 1
         else:
             hi = mid
-    tight = min(best, key=lambda p: observed[p]) if best else None
+    # Several points can share the minimum clearance (e.g. a straight
+    # route along a wall). Prefer a measured obstacle row over the gate.
+    contacts = (grid == BLOCKED).sum(axis=1)
+
+    def tightness(point):
+        r = point[0]
+        row = min(r // 2, len(grid)-1)
+        return observed[point], -int(contacts[row]), abs(r-len(grid))
+
+    tight = min(best, key=tightness) if best else None
     widest = float(observed[tight]) if tight is not None else 0.0
     status = "blocked"
     if widest >= required:

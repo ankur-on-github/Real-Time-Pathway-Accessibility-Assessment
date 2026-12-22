@@ -1,4 +1,4 @@
-"""M6 fixed-camera mapping and simulated scene inspection."""
+"""Map and visualise fixed-camera route assessments."""
 
 import argparse
 import csv
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image
 
 from calibrate import Calibration, RESULTS, read_image
 from src.gap_estimation import sections
@@ -16,7 +16,8 @@ from src.path_assessment import assess
 from src.obstacle_detection import ground_map
 from src.occupancy_grid import BLOCKED, UNKNOWN
 
-COLOURS = np.array([(207, 238, 226), (39, 64, 84), (248, 185, 83)], np.uint8)
+from src.visualization import COLOURS, PANEL_SIZE, render
+
 SCENES = ("Empty", "Edge box", "Centre box", "Hidden patch", "Shadow")
 
 
@@ -60,35 +61,6 @@ def assess_map(grid, cell, width, margin):
                 bottleneck_xy_cm=xy(result.bottleneck) if result.bottleneck else None)
 
 
-def panel(frame, detail, grid, name, cell, row, decision):
-    paper = Image.new("RGB", (900, 400), "#ffffff")
-    draw = ImageDraw.Draw(paper)
-
-    def label(x, y, text, size=16):
-        draw.text((x,y), text, font=ImageFont.load_default(size=size), fill="#173246")
-
-    label(16, 10, name, 21)
-    label(16, 45, "Camera")
-    label(414, 45, "Ground evidence")
-    label(628, 45, f"Grid   /   {cell:g} cm cells")
-    for x, im, limit in [(16, Image.fromarray(frame), 370),
-                         (414, Image.fromarray(COLOURS[detail]), 180),
-                         (628, Image.fromarray(COLOURS[grid]), 180)]:
-        thumb = ImageOps.contain(im, (limit, 222), Image.Resampling.NEAREST)
-        paper.paste(thumb, (x, 74))
-        if x == 628:
-            y = 74 + int((row["row"]+.5)*thumb.height/len(grid))
-            draw.line((x-7,y,x+thumb.width+7,y), fill="#cf3e41", width=2)
-            label(x+thumb.width+12, y-10, f"{row['start_cm']:g} cm")
-    gaps = " + ".join(f"{v:g}" for v in row["widths_cm"]) or "0"
-    label(16, 306, f"Red section    |    Gaps {gaps[:40]} cm    |    Largest {row['largest_cm']:g} cm    |    Total {row['total_cm']:g} cm")
-    label(16, 332, "Green = observed free     Dark = contact or boundary     Amber = unknown     Entrance at top of maps", 15)
-    label(16, 360, f"{decision['status'].upper()}    /    Required {decision['required_cm']:g} cm"
-          f"    /    Widest confirmed route {decision['widest_confirmed_cm']:.1f} cm"
-          f"    /    Minimum row total {decision['min_row_total_cm']:g} cm", 17)
-    return paper
-
-
 def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
         width=70, margin=10, summary=None):
     grid, detail = ground_map(frame, ref, setup, cell, visible=visible, pathway=pathway)
@@ -98,11 +70,13 @@ def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
     row = min(contact_rows or rows, key=lambda r: r["largest_cm"])
     decision = assess_map(grid, cell, width, margin)
     decision.update(scene=name, setup_id=setup.setup_id, field_validated=False)
-    preview = panel(frame, detail, grid, name, cell, row, decision)
+    camera, overhead, preview = render(frame, grid, setup, row, decision)
     folder.mkdir(parents=True)
     np.save(folder/"grid.npy", grid)
-    Image.fromarray(COLOURS[detail]).save(folder/"evidence.png")
-    Image.fromarray(COLOURS[grid]).save(folder/"grid.png")
+    Image.fromarray(np.asarray(COLOURS, np.uint8)[detail]).save(folder/"evidence.png")
+    Image.fromarray(np.asarray(COLOURS, np.uint8)[grid]).save(folder/"grid.png")
+    camera.save(folder/"camera-overlay.png")
+    overhead.save(folder/"overhead-overlay.png")
     preview.save(folder/"comparison.png")
     setup.save(folder/"setup.json")
     report = dict(cm_per_cell=cell, shape=list(grid.shape), preview_row=row["row"],
@@ -120,14 +94,15 @@ def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
 
 def example(folder, width=70, margin=10):
     summary = []
-    sheet = Image.new("RGB", (900, 408*len(SCENES)), "#d9e2e8")
+    stride = PANEL_SIZE[1]+8
+    sheet = Image.new("RGB", (PANEL_SIZE[0], stride*len(SCENES)), "#d9e2e8")
     for i, scene in enumerate(SCENES):
         frame, ref, setup, visible = fixture(scene)
         for cell in (5, 1):
             view = run(frame, ref, setup, folder/f"{i}-{cell}cm", scene, cell, visible,
                        width=width, margin=margin, summary=summary)
             if cell == 5:
-                sheet.paste(view, (0, 408*i))
+                sheet.paste(view, (0, stride*i))
     with (folder/"summary.csv").open("w", newline="", encoding="utf8") as output:
         writer = csv.DictWriter(output, fieldnames=list(summary[0]))
         writer.writeheader()

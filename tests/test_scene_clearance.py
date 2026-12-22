@@ -6,6 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from PIL import Image, ImageColor
+
+from src.visualization import MARKER, ROUTE
 from map_ground import SCENES, assess_map, example, fixture, ground_map
 
 
@@ -32,7 +35,24 @@ class SceneClearanceTests(unittest.TestCase):
                         row, = [r for r in summary if r["scene"] == scene
                                 and int(r["cm_per_cell"]) == scale]
                         self.assertEqual(row["status"], data["status"])
+                        self.assertTrue(data["reason"])
                         route = data["route_xy_cm"]
+                        self.assertEqual(len(route), len(data["route_camera_px"]))
+                        for filename in ("camera-overlay.png", "overhead-overlay.png"):
+                            with Image.open(folder/filename) as im:
+                                palette = {rgb for _, rgb in im.getcolors(im.width * im.height)}
+                                for colour in (MARKER, ROUTE):
+                                    self.assertEqual(ImageColor.getrgb(colour) in palette, bool(route))
+                                if route:
+                                    if filename == "camera-overlay.png":
+                                        x, y = data["bottleneck_camera_px"]
+                                    else:
+                                        a, b = data["bottleneck_xy_cm"]
+                                        x, y = a*(im.width-1)/180, b*(im.height-1)/300
+                                    self.assertEqual(im.getpixel((round(x), round(y))),
+                                                     ImageColor.getrgb(MARKER))
+                                else:
+                                    self.assertIsNone(data["bottleneck_camera_px"])
                         if data["status"] == "passable":
                             self.assertEqual(route[0][1], 0)
                             self.assertEqual(route[-1][1], 300)
