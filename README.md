@@ -12,7 +12,7 @@ Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline 
 
 [Read the development report](docs/development-report.md) · Physical trials remain pending.
 
-[Dataset and AI workflow](docs/datasets.md) · Optional GPU experiment
+[Dataset and AI workflow](docs/datasets.md) · Double-click **Open AI Image or Video.cmd** with the local trained checkpoint to inspect predicted free space and obstacle regions. This tool does not measure distances.
 
 ## Overview
 

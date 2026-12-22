@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -79,11 +80,31 @@ def process(predictor, folder, image=None, video=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--pick", action="store_true", help="Choose a local image or video")
     group.add_argument("--image", type=Path)
     group.add_argument("--video", type=Path)
     parser.add_argument("--model", type=Path, default=DATA/"model"/"best.pt")
     args = parser.parse_args()
+    if not args.model.is_file():
+        parser.error("Checkpoint missing. See docs/datasets.md to train or supply --model.")
+    if args.pick:
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        selected = filedialog.askopenfilename(title="Select a photo or recording",
+                     filetypes=[("Photos and videos", "*.jpg *.jpeg *.png *.webp *.bmp *.mp4 *.mov *.avi *.mkv")])
+        root.destroy()
+        if not selected:
+            raise SystemExit(0)
+        path = Path(selected)
+        if path.suffix.lower() in {".mp4", ".mov", ".avi", ".mkv"}:
+            args.video = path
+        else:
+            args.image = path
     from src.predictor import Predictor
     model = Predictor(args.model)
     output = RESULTS/datetime.now().strftime("segment-%Y%m%d-%H%M%S-%f")
     print(process(model, output, args.image, args.video), output)
+    if args.pick and os.name == "nt":
+        os.startfile(output/("overlay.png" if args.image else "overlay.mp4"))
