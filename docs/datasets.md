@@ -20,3 +20,9 @@ Run `python prepare.py`. It checks the official image lists against metadata and
 | Training | 696 | 21 | 43.33% | 8.80% | 451 |
 | Validation | 155 | 5 | 54.00% | 2.49% | 95 |
 | Test | 143 | 4 | 36.00% | 6.89% | 74 |
+
+## M11.3 · Baseline and selection
+
+Run `python learn.py baseline`. At each pixel, predict a label if at least half of training images have it at that location. This tests how much can be inferred from composition alone. Validation IoU was 0.6144 for floor and zero for box regions. No box pixels were predicted, so precision is undefined.
+
+The learned model fine-tunes a torchvision ResNet-18 with ImageNet weights. It combines four feature scales and predicts two independent probability maps. The fixed threshold is 0.5 for each channel. Select the checkpoint with highest mean of the two validation IoUs over 15 epochs before testing. Scores pool pixel counts across frames. They do not measure wheelchair passability.
