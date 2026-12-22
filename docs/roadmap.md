@@ -42,7 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
-| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.2 next | M7, M8 | In progress |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.3 next | M7, M8 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -130,7 +130,7 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 Keep M5.2 deferred. This phase evaluates image segmentation independently of metric accuracy. Keep raw images, annotations, private outputs and weights outside Git. Preserve source video splits. Select models on validation data and reserve the test set for the frozen model.
 
 - [ ] **M11.1** Download and verify Mobile Path Passability and check the matching Seoul images and measurements.
-- [ ] **M11.2** Convert annotations to aligned targets and audit splits and class coverage.
+- [x] **M11.2** Convert annotations to aligned targets and audit splits and class coverage.
 - [ ] **M11.3** Select a segmentation model and evaluate a reproducible baseline.
 - [ ] **M11.4** Train on the GPU and save checkpoints with configuration and validation results.
 - [ ] **M11.5** Evaluate the selected checkpoint on held-out images with IoU, precision, recall and F1.
@@ -212,5 +212,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M10.3 draft | [Development report](development-report.md) documents provenance, methods, results and limitations. | M10.4 · Reproduce the development artifacts and check the prototype package. |
 | 22 Dec 2026 | M10.4 prototype | Clean review passed 66 tests. Regenerated the synthetic observations and charts, decoded all 140 walkthrough frames and checked local links. | Retest with a stationary setup. M5.2 deferred. |
 | 22 Dec 2026 | M11.1 | All mobile checksums verified. Seoul CSV and protocol verified, imagery pending. | M11.2 |
+| 22 Dec 2026 | M11.2 | 994 frames decoded with separate free-space polygons and obstacle regions. 21/5/4 videos. | M11.3 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

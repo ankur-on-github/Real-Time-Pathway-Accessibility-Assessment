@@ -10,3 +10,13 @@ Run from the repository root in an environment with CUDA-enabled PyTorch and tor
 The mobile annotations distinguish visible free-space polygons from rectangular obstacle regions. Seoul contains field attributes on a different collection. Never merge its width labels into the mobile masks. Use Seoul separately once the imagery is paired. The 514 listed measurements range from 0.92 to 10.15 m. None is below the 90 cm example requirement. The local scale check remains pending.
 
 All 1,011 mobile files passed checksum verification, including 994 JPEGs. The Seoul CSV and protocol ZIP passed their published MD5 checks. Image downloads are tracked separately.
+
+## M11.2 · Prepare targets
+
+Run `python prepare.py`. It checks the official image lists against metadata and COCO IDs, checks every decoded size and annotation count, and rejects overlap by source video. It writes RGB and two independent binary channels at 160 × 288 pixels in `datasets/prepared`. Obstacle box regions can overlap floor polygons. They include background pixels and should never be read as exact obstacle outlines.
+
+| Split | Frames | Videos | Floor pixels | Box pixels | Frames with boxes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 696 | 21 | 43.33% | 8.80% | 451 |
+| Validation | 155 | 5 | 54.00% | 2.49% | 95 |
+| Test | 143 | 4 | 36.00% | 6.89% | 74 |
