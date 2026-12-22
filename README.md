@@ -6,14 +6,29 @@ Ankur Yadav and Rishav Kumar
 
 ## Overview
 
-Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The current prototype estimates the width of openings in a single photo. It cannot yet tell whether a wheelchair can travel the whole route.
+Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype estimates opening widths from photos and checks continuous routes on separate, measured example grids. It cannot yet check a complete route directly from a photograph.
 
 ## Team progress
 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** Measure real gaps with a tape, compare those measurements with the estimates and test two layouts with the same total free space. Then add adjustable wheelchair width and side clearance, and check whether a continuous route exists around the obstacles.
+- **What comes next.** Calibrate a fixed camera over a level test area. Compare the projected obstacle footprints with measured positions, and preserve hidden areas as unknown before running the route check.
+
+## Try the wheelchair route demo
+
+Double-click **Open Route Demo.cmd** in the configured Windows project, or run `python route_demo.py` with NumPy, OpenCV and Tkinter installed. The demo works offline without a depth model. Keep the example width of 70 cm and 10 cm on each side to test a 90 cm requirement. These are adjustable examples.
+
+Choose a layout or draw obstacles and hidden cells. Each square represents 10 cm on level ground. The minimum row total adds separate gaps together. The route check instead searches from the top to the bottom while preserving clearance around the whole circular footprint.
+
+| Layout | Minimum row total | Result for 90 cm |
+| --- | ---: | --- |
+| Obstacle at edge | 120 cm | Passable |
+| Obstacle in centre | 120 cm | Blocked |
+| Staggered obstacles | 100 cm | Blocked |
+| Hidden ground | 60 cm visible | Uncertain |
+
+The demo works with known dimensions. A real wheelchair also has length, turning limits and surface constraints. Never use the demo as a safety decision.
 
 For example, a 90 cm clearance requirement could fit through a single 120 cm opening. Two separate 60 cm openings would be too narrow. Even the wider opening only tells us about one section of the path.
 
@@ -45,7 +60,7 @@ Aim straight down the path with both obstacles visible from the middle to three 
 
 The detector looks for a 7% depth change over approximately 1% of the image width, at least 50 pixels between edges and 5% contrast inside the gap. Amber indicates a detection in only two consecutive bands or an edge depth difference over 25%. These are heuristic thresholds. Check the overlay even for unflagged results. A candidate can reflect open ground, shadows or perspective instead of two object boundaries. No detection means insufficient evidence. The tool cannot certify a wheelchair route. Check known widths with a tape measure before drawing conclusions.
 
-The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. Live video, continuous route assessment and field validation remain pending.
+The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. Live video, photo-to-grid integration and field validation remain pending.
 
 ## Try a manual measurement
 

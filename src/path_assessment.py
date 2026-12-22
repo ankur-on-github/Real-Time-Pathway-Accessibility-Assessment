@@ -1,16 +1,106 @@
-"""Check connectivity between the entrance and exit under a width constraint."""
+"""Clearance-aware route search on a measured rectangular ground grid."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from collections import deque
+from dataclasses import dataclass
+from math import isfinite
+from typing import Literal
 
-if TYPE_CHECKING:
-    from numpy import ndarray
+from .occupancy_grid import BLOCKED, FREE, UNKNOWN
+
+# Coordinates are in cells from the top-left corner, including half steps.
+Point = tuple[float, float]
 
 
-def find_route(
-    grid: ndarray, cm_per_cell: float, clearance_cm: float
-) -> list[tuple[int, int]] | None:
-    """Check connectivity between the entrance and exit under a width constraint."""
-    # TODO: Apply boundary and obstacle margins before breadth-first search.
-    raise NotImplementedError("path_assessment is a planned stage.")
+@dataclass(frozen=True)
+class Assessment:
+    status: Literal["passable", "blocked", "uncertain"]
+    required_cm: float
+    route: tuple[Point, ...]
+    bottleneck: Point | None
+    widest_cm: float
+    total_free_cm: float
+
+
+def _diameters(blocked, scale):
+    """Available disc diameters at corners, midpoints and cell centres."""
+    import cv2
+    import numpy as np
+
+    h, w = blocked.shape
+    surface = np.ones((2*h+1, 2*w+1), np.uint8)
+    # Every occupied square includes its edges. This avoids rounding a
+    # 120 cm corridor down to 110 cm when its centre lies between cells.
+    for i in range(3):
+        for j in range(3):
+            surface[i:i+2*h:2, j:j+2*w:2][blocked] = 0
+    surface[:, [0, -1]] = 0
+    # Twice the distance times the half-cell pitch gives the diameter.
+    return cv2.distanceTransform(surface, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) * scale
+
+
+def _search(diameters, required):
+    """Find a four-connected path from any entrance to any exit point."""
+    allowed = (diameters >= required) & (diameters > 0)
+    h, w = allowed.shape
+    queue = deque((0, c) for c in range(w) if allowed[0, c])
+    parent = dict.fromkeys(queue)
+    while queue:
+        r, c = queue.popleft()
+        if r == h-1:
+            end = (r, c)
+            path = []
+            while end is not None:
+                path.append(end)
+                end = parent[end]
+            return path[::-1]
+        for i, j in ((r+1, c), (r, c-1), (r, c+1), (r-1, c)):
+            if (0 <= i < h and 0 <= j < w and allowed[i, j]
+                    and (i, j) not in parent):
+                parent[i, j] = (r, c)
+                queue.append((i, j))
+    return []
+
+
+def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0) -> Assessment:
+    """Search for the widest observed passage. Margin applies on each side."""
+    import numpy as np
+
+    grid = np.asarray(grid)
+    if (grid.ndim != 2 or not grid.size
+            or not np.isin(grid, [FREE, BLOCKED, UNKNOWN]).all()):
+        raise ValueError("Use a nonempty 2D grid with free, blocked or unknown cells.")
+    required = width_cm + 2 * margin_cm
+    if (not all(map(isfinite, (cm_per_cell, width_cm, margin_cm, required)))
+            or min(cm_per_cell, width_cm) <= 0 or margin_cm < 0):
+        raise ValueError("Use positive scale and width and a nonnegative margin.")
+
+    observed = _diameters(grid != FREE, cm_per_cell)
+    options = np.unique(observed[observed > 0])
+    lo, hi, best = 0, len(options), []
+    while lo < hi:
+        mid = (lo + hi) // 2
+        path = _search(observed, options[mid])
+        if path:
+            best = path
+            lo = mid + 1
+        else:
+            hi = mid
+    tight = min(best, key=lambda p: observed[p]) if best else None
+    widest = float(observed[tight]) if tight is not None else 0.0
+    status = "blocked"
+    if widest >= required:
+        status = "passable"
+    elif (grid == UNKNOWN).any() and _search(_diameters(grid == BLOCKED, cm_per_cell), required):
+        status = "uncertain"
+
+    route = tuple((r/2, c/2) for r, c in best) if status == "passable" else ()
+    bottleneck = (tight[0]/2, tight[1]/2) if route else None
+    total = int((grid == FREE).sum(axis=1).min()) * cm_per_cell
+    return Assessment(status, required, route, bottleneck, widest, total)
+
+
+def find_route(grid, cm_per_cell: float, clearance_cm: float) -> list[Point] | None:
+    """Return a confirmed route in grid units, or None if none is confirmed."""
+    return list(assess(grid, cm_per_cell, clearance_cm).route) or None

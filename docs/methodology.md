@@ -14,6 +14,8 @@ Measure contiguous runs of free cells across each row. Multiply each run length 
 
 ## Continuous passage
 
+The route demo implements this model for rectangular test layouts. The search considers centres at cell corners, edge midpoints and cell centres. It measures distance to the nearest blocked square or side boundary using a Euclidean distance transform. The entrance and exit are open across the full width. The largest feasible diameter is found by binary search over the available diameters. Equality counts as a fit. A coarse grid can miss a path that would work with finer sampling. The width reported for uncertain layouts counts only observed free ground.
+
 Model a moving object as a disc of diameter equal to the requested clearance. For each candidate centre, measure distance to the closest blocked footprint or lateral boundary. Treat entry and exit as open gates. Account for cell size when converting distances to usable margins.
 
 1. Keep centres with at least half the requested width available in every direction. Exclude unknown cells from the usable footprint.
