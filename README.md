@@ -8,7 +8,27 @@ Ankur Yadav and Rishav Kumar
 
 Can an object of a given width travel from one end of a pathway to the other? We plan to use a single fixed camera to estimate the widest continuous route, locate its narrowest point and show how the route changes as obstacles move.
 
-**Current status** — A manual photo tool measures ground distances from marked points. Automatic obstacle detection, continuous route assessment, live video and field validation are pending.
+## Estimate openings in a photograph
+
+On the configured Windows computer, double-click **Open Photo Tool.cmd**, choose a JPEG, PNG or WebP, and wait for the numbered overlay. Toggle **Show depth map** to inspect what the model saw. Each run saves an annotated photo, a depth visualisation and a JSON report under a new local `results/photo-…` directory. Keep these files private if the scene contains people.
+
+For a fresh installation, use Python with Tkinter and a virtual environment. Run these commands in the repository root.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-depth.txt
+.\.venv\Scripts\python.exe photo_gaps.py
+```
+
+For batch processing, append one or more image paths to the last command. The model loader uses a local DepthPro snapshot inside the virtual environment when present. Otherwise it downloads [Apple Depth Pro](https://huggingface.co/apple/DepthPro-hf/tree/de816c8ce7168afcb231f96d501d72b869d0beda) on first use (about 1.9 GB). Inference runs locally on CPU or a supported CUDA installation. No photo upload to a server is required.
+
+### Interpreting the numbers
+
+Aim straight down the path with both obstacles visible from the middle to three quarters of the way down the photo. The original WalkSafe percentile detector remains available in the depth baseline below. The photo tool instead pairs a depth increase with a depth decrease across six horizontal bands. It discards spans touching the frame and estimates lateral width as pixel span times nearer boundary depth divided by the model's estimated focal length in pixels. This projects both endpoints onto a common plane. Only compare edges at approximately the same distance from the camera.
+
+The detector looks for a 7% depth change over approximately 1% of the image width, at least 50 pixels between edges and 5% contrast inside the gap. Amber indicates a detection in only two consecutive bands or an edge depth difference over 25%. These are heuristic thresholds. Check the overlay even for unflagged results. A candidate can reflect open ground, shadows or perspective instead of two object boundaries. No detection means insufficient evidence. The tool cannot certify a wheelchair route. Check known widths with a tape measure before drawing conclusions.
+
+The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. Live video, continuous route assessment and field validation remain pending.
 
 ## Try a manual measurement
 
@@ -24,7 +44,7 @@ The demo uses synthetic geometry. The tests in `python -m unittest discover` che
 
 ## WalkSafe depth baseline
 
-The manual tool uses independent geometry. A separate comparison tool uses [WalkSafe by shahalam22](https://github.com/shahalam22/WalkSafe/tree/5c33a15e34af270545024089b1b73beee2c22cb1). The file `src/walksafe/gaps.py` comes from upstream `pipeline/gaps.py` with only the configuration import changed to a relative import. The three required settings in `src/walksafe/__init__.py` come from upstream `config.py`. The authorisation reported by the project team does not establish a general licence for downstream users.
+The manual tool uses independent geometry. A separate comparison tool uses [WalkSafe by shahalam22](https://github.com/shahalam22/WalkSafe/tree/5c33a15e34af270545024089b1b73beee2c22cb1). The file `src/walksafe/gaps.py` comes from upstream `pipeline/gaps.py` with only the configuration import changed to a relative import. The gap and colour settings in `src/walksafe/__init__.py` come from upstream `config.py`. The authorisation reported by the project team does not establish a general licence for downstream users.
 
 From the repository root in PowerShell, use the project virtual environment with NumPy installed.
 
@@ -86,6 +106,7 @@ Python provides the application and search logic. OpenCV and NumPy are planned f
 
 ```text
 main.py              Starter entry point
+photo_gaps.py        Automatic photo analysis and local image picker
 measure.py           Manual PNG measurement and synthetic demo
 config/settings.py   Example clearance in centimetres
 src/                 Calibration, perspective transform, obstacle detection,
@@ -111,7 +132,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python main.py` after cloning. The starter uses only the standard library. For later vision work, install the dependencies inside the environment with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` on Windows or `.venv/bin/python -m pip install -r requirements.txt` on macOS or Linux.
+On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python main.py` after cloning. The starter uses only the standard library. The photo tool also needs the dependencies in requirements-depth.txt. For later vision work, install the dependencies inside the environment with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` on Windows or `.venv/bin/python -m pip install -r requirements.txt` on macOS or Linux.
 
 ### Expected starter output
 
