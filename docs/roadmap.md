@@ -6,7 +6,7 @@ Computer Vision · VIT Chennai · Project report
 
 Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Local code baseline `ec778e2`
 
-> **Resume at M5.1 — Build the scaled overhead view.** We can estimate openings in a photograph. We can also find routes through a manually drawn map. The missing link is a reliable map made from the camera image. Start with four known points and prove the scale before adding automatic obstacle detection.
+> **Resume at M5.2 — Check the scale in a real scene.** M5.1 passed the synthetic geometry checks. Use a fixed camera, four measured corners and six independent spans before making field accuracy claims.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -36,7 +36,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M2 | Manual ground measurements | Done on examples | M1 | Complete |
 | M3 | Photo estimates and dataset review | Prototype done | M1 | Complete |
 | M4 | Wheelchair route search | Done on simulated maps | M1 | Complete |
-| M5 | Scaled overhead view from the camera | **Next** | M2 | 2–3 sessions |
+| M5 | Scaled overhead view from the camera | M5.1 done · M5.2 next | M2 | 2–3 sessions |
 | M6 | Map obstacles and unseen ground | Planned | M5 | 2–3 sessions |
 | M7 | Complete a route check from one real scene | Planned | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Planned | M7 | 2–3 sessions |
@@ -58,19 +58,19 @@ The sequence below is the working order. The session ranges are estimates for th
 
 **Repository checkpoint.** At review, GitHub `main` held the initial scaffold at `90f110c`. The photo work was on `feature/photo-depth` at `f667810` in [PR #1](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/pull/1). The local `feature/wheelchair-clearance` branch includes that work plus M4 at `ec778e2`. Continue from the latest project work. A fresh checkout of that initial `main` will lack the demos.
 
-## Next session
+## Calibration progress
 
 ### M5.1 · Turn four ground points into an overhead view
 
 **Input.** Begin with a synthetic image of a known rectangle so development can start without a campus visit. Then use a clear photograph with four measured corners. Reuse the corner order in [the manual tool](../src/ground_measurement.py), starting at the far left and moving clockwise.
 
-- [ ] **M5.1a** Implement the camera-to-ground mapping in [calibration.py](../src/calibration.py). Reject crossed, repeated or nearly collinear points and invalid dimensions.
-- [ ] **M5.1b** Implement [perspective_transform.py](../src/perspective_transform.py). Generate a top-down image at a known centimetres-per-pixel scale. Explicitly label entrance, exit and left/right. Convert the image orientation to grid row zero at the entrance.
-- [ ] **M5.1c** Save the input dimensions, corner coordinates, orientation, scale and camera setup ID. Test that reopening the same setup reproduces the same view and that changed image dimensions invalidate it.
+- [x] **M5.1a** Implement the camera-to-ground mapping in [calibration.py](../src/calibration.py). Reject crossed, repeated or nearly collinear points and invalid dimensions.
+- [x] **M5.1b** Implement [perspective_transform.py](../src/perspective_transform.py). Generate a top-down image at a known centimetres-per-pixel scale. Explicitly label entrance, exit and left/right. Convert the image orientation to grid row zero at the entrance.
+- [x] **M5.1c** Save the input dimensions, corner coordinates, orientation, scale and camera setup ID. Test that reopening the same setup reproduces the same view and that changed image dimensions invalidate it.
 
-**Finish M5.1 when** independent check points on a synthetic perspective image land within one output pixel of their known positions, the orientation is correct, invalid input tests pass and a labelled before/after pair can be inspected. Record the test command, result and example location. Stop here for review before the field session.
+**M5.1 acceptance check passed.** Independent check points on a synthetic perspective image land within one output pixel of their known positions, the orientation is correct, invalid input tests pass and a labelled before/after pair can be inspected. Run `python calibrate.py --demo` to regenerate the labelled preview. Local example in `results/calibration-20261222-135149-754277/comparison.png`.
 
-## Remaining work
+## Next session
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -79,6 +79,8 @@ The sequence below is the working order. The session ranges are estimates for th
 - [ ] **M5.2c** Compare each physical length with the overhead measurement. Save the errors and images. A proposed pilot target is at most 5 cm absolute error on each of six spans. If it fails, investigate lens distortion, point placement, camera movement and uneven ground. Retest before trusting the scale.
 
 This target is a project planning choice. Passing it tests geometry only. End-to-end uncertainty also includes obstacle location and grid resolution.
+
+## Remaining work
 
 ### M6 · Map the ground
 
@@ -171,5 +173,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | Date | Task | Evidence or blocker | Next action |
 | --- | --- | --- | --- |
 | 22 Dec 2026 | M1–M4 reviewed | Local baseline `ec778e2`. All 20 tests passed. No calibrated scene-to-route result yet. | M5.1a · Map four measured points using a synthetic fixture. |
+| 22 Dec 2026 | M5.1a–c complete | 27 tests passed. Five independent synthetic marker centres, maximum error 0.173 px rounded up. Saved setup reproduced the same pixels. | M5.2a · Capture the fixed empty scene and measurements. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

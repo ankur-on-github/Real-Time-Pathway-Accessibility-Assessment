@@ -17,6 +17,19 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
 - **What comes next.** Calibrate a fixed camera over a level test area. Compare the projected obstacle footprints with measured positions, and preserve hidden areas as unknown before running the route check.
 
+## Calibrate the ground plane
+
+Open **Open Calibration.cmd** on the configured Windows computer. Choose **Example** to see a synthetic 200 × 300 cm rectangle and five red check points. For a new environment install the packages in `requirements.txt` and use Python with Tkinter. Calibration runs without Depth Pro.
+
+1. Fix the camera looking down a level path. Keep the near edge at the bottom. Mark a physical rectangle on the ground and measure its width and length in centimetres.
+2. Choose **Open photo** and click far left, far right, near right, then near left. Use **Undo** for a misplaced corner.
+3. Enter a setup ID, width, length and centimetres per pixel. Choose **Generate**. The overhead view starts at the entrance, so the vertical direction reverses while left and right stay fixed.
+4. For another image from the same unchanged camera, open the photo and choose **Use saved setup**. Select the saved JSON. A resolution change is rejected. Camera movement, cropping, rotation or zoom can invalidate calibration even at the same resolution. Recalibrate after any of these changes.
+
+Each export creates a new `results/calibration-…/` folder. Use `overhead.png` for measurements, `comparison.png` for the labelled preview and `setup.json` to repeat the mapping. Pixel (0, 0) is the near left corner. The output includes the origin and every full pixel step inside the measured extent. A 200 cm span at 1 cm per pixel therefore has 201 sample positions. The preview scales the image to fit the screen.
+
+For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
+
 ## Try the wheelchair route demo
 
 Double-click **Open Route Demo.cmd** in the configured Windows project, or run `python route_demo.py` with NumPy, OpenCV and Tkinter installed. The demo works offline without a depth model. Keep the example width of 70 cm and 10 cm on each side to test a 90 cm requirement. These are adjustable examples.

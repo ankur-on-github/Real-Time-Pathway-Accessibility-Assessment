@@ -3,4 +3,4 @@ opencv-python<5
 torch
 torchvision
 transformers==4.57.6
-Pillow
+Pillow>=10.1
