@@ -15,7 +15,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** M8.3 measures live processing speed and latency. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** M9 compares the connected route with the sum of free space across each row. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -32,13 +32,21 @@ Each export creates a new `results/calibration-…/` folder. Use `overhead.png` 
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
 
+## M8.3 · Measure live processing
+
+[Timing results and limitations](docs/benchmark.md)
+
+Run `python live.py --simulate --benchmark` for a paced synthetic scene with a moving box. Use `python live.py --private --benchmark` for a camera diagnostic or add `--benchmark` to the calibrated command below. The timer starts after the first displayed result. Let the window run for 60 more seconds without resetting the camera. The diagnostic computes the complete preview but displays a private status panel. It uses temporary geometry and cannot establish physical accuracy.
+
+The local `results/benchmark-…/` folder contains a summary and per-frame timings for fresh displayed results. Delay runs from the return of the camera read through the GUI event pump. It excludes sensor exposure, driver buffering and monitor scanout. A queued input may be replaced by a newer frame. Throughput counts displayed assessments, excluding repeated redraws. The target requires at least two per second over 60 seconds and a 95th percentile under 1,000 ms. The implementation also fails the target if a completed assessment expires.
+
 ## M8.2 · Live fixed camera
 
 Double-click **Open Live Camera.cmd** for a webcam diagnostic. This exercises the route pipeline with temporary geometry and suppresses all clearance advice. No frames are written to disk. Press Q to close and R to reconnect and recheck alignment.
 
 - For a measured setup run `python live.py --setup setup.json --empty empty.png`. Keep the fixed camera, crop and resolution unchanged. Use `--camera 1` to select a second device.
 - To calibrate in memory, run `python live.py --ground 180 300` using your actual rectangle width and length in cm. Press C on an empty view. Click far left, far right, near right and near left, then Enter. C restarts selection. Recalibration reuses the specified dimensions. Do not include obstacles in the reference.
-- The newest frame replaces older waiting frames. A stale view or result expires after one second. Camera movement, missing landmarks or a changed resolution pause the display. Restore the original view and press R or recalibrate with C. Alignment relies on distributed background features and can fail in both directions. Do not use this prototype for navigation.
+- The newest frame replaces older waiting frames. A stale view or result expires after one second. Camera movement, missing landmarks or a changed resolution pause the display. Temporary landmark loss requires three consecutive alignment matches to resume. For a camera shift or stale input, restore the original view and press R or recalibrate with C. Alignment relies on distributed background features and can fail in both directions. Do not use this prototype for navigation.
 
 ## M8.1 · Replay a recorded video
 

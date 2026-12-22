@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M8.2 branch `feature/live-camera`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M8.3 branch `feature/live-benchmark`
 
-> **Next software task — M8.3.** Benchmark camera processing for 60 seconds. M5.2 and field checks remain pending.
+> **Next software task — M9.1.** Prepare the evaluation protocol and trial manifest. M5.2 and field checks remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -39,7 +39,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M5 | Scaled overhead view from the camera | M5.1 done · M5.2 deferred | M2 | 2–3 sessions |
 | M6 | Map obstacles and unseen ground | Implemented on synthetic scenes | M5.1 | 2–3 sessions |
 | M7 | Complete a route check from one real scene | M7.1–M7.3 simulated, field validation pending | M4, M6 | 2–3 sessions |
-| M8 | Update the result on video and live input | Live diagnostic tested, M8.3 next | M7 | 2–3 sessions |
+| M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Planned | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Planned | M9 | 2–3 sessions |
 
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M8.3 from `feature/live-camera` until merged. Benchmark camera processing for 60 seconds. Keep the uncertainty rule provisional.
+Start M9.1 from `feature/live-benchmark` until merged. Prepare the evaluation protocol and trial manifest. Keep the uncertainty rule provisional.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -112,7 +112,7 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 
 - [x] **M8.1** Replay a recorded sequence with an empty path, an obstacle entering, a blocked view and a reopening. Save frame times, status transitions and reasons. Check that a dropped frame or hidden camera cannot leave an old passable result on screen.
 - [x] **M8.2** Connect the fixed camera to the same processing steps. Prefer the newest frame and keep the interface responsive. Pause assessment on camera movement or stale input. Provide recalibration and recovery controls.
-- [ ] **M8.3** Measure capture-to-display delay and completed assessments per second, including the slowest stages. A proposed demonstration target is at least two fresh assessments per second with 95% of delays below one second over a 60-second run. Benchmark the calibrated approach before running Depth Pro on every frame.
+- [x] **M8.3** Measure capture-to-display delay and completed assessments per second, including the slowest stages. A proposed demonstration target is at least two fresh assessments per second with 95% of delays below one second over a 60-second run. Benchmark the calibrated approach before running Depth Pro on every frame.
 
 **Finish when** a recorded sequence and a live run show the expected changes and recover from interrupted input. Record hardware, resolution, update rate and delays. If the target is missed, report the actual rate and document what limits it.
 
@@ -189,5 +189,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M7.3 · Simulations | [16 checks](m7-3-simulated.csv) including nominal 85, 90 and 95 cm gaps. Provisional error of one cell with a 1 cm floor. 48 tests passed. | M8.1 · Recorded replay. M5.2 and field error estimates pending. |
 | 22 Dec 2026 | M8.1 · Recorded replay | [40 frames, nine logged states](m8-1-transitions.csv) including a dropped frame, blockage, covered camera and recovery. Verified the encoded route on every frame. 51 tests passed. | M8.2 · Live camera. M5.2 remains pending. |
 | 22 Dec 2026 | M8.2 | BisonCam diagnostic at 640 × 480 completed 46 assessments in seven seconds including startup. Movement and loss of input tested separately with fixtures. | M8.3 · Benchmark camera processing for 60 seconds. |
+| 22 Dec 2026 | M8.3 | [Timing report](benchmark.md). Synthetic target passed. Webcam target missed after alignment loss. | M9.1 · Prepare the evaluation protocol and trial manifest. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

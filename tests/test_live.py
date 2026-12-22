@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from live import Alignment, Camera, Sample, diagnostic, stale
+from live import SimulatedCamera, Recovery, Alignment, Camera, Sample, diagnostic, stale
 
 
 class LiveTests(unittest.TestCase):
@@ -25,6 +25,25 @@ class LiveTests(unittest.TestCase):
 
     def test_unreliable_background(self):
         self.assertTrue(Alignment(self.ref*0).check(self.ref))
+
+    def test_recovery_requires_three_consecutive_matches(self):
+        guard = Recovery()
+        for issue in [None, None, "lost", None, None]:
+            self.assertTrue(guard.check(issue))
+        self.assertFalse(guard.check(None))
+
+    def test_synthetic_stream_is_stationary(self):
+        camera = SimulatedCamera(0, None)
+        camera.thread.start()
+        try:
+            import time
+            deadline = time.monotonic()+2
+            while camera.latest is None and time.monotonic() < deadline:
+                time.sleep(.01)
+            self.assertIsNotNone(camera.latest)
+            self.assertIsNone(Alignment(camera.reference).check(camera.latest.rgb))
+        finally:
+            camera.close()
 
     def test_timeout(self):
         self.assertTrue(stale(None, 1))

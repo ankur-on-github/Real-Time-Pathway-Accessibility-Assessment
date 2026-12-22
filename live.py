@@ -10,7 +10,8 @@ from time import monotonic as now, sleep
 import cv2
 import numpy as np
 
-from calibrate import Calibration, read_image
+from calibrate import Calibration, read_image, RESULTS
+from src.benchmark import export
 from replay import evaluate
 
 WINDOW = "Pathway | Live research prototype"
@@ -67,6 +68,29 @@ def stale(sample, at):
     return sample is None or at - sample.at >= MAX_AGE
 
 
+class SimulatedCamera(Camera):
+    """Paced input with a textured, stationary background for timing checks."""
+    def capture(self):
+        from map_ground import fixture
+        edge, base, setup, _ = fixture("Edge box")
+        mask = np.zeros(base.shape[:2], np.uint8)
+        cv2.fillConvexPoly(mask, np.int32(setup.corners), 1)
+        rng = np.random.default_rng(8)
+        base[mask == 0] = rng.integers(30, 200, base[mask == 0].shape, dtype=np.uint8)
+        self.reference = base
+        number = 0
+        start = now()
+        while not self.stop.is_set():
+            frame = base.copy()
+            phase = (number % 120)
+            if 30 <= phase < 100:
+                shift = min(90, (phase-30)*4, (99-phase)*4)
+                frame[168:261, 185+shift:275+shift] = edge[168:261, 185:275]
+            number += 1
+            self.latest = Sample(number, now(), frame)
+            self.stop.wait(max(0, start+number/15-now()))
+
+
 class Alignment:
     """Require distributed matching landmarks before trusting the fixed reference."""
     def __init__(self, ref):
@@ -103,14 +127,17 @@ class Session:
         self.setup, self.ref, self.settings = setup, ref, settings
         self.alignment = Alignment(ref)
 
-    def process(self, sample):
+    def process(self, sample, timings=None):
+        start = now()
         if sample.rgb.shape != self.ref.shape:
             return "Resolution changed", None
         reason = self.alignment.check(sample.rgb)
         if reason:
             return reason, None
+        if timings is not None:
+            timings.update(queue_ms=(start-sample.at)*1000, alignment_ms=(now()-start)*1000)
         decision, page = evaluate(sample.rgb, None, self.ref, self.setup,
-                                  f"Live    /    Frame {sample.number}", **self.settings)
+                                  f"{self.setup.setup_id[:24]}    /    Frame {sample.number}", timings=timings, **self.settings)
         if decision["cause"] == "hidden_camera":
             return decision["reason"], None
         return None, cv2.cvtColor(np.asarray(page), cv2.COLOR_RGB2BGR)
@@ -120,6 +147,19 @@ def diagnostic(ref, settings):
     h, w = ref.shape[:2]
     corners = [(w*.35,h*.2), (w*.65,h*.2), (w*.8,h*.85), (w*.2,h*.85)]
     return Session(Calibration("diagnostic", (w,h), corners, 180, 300), ref, settings)
+
+
+class Recovery:
+    """Retry a temporarily obscured view only against the original reference."""
+    def __init__(self):
+        self.matches = 0
+
+    def check(self, reason):
+        if reason:
+            self.matches = 0
+            return reason
+        self.matches += 1
+        return "" if self.matches >= 3 else "Checking restored view"
 
 
 def panel(message, image=None):
@@ -137,7 +177,8 @@ def run(args):
         session = Session(Calibration.load(args.setup), np.asarray(read_image(args.empty)), settings)
     test = session is None
     size = session.setup.image_size if session else None
-    camera = Camera(args.camera, size)
+    source = SimulatedCamera if args.simulate else Camera
+    camera = source(args.camera, size)
     pool = ThreadPoolExecutor(max_workers=1)
     camera.thread.start()
     start = now()
@@ -145,6 +186,9 @@ def run(args):
     paused = ""
     last = completed = 0
     clicks = []
+    rows, warm, expired = [], None, 0
+    recovery = None
+    pauses = 0
     try:
         cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
 
@@ -155,9 +199,12 @@ def run(args):
 
         cv2.setMouseCallback(WINDOW, click)
         while not args.seconds or now()-start < args.seconds:
+            if args.benchmark and ((warm and now()-warm >= 60) or (not warm and now()-start > 15)):
+                break
+            fresh = None
             sample = camera.latest
             if stale(sample, now()):
-                shown = pending = calibration = None
+                shown = pending = calibration = recovery = None
                 if last or sample is not None:
                     paused = "Input stale or disconnected"
                 page = panel(paused or camera.error)
@@ -167,24 +214,43 @@ def run(args):
                 for point in clicks:
                     cv2.circle(page, point, 5, (0,180,255), -1)
             elif paused:
+                if recovery and sample.number != last:
+                    last = sample.number
+                    issue = (session.alignment.check(sample.rgb)
+                             if sample.rgb.shape == session.ref.shape else "Resolution changed")
+                    paused = recovery.check(issue)
+                    if not paused or issue in ("Camera moved", "Resolution changed"):
+                        recovery = None
                 page = panel("PAUSED   /   " + paused, None if args.private else sample.rgb)
             elif session is None:
                 page = panel("Warming up camera")
-                if sample.number >= 25:
-                    session = diagnostic(sample.rgb, settings)
-                    print("Diagnostic only. Shape", sample.rgb.shape, flush=True)
+                if sample.number >= 25 or args.simulate:
+                    if args.simulate:
+                        from map_ground import fixture
+                        session = Session(fixture("Empty")[2], camera.reference, settings)
+                        test = False
+                    else:
+                        session = diagnostic(sample.rgb, settings)
+                    print("Synthetic" if args.simulate else "Diagnostic only", sample.rgb.shape, flush=True)
             else:
                 if pending and pending.done():
                     reason, result = pending.result()
                     pending = None
                     if reason:
                         paused, shown = reason, None
+                        pauses += 1
+                        if reason not in ("Camera moved", "Resolution changed"):
+                            recovery = Recovery()
                     elif not stale(submitted, now()):
                         shown = (submitted, result)
                         completed += 1
+                        fresh = (submitted, timings)
+                    else:
+                        expired += 1
                 if not pending and not paused and sample.number != last:
                     submitted, last = sample, sample.number
-                    pending = pool.submit(session.process, sample)
+                    timings = {}
+                    pending = pool.submit(session.process, sample, timings)
                 if not shown or stale(shown[0], now()):
                     page = panel(paused or "Waiting for a fresh assessment")
                 elif test:
@@ -197,13 +263,22 @@ def run(args):
                         (22,588), cv2.FONT_HERSHEY_SIMPLEX, .56, (240,245,245), 1)
             cv2.imshow(WINDOW, page)
             key = cv2.waitKey(15) & 255
+            if args.benchmark and fresh:
+                frame, metrics = fresh
+                displayed = now()
+                if warm is None:
+                    warm = displayed
+                elif displayed-warm <= 60:
+                    rows.append(dict(frame=frame.number, seconds=displayed-warm,
+                                     delay_ms=(displayed-frame.at)*1000,
+                                     expired=stale(frame, displayed), **metrics))
             if key in (27, ord("q")) or cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
                 break
             if key == ord("r"):
                 camera.close()
-                camera = Camera(args.camera, size)
+                camera = source(args.camera, size)
                 camera.thread.start()
-                shown = pending = calibration = None
+                shown = pending = calibration = recovery = None
                 paused, last = "", 0
                 if test:
                     session = None
@@ -212,6 +287,7 @@ def run(args):
                     paused = "Restart with --ground WIDTH LENGTH in cm"
                     shown = pending = None
                     continue
+                recovery = None
                 calibration = sample.rgb
                 shown = pending = None
                 clicks.clear()
@@ -229,10 +305,15 @@ def run(args):
                     paused = str(exc)
                 calibration = None
     finally:
+        end = now()
         camera.close()
         pool.shutdown(wait=True, cancel_futures=True)
         cv2.destroyAllWindows()
         print("Fresh assessments", completed, "Last pause", paused or "none")
+    if args.benchmark:
+        settings.update(simulated=args.simulate, pauses=pauses, final_pause=paused)
+        export(RESULTS, rows, min(60, end-warm) if warm else end-start,
+               warm-start if warm else None, settings, test, expired)
     return completed
 
 
@@ -243,10 +324,14 @@ def main():
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--ground", nargs=2, type=float, metavar=("WIDTH", "LENGTH"))
     parser.add_argument("--seconds", type=float, default=0)
+    parser.add_argument("--simulate", action="store_true", help="Use a paced synthetic camera")
+    parser.add_argument("--benchmark", action="store_true", help="Measure 60 seconds after warmup")
     parser.add_argument("--private", action="store_true", help="Hide diagnostic camera image")
     for key, default in [("width",70), ("margin",10), ("cell",5), ("extra-error",0)]:
         parser.add_argument("--"+key, type=float, default=default)
     args = parser.parse_args()
+    if args.simulate and (args.setup or args.empty):
+        parser.error("Synthetic mode provides its own calibration.")
     if bool(args.setup) != bool(args.empty):
         parser.error("Supply --empty and --setup together.")
     try:

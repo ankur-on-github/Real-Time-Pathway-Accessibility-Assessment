@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 from typing import NamedTuple
+from time import monotonic
 
 import cv2
 import numpy as np
@@ -84,15 +85,21 @@ class FrameAnalysis(NamedTuple):
 
 
 def analyse_frame(frame, ref, setup, name, cell, visible=None, pathway=None, *,
-                  width=70, margin=10, extra_error=0) -> FrameAnalysis:
+                  width=70, margin=10, extra_error=0, timings=None) -> FrameAnalysis:
+    start = monotonic()
     grid, detail = ground_map(frame, ref, setup, cell, visible=visible, pathway=pathway)
     rows = list(sections(grid, cell))
     # Select a narrow observed section with a contact for the preview.
     contact_rows = [r for r in rows if BLOCKED in grid[r["row"]]]
     row = min(contact_rows or rows, key=lambda r: r["largest_cm"])
+    mapped = monotonic()
     decision = assess_map(grid, cell, width, margin, extra_error)
     decision.update(scene=name, setup_id=setup.setup_id, field_validated=False)
+    assessed = monotonic()
     camera, overhead, preview = render(frame, grid, setup, row, decision)
+    if timings is not None:
+        timings.update(mapping_ms=(mapped-start)*1000, route_ms=(assessed-mapped)*1000,
+                       render_ms=(monotonic()-assessed)*1000)
     return FrameAnalysis(grid, detail, rows, row, decision, camera, overhead, preview)
 
 
