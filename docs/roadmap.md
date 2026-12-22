@@ -42,7 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
-| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.1 next | M7, M8 | In progress |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.2 next | M7, M8 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -170,8 +170,8 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 
 | Resource | Available now | Best use |
 | --- | --- | --- |
-| [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) | Five training images, labels, metadata and a local comparison on the development machine | Free-space masks and obstacle boxes. Preserve the source-video splits. A constrained label alone does not establish wheelchair clearance. |
-| [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) | Measurement CSV for 514 entries. No full image archive. Smallest listed width is 92 cm. | Additional width checks if the matching images are acquired. No below-90 cm example in these records. |
+| [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) | 994 images with labels, metadata and 30 separate source videos | Free-space masks and obstacle boxes. Preserve the source-video splits. A constrained label alone does not establish wheelchair clearance. |
+| [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) | Measurement CSV for 514 entries. Image archives transferring separately. Smallest listed width is 92 cm. | Additional width checks if the matching images are acquired. No below-90 cm example in these records. |
 | [GMRPD](https://github.com/HKUSTGZ-IADC/GMRPD) and [TrueSight](https://documents.uow.edu.au/~phung/TrueSight.html) | References only | Optional depth and scene recognition comparisons. Verify access terms before acquisition. |
 | Campus experiment | Still to collect | Main evidence for gap accuracy and continuous passage. |
 
@@ -211,5 +211,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M10.2 prototype | 35-second walkthrough generated. Verified the moving box preserves the path edges. | M10.3 · Write the development report and clearly separate field work. |
 | 22 Dec 2026 | M10.3 draft | [Development report](development-report.md) documents provenance, methods, results and limitations. | M10.4 · Reproduce the development artifacts and check the prototype package. |
 | 22 Dec 2026 | M10.4 prototype | Clean review passed 66 tests. Regenerated the synthetic observations and charts, decoded all 140 walkthrough frames and checked local links. | Retest with a stationary setup. M5.2 deferred. |
+| 22 Dec 2026 | M11.1 | All mobile checksums verified. Seoul CSV and protocol verified, imagery pending. | M11.2 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
