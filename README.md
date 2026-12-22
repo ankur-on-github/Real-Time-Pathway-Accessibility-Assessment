@@ -19,6 +19,8 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 
 ## Calibrate the ground plane
 
+**[M5.2 field guide](docs/field-check.md)** · Use **Open Scale Check.cmd** after calibration to compare six tape measurements against the overhead view.
+
 Open **Open Calibration.cmd** on the configured Windows computer. Choose **Example** to see a synthetic 200 × 300 cm rectangle and five red check points. For a new environment install the packages in `requirements.txt` and use Python with Tkinter. Calibration runs without Depth Pro.
 
 1. Fix the camera looking down a level path. Keep the near edge at the bottom. Mark a physical rectangle on the ground and measure its width and length in centimetres.

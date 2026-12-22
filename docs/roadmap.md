@@ -56,7 +56,7 @@ The sequence below is the working order. The session ranges are estimates for th
 - [x] **M4.1** Built [grid conversion](../src/occupancy_grid.py), [route search](../src/path_assessment.py) and the [editable demo](../route_demo.py). They support side margins, unknown cells, widest connected width, a bottleneck and the summed-width comparison.
 - [x] **M4.2** Verified all 20 automated tests at the planning checkpoint. The suite covers manual geometry, depth inputs, photo boundaries and simulated routes. Physical measurements and live operation still need validation.
 
-**Repository checkpoint.** At review, GitHub `main` held the initial scaffold at `90f110c`. The photo work was on `feature/photo-depth` at `f667810` in [PR #1](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/pull/1). The local `feature/wheelchair-clearance` branch includes that work plus M4 at `ec778e2`. Continue from the latest project work. A fresh checkout of that initial `main` will lack the demos.
+**Repository checkpoint.** The planner, route demo and calibration work are now available on `feature/camera-calibration`. At the initial review, GitHub `main` held the initial scaffold at `90f110c`. The photo work was on `feature/photo-depth` at `f667810` in [PR #1](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/pull/1). The local `feature/wheelchair-clearance` branch includes that work plus M4 at `ec778e2`. Continue from the latest project work. A fresh checkout of that initial `main` will lack the demos.
 
 ## Calibration progress
 
@@ -73,6 +73,8 @@ The sequence below is the working order. The session ranges are estimates for th
 ## Next session
 
 ### M5.2 · Prove the scale in a real scene
+
+**[Open the field guide](field-check.md)** · The six-span comparison tool is ready. Physical data is pending. Keep M5.2a–c open until evidence is recorded.
 
 - [ ] **M5.2a** Choose a controlled, flat, unobstructed area. Fix one phone or webcam in place. Mark four corners, measure the rectangle, lock the resolution and zoom, and capture an empty reference. Record a short empty clip to check for drift.
 - [ ] **M5.2b** Tape-measure independent spans at the near, middle and far ends. Use at least two spans at each depth. Keep these check points separate from the calibration corners.
@@ -174,5 +176,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | --- | --- | --- | --- |
 | 22 Dec 2026 | M1–M4 reviewed | Local baseline `ec778e2`. All 20 tests passed. No calibrated scene-to-route result yet. | M5.1a · Map four measured points using a synthetic fixture. |
 | 22 Dec 2026 | M5.1a–c complete | 27 tests passed. Five independent synthetic marker centres, maximum error 0.173 px rounded up. Saved setup reproduced the same pixels. | M5.2a · Capture the fixed empty scene and measurements. |
+| 22 Dec 2026 | M5.2 preparation | Six-span tool and guide added. 29 tests passed, simulated GUI run verified. No field measurements yet. | M5.2a · Fix the camera and capture the reference. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

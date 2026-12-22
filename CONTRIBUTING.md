@@ -4,6 +4,8 @@ Keep `main` runnable. Use one short-lived branch per issue and ask the other mem
 
 ## Picking up a task
 
+For each completed change, update the [session log](docs/roadmap.md#session-log), test the change, and push a meaningful commit to your feature branch. Include the active branch and next task in the handoff. Until the calibration work lands on main, branch from the latest reviewed prerequisite for work that depends on it.
+
 Either teammate can take a ready task from the [project planner](docs/roadmap.md). Check the latest session entry and any open work first. Use the task ID in the issue, claim it while working and leave a short handoff with evidence and the next action. If a prerequisite is still on a feature branch, confirm the branch contains it before starting.
 
 ## From issue to merge
