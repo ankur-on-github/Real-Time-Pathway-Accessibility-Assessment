@@ -4,7 +4,7 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Review branch `feature/prototype-review`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M11 branch `feature/dataset-ai`
 
 > **Development prototype reviewed.** M5.2 remains deferred. Real scale, obstacle checks, stable live throughput and held-out evaluation remain open. [Development report](development-report.md)
 
@@ -42,6 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.1 next | M7, M8 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -72,7 +73,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from `feature/prototype-review`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
+Continue M11 on `feature/dataset-ai`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -123,6 +124,19 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 - [ ] **M9.3** Save raw observations and produce a comparison table, a width-error plot, one paired layout illustration and a failure analysis. Check whether the connected method reduces false clear decisions without simply returning uncertain more often.
 
 **Finish when** every reported number can be reproduced from the recorded trials and another person can trace one correct and one difficult result from image to decision. A finding of no improvement is a valid outcome.
+
+## M11 · Dataset and AI development
+
+Keep M5.2 deferred. This phase evaluates image segmentation independently of metric accuracy. Keep raw images, annotations, private outputs and weights outside Git. Preserve source video splits. Select models on validation data and reserve the test set for the frozen model.
+
+- [ ] **M11.1** Download and verify Mobile Path Passability and check the matching Seoul images and measurements.
+- [ ] **M11.2** Convert annotations to aligned targets and audit splits and class coverage.
+- [ ] **M11.3** Select a segmentation model and evaluate a reproducible baseline.
+- [ ] **M11.4** Train on the GPU and save checkpoints with configuration and validation results.
+- [ ] **M11.5** Evaluate the selected checkpoint on held-out images with IoU, precision, recall and F1.
+- [ ] **M11.6** Integrate the segmentation output with the calibrated planner while preserving uncertainty.
+- [ ] **M11.7** Test image and video inference, including cases without calibration.
+- [ ] **M11.8** Compare methods on identical inputs and document limitations and next steps.
 
 ## Field tests
 
