@@ -42,7 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
-| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.6 next | M7, M8 | In progress |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.7 next | M7, M8 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -134,7 +134,7 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 - [x] **M11.3** Select a segmentation model and evaluate a reproducible baseline.
 - [x] **M11.4** Train on the GPU and save checkpoints with configuration and validation results.
 - [x] **M11.5** Evaluate the selected checkpoint on held-out images with IoU, precision, recall and F1.
-- [ ] **M11.6** Integrate the segmentation output with the calibrated planner while preserving uncertainty.
+- [x] **M11.6** Integrate the segmentation output with the calibrated planner while preserving uncertainty.
 - [ ] **M11.7** Test image and video inference, including cases without calibration.
 - [ ] **M11.8** Compare methods on identical inputs and document limitations and next steps.
 
@@ -216,5 +216,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.3 | Position prior validation IoU 0.6144 floor and 0.0000 box regions. | M11.4 |
 | 22 Dec 2026 | M11.4 | Epoch 6 selected from 15. Validation mean IoU 83.60%. | M11.5 |
 | 22 Dec 2026 | M11.5 | 143 test frames from four videos. Floor IoU 93.43%, obstacle-region IoU 87.69%. | M11.6 |
+| 22 Dec 2026 | M11.6 | Support can only remove free cells. Verified 30 simulated live assessments in six seconds. | M11.7 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

@@ -36,7 +36,7 @@ def detect_changes(current, reference):
     return _changes(current, reference)[0]
 
 
-def ground_map(current, reference, setup, cm_per_cell=5, *, visible=None, pathway=None):
+def ground_map(current, reference, setup, cm_per_cell=5, *, visible=None, pathway=None, support=None):
     """Return grid and detailed masks. Optional binary masks use camera coordinates."""
     import cv2
     import numpy as np
@@ -88,6 +88,9 @@ def ground_map(current, reference, setup, cm_per_cell=5, *, visible=None, pathwa
         # Ignore apparent overhangs far above the base of the object.
         keep = first <= max(1, round(3/setup.cm_per_px))
         contacts[y+first[keep], x+np.flatnonzero(keep)] = True
+    # AI can withhold evidence, but cannot erase measured contacts or reveal hidden areas.
+    if support is not None:
+        seen &= project(support)
     detail = build_grid(contacts, seen, inside)
 
     def cells(mask):

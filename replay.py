@@ -116,7 +116,7 @@ def evaluate(frame, fault, ref, setup, label, **settings):
     return result.decision, result.preview
 
 
-def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_error=0, drops=()):
+def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_error=0, drops=(), predictor=None):
     if ref.shape != (*setup.image_size[::-1], 3):
         raise ValueError("Reference resolution does not match calibration.")
     cap = cv2.VideoCapture(str(video))
@@ -130,7 +130,8 @@ def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_erro
         setup.save(folder/"setup.json")
         (folder/"run.json").write_text(json.dumps(dict(
             video=video.name, fps=fps, setup_id=setup.setup_id, field_validated=False,
-            simulated_drops=list(drops), **settings), indent=2), encoding="utf8")
+            simulated_drops=list(drops), ai_epoch=getattr(predictor, "epoch", None), **settings), indent=2), encoding="utf8")
+        settings["predictor"] = predictor
         previous = None
         fields = ["slot", "time_s", "source_index", "source_ms", "processing_ms",
                   "status", "cause", "reason", "widest_confirmed_cm", "lower_cm",
@@ -172,6 +173,7 @@ def main():
     source.add_argument("--demo", action="store_true")
     source.add_argument("--video", type=Path)
     parser.add_argument("--open", action="store_true", help="Open the finished review on Windows")
+    parser.add_argument("--model", type=Path)
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--setup", type=Path)
     for key, default in [("width", 70), ("margin", 10), ("cell", 5), ("extra-error", 0)]:
@@ -186,8 +188,12 @@ def main():
             video, ref, setup = simulate(folder)
         else:
             video, ref, setup = args.video, np.asarray(read_image(args.empty)), Calibration.load(args.setup)
+        predictor = None
+        if args.model:
+            from src.predictor import Predictor
+            predictor = Predictor(args.model)
         path = replay(video, ref, setup, folder, cell=args.cell, width=args.width,
-                      margin=args.margin, extra_error=args.extra_error, drops=(5,) if args.demo else ())
+                      margin=args.margin, extra_error=args.extra_error, drops=(5,) if args.demo else (), predictor=predictor)
         print(path)
         if args.open and os.name == "nt":
             os.startfile(path)

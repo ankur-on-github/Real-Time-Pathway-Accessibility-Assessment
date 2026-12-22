@@ -45,3 +45,11 @@ Run `python learn.py test` for the selected model. [Held-out scores](ai/test.jso
 | Learned · box region | 87.69% | 95.75% | 91.24% | 93.44% |
 
 Floor IoU ranged from 91.26% to 94.71% across videos. Box-region IoU ranged from 77.79% to 93.65% on the three videos with positive regions. The remaining video had neither positive labels nor predicted boxes. No model selection used test scores.
+
+## M11.6 · Optional calibrated integration
+
+Append `--model datasets/model/best.pt` to the fixed-pair `map_ground.py` command, `python main.py demo`, `python main.py replay`, `python main.py simulate` or the calibrated live command. The original geometry-only mode remains the default. Run the acquisition, preparation and training steps first on a new machine.
+
+Floor probability must reach 0.5 and box probability must stay below 0.5 to retain free evidence. Other cells lose visibility. The network cannot erase existing contacts or reveal unseen ground. Calibration and an aligned empty reference remain necessary for a metric route. Synthetic and landscape images can differ substantially from the portrait training images.
+
+On Windows the live tool uses a dedicated process for inference. Direct use of PyTorch in the GUI background worker caused an access violation in this environment. The isolated worker completed 30 fresh assessments in a six-second simulated run. This was a smoke test only.

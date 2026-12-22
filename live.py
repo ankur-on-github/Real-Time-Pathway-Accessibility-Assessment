@@ -1,6 +1,6 @@
 """Live fixed-camera review. No frames are written to disk."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -173,6 +173,34 @@ def panel(message, image=None):
     return page
 
 
+def load_predictor(path):
+    global _worker_model
+    from src.predictor import Predictor
+    _worker_model = Predictor(path)
+    return _worker_model.epoch
+
+
+def predict_support(rgb):
+    return _worker_model.support(rgb)
+
+
+class LivePredictor:
+    """Keep PyTorch on the main thread of a dedicated inference process."""
+    def __init__(self, path):
+        self.worker = ProcessPoolExecutor(max_workers=1)
+        try:
+            self.epoch = self.worker.submit(load_predictor, path).result()
+        except Exception:
+            self.worker.shutdown()
+            raise
+
+    def support(self, rgb):
+        return self.worker.submit(predict_support, rgb).result()
+
+    def close(self):
+        self.worker.shutdown()
+
+
 def run(args):
     settings = dict(width=args.width, margin=args.margin, cell=args.cell, extra_error=args.extra_error)
     session = None
@@ -182,6 +210,8 @@ def run(args):
     size = session.setup.image_size if session else None
     source = SimulatedCamera if args.simulate else Camera
     camera = source(args.camera, size)
+    if args.model:
+        settings["predictor"] = LivePredictor(args.model)
     pool = ThreadPoolExecutor(max_workers=1)
     camera.thread.start()
     start = now()
@@ -311,9 +341,12 @@ def run(args):
         end = now()
         camera.close()
         pool.shutdown(wait=True, cancel_futures=True)
+        if args.model:
+            settings["predictor"].close()
         cv2.destroyAllWindows()
         print("Fresh assessments", completed, "Last pause", paused or "none")
     if args.benchmark:
+        settings["ai_epoch"] = getattr(settings.pop("predictor", None), "epoch", None)
         settings.update(simulated=args.simulate, pauses=pauses, final_pause=paused)
         export(RESULTS, rows, min(60, end-warm) if warm else end-start,
                warm-start if warm else None, settings, test, expired)
@@ -324,6 +357,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--setup", type=Path)
+    parser.add_argument("--model", type=Path)
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--ground", nargs=2, type=float, metavar=("WIDTH", "LENGTH"))
     parser.add_argument("--seconds", type=float, default=0)
