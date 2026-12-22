@@ -4,6 +4,8 @@
 
 Ankur Yadav and Rishav Kumar
 
+**[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Open an issue](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/issues/new/choose)**
+
 ## Overview
 
 Can an object of a given width travel from one end of a pathway to the other? We plan to use a single fixed camera to estimate the widest continuous route, locate its narrowest point and show how the route changes as obstacles move.
@@ -68,7 +70,7 @@ notebooks/           Exploratory work
 results/             Local generated outputs
 tests/               Future automated tests
 requirements.txt     Planned numerical and vision dependencies
-CONTRIBUTING.md      Team workflow and task ownership
+CONTRIBUTING.md      Contribution and review standards
 ```
 
 ## Setup and starter run
@@ -108,4 +110,4 @@ See the [milestones](docs/roadmap.md) for acceptance criteria.
 
 ## Team and contributions
 
-Ankur Yadav and Rishav Kumar will coordinate through GitHub Issues and review each other's pull requests. Follow the [contribution guide](CONTRIBUTING.md) before starting a branch. Keep recordings, private documents and generated results local.
+Anyone can pick up a ready task. Check open issues and pull requests first, then share the task ID, scope and working branch. Credit collaborators for code, measurements, testing, analysis, documentation and review. See the [contribution guide](CONTRIBUTING.md) for the workflow and the [code of conduct](CODE_OF_CONDUCT.md) for community expectations.
