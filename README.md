@@ -22,7 +22,21 @@ Run `python measure.py` with Python and Tkinter. In the demo, click the four whi
 
 The demo uses synthetic geometry. The tests in `python -m unittest discover` check the mapping and invalid inputs. Real-world accuracy remains unknown.
 
-**Related work** — [WalkSafe](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/gaps.py) estimates openings from a depth map and camera field of view. This tool independently maps marked ground points onto a measured rectangle using projective geometry. It includes no WalkSafe source or weights.
+## WalkSafe depth baseline
+
+The manual tool uses independent geometry. A separate comparison tool uses [WalkSafe by shahalam22](https://github.com/shahalam22/WalkSafe/tree/5c33a15e34af270545024089b1b73beee2c22cb1). The file `src/walksafe/gaps.py` comes from upstream `pipeline/gaps.py` with only the configuration import changed to a relative import. The three required settings in `src/walksafe/__init__.py` come from upstream `config.py`. The authorisation reported by the project team does not establish a general licence for downstream users.
+
+From the repository root in PowerShell, use the project virtual environment with NumPy installed.
+
+```powershell
+.\.venv\Scripts\python.exe depth_gaps.py
+.\.venv\Scripts\python.exe depth_gaps.py data/images/depth.npy --clearance-cm 90
+.\.venv\Scripts\python.exe -m unittest discover
+```
+
+The first command generates two synthetic examples. For the second, provide your own 2D array of positive metric depths in metres. Ordinary photographs need a separate depth estimation step. No model weights are included.
+
+The detector uses relative depth in the lower image and a default horizontal field of view of 70 degrees. It assumes the median depth in an opening represents the plane where the width should be measured. Visible background behind an obstacle can make that estimate too large. The wrapper rejects invalid maps and ambiguous full-frame detections. Compare against tape measurements before interpreting estimates. A width comparison alone cannot confirm wheelchair access.
 
 ## Problem and motivation
 
