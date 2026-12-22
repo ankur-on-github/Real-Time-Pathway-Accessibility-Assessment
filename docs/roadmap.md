@@ -219,5 +219,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.6 | Support can only remove free cells. Verified 30 simulated live assessments in six seconds. | M11.7 |
 | 22 Dec 2026 | M11.7 | Validation image and 29 decoded clip frames checked on CUDA. No metric result. | M11.8 |
 | 22 Dec 2026 | M11.8 | Strict support withheld both clear scenes. Keep AI optional. | Field checks deferred |
+| 22 Dec 2026 | M11.8 follow-up | [Change-only comparison](ai/change-review.json) retained both clear synthetic routes. All 73 tests passed. | Collect independent fixed-camera evidence later. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

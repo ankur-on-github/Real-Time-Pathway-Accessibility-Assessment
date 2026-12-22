@@ -93,9 +93,15 @@ class FrameAnalysis(NamedTuple):
 
 
 def analyse_frame(frame, ref, setup, name, cell, visible=None, pathway=None, *,
-                  width=70, margin=10, extra_error=0, timings=None, predictor=None) -> FrameAnalysis:
+                  width=70, margin=10, extra_error=0, timings=None, predictor=None,
+                  change_only=False) -> FrameAnalysis:
     start = monotonic()
     support = predictor.support(frame) if predictor is not None else None
+    if change_only:
+        if predictor is None:
+            raise ValueError("Change evidence requires a predictor")
+        # Veto newly lost support only. The geometric visibility mask still applies.
+        support = support | ~predictor.support(ref)
     grid, detail = ground_map(frame, ref, setup, cell, visible=visible, pathway=pathway,
                               support=support)
     rows = list(sections(grid, cell))
@@ -106,7 +112,8 @@ def analyse_frame(frame, ref, setup, name, cell, visible=None, pathway=None, *,
     decision = assess_map(grid, cell, width, margin, extra_error)
     decision.update(scene=name, setup_id=setup.setup_id, field_validated=False)
     if predictor is not None:
-        decision.update(ai_support=True, ai_epoch=predictor.epoch)
+        decision.update(ai_support=True, ai_epoch=predictor.epoch,
+                        ai_mode="change" if change_only else "strict")
     assessed = monotonic()
     camera, overhead, preview = render(frame, grid, setup, row, decision)
     if timings is not None:
@@ -116,10 +123,11 @@ def analyse_frame(frame, ref, setup, name, cell, visible=None, pathway=None, *,
 
 
 def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
-        width=70, margin=10, extra_error=0, summary=None, predictor=None):
+        width=70, margin=10, extra_error=0, summary=None, predictor=None, change_only=False):
     grid, detail, rows, row, decision, camera, overhead, preview = analyse_frame(
         frame, ref, setup, name, cell, visible, pathway,
-        width=width, margin=margin, extra_error=extra_error, predictor=predictor)
+        width=width, margin=margin, extra_error=extra_error, predictor=predictor,
+        change_only=change_only)
     folder.mkdir(parents=True)
     np.save(folder/"grid.npy", grid)
     Image.fromarray(np.asarray(COLOURS, np.uint8)[detail]).save(folder/"evidence.png")
@@ -167,6 +175,7 @@ def main():
     parser.add_argument("--limits", action="store_true", help="Simulate 85, 90 and 95 cm openings")
     for key in ("setup", "empty", "current", "visible", "pathway"):
         parser.add_argument("--"+key, type=Path)
+    parser.add_argument("--change-only", action="store_true", help="Veto only newly lost AI support")
     parser.add_argument("--model", type=Path, help="Optional AI support for a fixed camera pair")
     parser.add_argument("--cell", type=float, default=5)
     parser.add_argument("--width", type=float, default=70, help="Chair width in cm")
@@ -175,6 +184,8 @@ def main():
                         help="Additional whole-width error in cm beyond grid uncertainty")
     args = parser.parse_args()
     args.demo = args.demo or args.limits
+    if args.change_only and not args.model:
+        parser.error("--change-only needs --model")
     if args.model and (args.demo or not args.setup):
         parser.error("--model requires a calibrated fixed camera pair.")
     gui = not any((args.demo, args.setup, args.empty, args.current, args.visible, args.pathway))
@@ -218,7 +229,7 @@ def main():
             run(np.asarray(read_image(args.current)), np.asarray(read_image(args.empty)),
                 Calibration.load(args.setup), folder, "Fixed camera   /   unvalidated scale",
                 args.cell, mask(args.visible), mask(args.pathway), width=args.width, margin=args.margin,
-                extra_error=args.extra_error, predictor=predictor)
+                extra_error=args.extra_error, predictor=predictor, change_only=args.change_only)
             preview = folder/"comparison.png"
         if gui:
             import os

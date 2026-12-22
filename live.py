@@ -212,6 +212,7 @@ def run(args):
     camera = source(args.camera, size)
     if args.model:
         settings["predictor"] = LivePredictor(args.model)
+        settings["change_only"] = args.change_only
     pool = ThreadPoolExecutor(max_workers=1)
     camera.thread.start()
     start = now()
@@ -357,6 +358,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--setup", type=Path)
+    parser.add_argument("--change-only", action="store_true", help="Veto only newly lost AI support")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--ground", nargs=2, type=float, metavar=("WIDTH", "LENGTH"))
@@ -367,6 +369,8 @@ def main():
     for key, default in [("width",70), ("margin",10), ("cell",5), ("extra-error",0)]:
         parser.add_argument("--"+key, type=float, default=default)
     args = parser.parse_args()
+    if args.change_only and not args.model:
+        parser.error("--change-only needs --model")
     if args.simulate and (args.setup or args.empty):
         parser.error("Synthetic mode provides its own calibration.")
     if bool(args.setup) != bool(args.empty):

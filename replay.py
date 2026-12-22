@@ -116,7 +116,7 @@ def evaluate(frame, fault, ref, setup, label, **settings):
     return result.decision, result.preview
 
 
-def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_error=0, drops=(), predictor=None):
+def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_error=0, drops=(), predictor=None, change_only=False):
     if ref.shape != (*setup.image_size[::-1], 3):
         raise ValueError("Reference resolution does not match calibration.")
     cap = cv2.VideoCapture(str(video))
@@ -126,7 +126,7 @@ def replay(video, ref, setup, folder, *, cell=5, width=70, margin=10, extra_erro
         if not cap.isOpened() or not isfinite(fps) or fps <= 0:
             raise ValueError("Cannot open recording or determine frame rate.")
         output = writer(folder/"review.mp4", "mp4v", fps, PANEL_SIZE)
-        settings = dict(cell=cell, width=width, margin=margin, extra_error=extra_error)
+        settings = dict(cell=cell, width=width, margin=margin, extra_error=extra_error, change_only=change_only)
         setup.save(folder/"setup.json")
         (folder/"run.json").write_text(json.dumps(dict(
             video=video.name, fps=fps, setup_id=setup.setup_id, field_validated=False,
@@ -173,12 +173,15 @@ def main():
     source.add_argument("--demo", action="store_true")
     source.add_argument("--video", type=Path)
     parser.add_argument("--open", action="store_true", help="Open the finished review on Windows")
+    parser.add_argument("--change-only", action="store_true", help="Veto only newly lost AI support")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--setup", type=Path)
     for key, default in [("width", 70), ("margin", 10), ("cell", 5), ("extra-error", 0)]:
         parser.add_argument("--"+key, type=float, default=default, help="Centimetres")
     args = parser.parse_args()
+    if args.change_only and not args.model:
+        parser.error("--change-only needs --model")
     if not args.demo and not (args.empty and args.setup):
         parser.error("Provide --video, --empty and --setup together.")
     folder = RESULTS/datetime.now().strftime("replay-%Y%m%d-%H%M%S-%f")
@@ -193,7 +196,8 @@ def main():
             from src.predictor import Predictor
             predictor = Predictor(args.model)
         path = replay(video, ref, setup, folder, cell=args.cell, width=args.width,
-                      margin=args.margin, extra_error=args.extra_error, drops=(5,) if args.demo else (), predictor=predictor)
+                      margin=args.margin, extra_error=args.extra_error, drops=(5,) if args.demo else (), predictor=predictor,
+                      change_only=args.change_only)
         print(path)
         if args.open and os.name == "nt":
             os.startfile(path)

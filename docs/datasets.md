@@ -77,3 +77,9 @@ Run `python ai_review.py` to repeat the validation media checks and compare the 
 | 85, 90 and 95 cm openings | 3 uncertain | 3 uncertain |
 
 On held-out mobile images the model improved floor IoU by 27.21 percentage points over the position prior. On the stylised synthetic camera pairs it removed all complete observed routes. A zero observed width here means no supported route through the full frame. It does not establish a physical width of zero. Strong image scores alone therefore do not justify making the strict mask mandatory. The previous depth tool estimates isolated widths and has no equivalent pixel target. Metric comparison needs measured scenes.
+
+### Change-only support
+
+For a second experiment, add `--change-only` alongside `--model datasets/model/best.pt` on the calibrated commands. It compares floor support in the original empty image and the current frame, withholding newly lost support. Existing geometric contacts, unknowns and margin checks are still enforced. An area the model never recognised as floor gets no extra protection from this check.
+
+[The second run](ai/change-review.json) preserved the original decisions on all eight synthetic pairs, including both open routes. The 40-frame replay recovered after both interruptions. A simulated live run showed 38 assessments in eight seconds. This is a development comparison made after observing the strict-mask failures. It shows no improvement in field accuracy. Geometry alone remains the default pending real tests.

@@ -55,10 +55,13 @@ def paired(model, folder):
         frame, ref, setup, visible = fixture(scene)
         base = analyse_frame(frame, ref, setup, scene, 5, visible)
         fused = analyse_frame(frame, ref, setup, scene, 5, visible, predictor=model)
-        if np.any((base.grid != 0) & (fused.grid == 0)):
+        changed = analyse_frame(frame, ref, setup, scene, 5, visible, predictor=model, change_only=True)
+        if np.any((base.grid != 0) & ((fused.grid == 0) | (changed.grid == 0))):
             raise AssertionError("Fusion revealed unobserved cells")
         fused.preview.save(folder/(scene+".png"))
-        rows.append(dict(scene=scene, original=base.decision["status"],
+        changed.preview.save(folder/(scene+"-change.png"))
+        rows.append(dict(change_only=changed.decision["status"],
+                         change_only_cm=changed.decision["widest_confirmed_cm"], scene=scene, original=base.decision["status"],
                          summed=compare(base.grid)["summed"], fused=fused.decision["status"],
                          original_cm=base.decision["widest_confirmed_cm"],
                          fused_cm=fused.decision["widest_confirmed_cm"]))

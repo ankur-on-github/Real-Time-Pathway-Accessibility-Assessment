@@ -33,3 +33,16 @@ class SupportTests(unittest.TestCase):
         fused = analyse_frame(frame, ref, setup, "ai", 5, mask, predictor=Accept())
         self.assertTrue((fused.grid == UNKNOWN).any())
         np.testing.assert_array_equal(base.grid, fused.grid)
+
+    def test_only_new_loss_can_veto_geometry(self):
+        frame, ref, setup, _ = fixture("Edge box")
+        class Support:
+            epoch = 1
+            def support(self, rgb):
+                return np.full(rgb.shape[:2], rgb is ref, dtype=bool)
+
+        veto = analyse_frame(frame, ref, setup, "change", 5, predictor=Support(), change_only=True)
+        self.assertEqual(veto.decision["status"], "uncertain")
+        empty = analyse_frame(ref, ref, setup, "empty", 5, predictor=Support(), change_only=True)
+        self.assertEqual(empty.decision["status"], "passable")
+        self.assertEqual(empty.decision["ai_mode"], "change")
