@@ -42,7 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
-| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | M11.8 next | M7, M8 | In progress |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -136,7 +136,7 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 - [x] **M11.5** Evaluate the selected checkpoint on held-out images with IoU, precision, recall and F1.
 - [x] **M11.6** Integrate the segmentation output with the calibrated planner while preserving uncertainty.
 - [x] **M11.7** Test image and video inference, including cases without calibration.
-- [ ] **M11.8** Compare methods on identical inputs and document limitations and next steps.
+- [x] **M11.8** Compare methods on identical inputs and document limitations and next steps.
 
 ## Field tests
 
@@ -218,5 +218,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.5 | 143 test frames from four videos. Floor IoU 93.43%, obstacle-region IoU 87.69%. | M11.6 |
 | 22 Dec 2026 | M11.6 | Support can only remove free cells. Verified 30 simulated live assessments in six seconds. | M11.7 |
 | 22 Dec 2026 | M11.7 | Validation image and 29 decoded clip frames checked on CUDA. No metric result. | M11.8 |
+| 22 Dec 2026 | M11.8 | Strict support withheld both clear scenes. Keep AI optional. | Field checks deferred |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

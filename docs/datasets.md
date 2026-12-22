@@ -64,3 +64,16 @@ python main.py segment --video path/to/video.mp4
 Use the checkpoint from training. The tool writes an overlay plus timing metadata in a new local results folder. For a still, it also saves the separate probability images. Teal indicates predicted free space, orange indicates the predicted obstacle region, and the original colours remain elsewhere. The uncalibrated mode never outputs centimetres or clearance decisions.
 
 A native 1280 × 2276 validation photo and an ordered 29-frame clip assembled from a single validation source were checked on CUDA. The original source recording is not distributed. The synthetic clip uses sampled images at 320 × 568 and 4 fps. All 29 output frames decoded. Median inference after the first frame was 4.5 ms, excluding decoding, overlay drawing and encoding.
+
+## M11.8 · Paired comparison
+
+Run `python ai_review.py` to repeat the validation media checks and compare the original and AI-assisted map on eight development camera pairs. The source and overlays stay local. [Recorded comparison](ai/review.json).
+
+| Input | Geometry only | Strict AI support |
+| --- | --- | --- |
+| Empty and edge box | 2 passable | 2 uncertain |
+| Centre box | 1 blocked | 1 blocked |
+| Hidden floor and shadow | 2 uncertain | 2 uncertain |
+| 85, 90 and 95 cm openings | 3 uncertain | 3 uncertain |
+
+On held-out mobile images the model improved floor IoU by 27.21 percentage points over the position prior. On the stylised synthetic camera pairs it removed all complete observed routes. A zero observed width here means no supported route through the full frame. It does not establish a physical width of zero. Strong image scores alone therefore do not justify making the strict mask mandatory. The previous depth tool estimates isolated widths and has no equivalent pixel target. Metric comparison needs measured scenes.
