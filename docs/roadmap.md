@@ -6,7 +6,7 @@ Computer Vision · VIT Chennai · Project report
 
 Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M11 branch `feature/dataset-ai`
 
-> **Development prototype reviewed.** M5.2 remains deferred. Real scale, obstacle checks, stable live throughput and held-out evaluation remain open. [Development report](development-report.md)
+> **[Dataset and AI development](datasets.md) completed on development data.** M5.2 remains deferred. Real scale, obstacle checks, stable live throughput and held-out evaluation remain open. [Development report](development-report.md)
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -42,7 +42,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
-| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | In progress |
+| M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -73,7 +73,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue M11 on `feature/dataset-ai`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
+M11 software and dataset checks are complete on `feature/dataset-ai`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -129,7 +129,7 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 
 Keep M5.2 deferred. This phase evaluates image segmentation independently of metric accuracy. Keep raw images, annotations, private outputs and weights outside Git. Preserve source video splits. Select models on validation data and reserve the test set for the frozen model.
 
-- [ ] **M11.1** Download and verify Mobile Path Passability and check the matching Seoul images and measurements.
+- [x] **M11.1** Download and verify Mobile Path Passability and check the matching Seoul images and measurements.
 - [x] **M11.2** Convert annotations to aligned targets and audit splits and class coverage.
 - [x] **M11.3** Select a segmentation model and evaluate a reproducible baseline.
 - [x] **M11.4** Train on the GPU and save checkpoints with configuration and validation results.
@@ -171,7 +171,7 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 | Resource | Available now | Best use |
 | --- | --- | --- |
 | [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) | 994 images with labels, metadata and 30 separate source videos | Free-space masks and obstacle boxes. Preserve the source-video splits. A constrained label alone does not establish wheelchair clearance. |
-| [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) | Measurement CSV for 514 entries. Image archives transferring separately. Smallest listed width is 92 cm. | Additional width checks if the matching images are acquired. No below-90 cm example in these records. |
+| [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) | Measurement CSV for 514 entries. All 514 JPEG exports decoded and matched. Smallest listed width is 92 cm. | Separate width experiments after checking camera geometry and section correspondence. No below-90 cm example in these records. |
 | [GMRPD](https://github.com/HKUSTGZ-IADC/GMRPD) and [TrueSight](https://documents.uow.edu.au/~phung/TrueSight.html) | References only | Optional depth and scene recognition comparisons. Verify access terms before acquisition. |
 | Campus experiment | Still to collect | Main evidence for gap accuracy and continuous passage. |
 
@@ -220,5 +220,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.7 | Validation image and 29 decoded clip frames checked on CUDA. No metric result. | M11.8 |
 | 22 Dec 2026 | M11.8 | Strict support withheld both clear scenes. Keep AI optional. | Field checks deferred |
 | 22 Dec 2026 | M11.8 follow-up | [Change-only comparison](ai/change-review.json) retained both clear synthetic routes. All 73 tests passed. | Collect independent fixed-camera evidence later. |
+| 22 Dec 2026 | M11.1 complete | Verified 1,011 mobile files and five Seoul files. Matched 514 decoded photos by unique stem and dimensions. All 75 tests passed. | M5.2 still deferred. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

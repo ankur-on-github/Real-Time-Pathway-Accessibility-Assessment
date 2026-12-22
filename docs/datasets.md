@@ -9,7 +9,7 @@ Run from the repository root in an environment with CUDA-enabled PyTorch and tor
 
 The mobile annotations distinguish visible free-space polygons from rectangular obstacle regions. Seoul contains field attributes on a different collection. Never merge its width labels into the mobile masks. Use Seoul separately once the imagery is paired. The 514 listed measurements range from 0.92 to 10.15 m. None is below the 90 cm example requirement. The local scale check remains pending.
 
-All 1,011 mobile files passed checksum verification, including 994 JPEGs. The Seoul CSV and protocol ZIP passed their published MD5 checks. Image downloads are tracked separately.
+All 1,011 mobile files passed checksum verification, including 994 JPEGs. All five Seoul files passed their published MD5 checks. Each of the three image archives was verified before decoding. The archives contained 170, 170 and 174 images. All 514 exported JPEGs matched unique source IDs and the expected pixel dimensions, including 464 names originally ending in HEIC. These images were reserved for separate experiments and did not enter training.
 
 ## M11.2 · Prepare targets
 

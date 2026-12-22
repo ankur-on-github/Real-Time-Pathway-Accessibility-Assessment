@@ -16,7 +16,7 @@ Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline 
 
 ## Overview
 
-Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Only simulated scenes have been checked. A single uncalibrated photo still produces opening estimates only.
+Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Route validation uses simulated scenes. The optional segmentation model was evaluated on real mobile frames. A single uncalibrated photo still produces opening estimates only.
 
 ## Team progress
 
