@@ -15,7 +15,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** Calibrate a fixed camera over a level test area. Compare the projected obstacle footprints with measured positions, and preserve hidden areas as unknown before running the route check.
+- **What comes next.** Connect the M6 grid to the M4 route check on simulated scenes. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -31,6 +31,23 @@ Open **Open Calibration.cmd** on the configured Windows computer. Choose **Examp
 Each export creates a new `results/calibration-…/` folder. Use `overhead.png` for measurements, `comparison.png` for the labelled preview and `setup.json` to repeat the mapping. Pixel (0, 0) is the near left corner. The output includes the origin and every full pixel step inside the measured extent. A 200 cm span at 1 cm per pixel therefore has 201 sample positions. The preview scales the image to fit the screen.
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
+
+## M6 · Map obstacles and measure gaps
+
+Double-click **Open Ground Map.cmd** and select **Yes** for five simulated scenes or **No** for a saved calibration and a pair of matching photographs. The empty reference and current scene must come from the same fixed camera at the calibrated resolution, crop and zoom. The tool checks dimensions only. A shifted camera requires a new calibration and reference.
+
+```powershell
+python map_ground.py --demo
+python map_ground.py --setup setup.json --empty empty.png --current current.png --cell 5
+```
+
+Use the actual paths. Cell size is in centimetres. Choose a multiple of the calibration scale that divides the path length. A partial strip at the right edge is excluded and reported in centimetres. By default the measured rectangle defines the path. Optional command-line flags `--pathway path.png` and `--visible visible.png` take aligned binary images at camera resolution. White means inside the path or visible. Black means outside the path or hidden respectively.
+
+Look under `results/mapping-…/`. Each run saves the setup, a labelled comparison, evidence and grid images, `grid.npy` and `sections.json`. Read the maps from the top entrance to the bottom exit. Green cells are provisionally free (0), dark cells are contact estimates or boundaries (1), and amber cells are unknown (2). The red line is one sample cross-section. Each row in the JSON lists the start distance from the entrance, spans measured from the left, their widths, the largest gap and the sum.
+
+The algorithm compensates for moderate exposure changes and searches for colour changes relative to the empty image. It estimates a narrow contact band from the nearest edge of each connected change. The rest of the changed region stays unknown. A cell counts as free only if every sampled point is free. Brightness-only shadows can reduce observed space. Low-contrast objects can go undetected, coloured shadows can look like objects, and merged or overhanging objects can have misleading edges. This is an experimental map, not a route decision.
+
+The demo repeats each layout with 5 cm and 1 cm cells. On the 180 cm synthetic path the edge box leaves 120 cm at both scales. For the centred box, the left gap is 55 cm at 5 cm resolution and 60 cm at 1 cm resolution. The right gap is 60 cm in both. The shadow and hidden patch remain unknown. Physical measurements are pending.
 
 ## Try the wheelchair route demo
 

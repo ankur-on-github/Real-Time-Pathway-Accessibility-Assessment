@@ -6,7 +6,7 @@ Computer Vision · VIT Chennai · Project report
 
 Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Local code baseline `ec778e2`
 
-> **Resume at M5.2 — Check the scale in a real scene.** M5.1 passed the synthetic geometry checks. Use a fixed camera, four measured corners and six independent spans before making field accuracy claims.
+> **Next software task — M7.1.** Connect M6 maps to the existing route checker on synthetic scenes. M5.2 is deferred until the physical photographs and measurements are available. Keep all field accuracy claims pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -36,8 +36,8 @@ The sequence below is the working order. The session ranges are estimates for th
 | M2 | Manual ground measurements | Done on examples | M1 | Complete |
 | M3 | Photo estimates and dataset review | Prototype done | M1 | Complete |
 | M4 | Wheelchair route search | Done on simulated maps | M1 | Complete |
-| M5 | Scaled overhead view from the camera | M5.1 done · M5.2 next | M2 | 2–3 sessions |
-| M6 | Map obstacles and unseen ground | Planned | M5 | 2–3 sessions |
+| M5 | Scaled overhead view from the camera | M5.1 done · M5.2 deferred | M2 | 2–3 sessions |
+| M6 | Map obstacles and unseen ground | Implemented on synthetic scenes | M5.1 | 2–3 sessions |
 | M7 | Complete a route check from one real scene | Planned | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Planned | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Planned | M7, M8 | 2–4 sessions |
@@ -72,6 +72,8 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
+Use the [M6 examples](../README.md) to start M7.1. Use the latest branch `feature/obstacle-mapping` as the base until merged. The field task below remains open.
+
 ### M5.2 · Prove the scale in a real scene
 
 **[Open the field guide](field-check.md)** · The six-span comparison tool is ready. Physical data is pending. Keep M5.2a–c open until evidence is recorded.
@@ -86,9 +88,13 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 
 ### M6 · Map the ground
 
-- [ ] **M6.1** Compare the current frame to the empty reference in [obstacle_detection.py](../src/obstacle_detection.py). Begin with one stationary box. Separate lighting changes and shadows from physical obstacles. Estimate the contact area on the floor. Projecting the whole upright object would distort its footprint.
-- [ ] **M6.2** Mark the path boundary, occupied footprints and unseen ground. Convert aligned masks into the existing grid with free, blocked and unknown cells. Keep the centimetres-per-cell scale explicit. Show the masks beside the original photograph.
-- [ ] **M6.3** Implement [gap_estimation.py](../src/gap_estimation.py). Measure each consecutive run of free cells and its position. Keep separate values for the largest individual gap and the sum across that row. Test a finer grid to check whether the result changes.
+- [x] **M6.1** Compare the current frame to the empty reference in [obstacle_detection.py](../src/obstacle_detection.py). Begin with one stationary box. Separate lighting changes and shadows from physical obstacles. Estimate the contact area on the floor. Projecting the whole upright object would distort its footprint.
+- [x] **M6.2** Mark the path boundary, occupied footprints and unseen ground. Convert aligned masks into the existing grid with free, blocked and unknown cells. Keep the centimetres-per-cell scale explicit. Show the masks beside the original photograph.
+- [x] **M6.3** Implement [gap_estimation.py](../src/gap_estimation.py). Measure each consecutive run of free cells and its position. Keep separate values for the largest individual gap and the sum across that row. Test a finer grid to check whether the result changes.
+
+**Synthetic checks passed.** The five layouts in `python map_ground.py --demo` cover empty, edge, centre, hidden patch and shadow. The box contact row starts 100 cm from the entrance at both scales. At 1 cm per cell the two central gap edges match the known 60 and 120 cm coordinates. At 5 cm per cell the left edge is 5 cm early and the right edge matches. The simulated shadow produced unknown cells and no blocked cells.
+
+- [ ] **M6 field check after M5.2.** Repeat with a measured box and independently marked contact points under changing light. Record edge errors, missed obstacles and shadow effects.
 
 **Finish when** an empty path, an edge obstacle, a central obstacle and a hidden patch each produce inspectable maps. Check visible edges against measured positions. Verify that a boundary is never counted as open and that occluded floor remains unknown. Record edge errors and the effect of shadows.
 
@@ -177,5 +183,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M1–M4 reviewed | Local baseline `ec778e2`. All 20 tests passed. No calibrated scene-to-route result yet. | M5.1a · Map four measured points using a synthetic fixture. |
 | 22 Dec 2026 | M5.1a–c complete | 27 tests passed. Five independent synthetic marker centres, maximum error 0.173 px rounded up. Saved setup reproduced the same pixels. | M5.2a · Capture the fixed empty scene and measurements. |
 | 22 Dec 2026 | M5.2 preparation | Six-span tool and guide added. 29 tests passed, simulated GUI run verified. No field measurements yet. | M5.2a · Fix the camera and capture the reference. |
+| 22 Dec 2026 | M6.1–M6.3 software | 38 tests passed. M5.2 and M6 field checks remain pending. Run Open Ground Map.cmd to inspect five fixtures. | M7.1 · Feed simulated grids into the route checker. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
