@@ -6,7 +6,7 @@ Computer Vision · VIT Chennai · Project report
 
 Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Local code baseline `ec778e2`
 
-> **Next software task — M7.1.** Connect M6 maps to the existing route checker on synthetic scenes. M5.2 is deferred until the physical photographs and measurements are available. Keep all field accuracy claims pending.
+> **Next software task — M7.2.** Display the route and bottleneck on the map and camera image. M7.1 passed on simulations. M5.2 and the M6 field checks remain deferred.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -38,7 +38,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M4 | Wheelchair route search | Done on simulated maps | M1 | Complete |
 | M5 | Scaled overhead view from the camera | M5.1 done · M5.2 deferred | M2 | 2–3 sessions |
 | M6 | Map obstacles and unseen ground | Implemented on synthetic scenes | M5.1 | 2–3 sessions |
-| M7 | Complete a route check from one real scene | Planned | M4, M6 | 2–3 sessions |
+| M7 | Complete a route check from one real scene | M7.1 simulated, M7.2 next | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Planned | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Planned | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Planned | M9 | 2–3 sessions |
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Use the [M6 examples](../README.md) to start M7.1. Use the latest branch `feature/obstacle-mapping` as the base until merged. The field task below remains open.
+Start M7.2 from `feature/scene-clearance` until merged. Use the route coordinates in `assessment.json` and the saved setup to test overlays on the simulated layouts. The field task below remains open.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -102,7 +102,7 @@ This target is a project planning choice. Passing it tests geometry only. End-to
 
 ### M7 · Connect a real image to the route planner
 
-- [ ] **M7.1** Feed the measured grid into `assess(grid, cm_per_cell, width_cm, margin_cm)`. Verify units and axis order with a known off-centre example. Keep the manual grid editor and the uncalibrated photo tool available for diagnosis.
+- [x] **M7.1** Feed the measured grid into `assess(grid, cm_per_cell, width_cm, margin_cm)`. Verify units and axis order with a known off-centre example. Keep the manual grid editor and the uncalibrated photo tool available for diagnosis.
 - [ ] **M7.2** Implement the combined display in [visualization.py](../src/visualization.py). Draw the route and narrowest point on the map and project them back onto the photograph. Show the width required, width available, individual openings, status and reason. Save the map, overlay and machine-readable result together.
 - [ ] **M7.3** Add an uncertainty rule for marginal cases. Use development measurements and grid sensitivity to bound the error. If that interval crosses the requested clearance, return uncertain. Keep this error allowance separate from the user's side margin.
 
@@ -184,5 +184,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M5.1a–c complete | 27 tests passed. Five independent synthetic marker centres, maximum error 0.173 px rounded up. Saved setup reproduced the same pixels. | M5.2a · Capture the fixed empty scene and measurements. |
 | 22 Dec 2026 | M5.2 preparation | Six-span tool and guide added. 29 tests passed, simulated GUI run verified. No field measurements yet. | M5.2a · Fix the camera and capture the reference. |
 | 22 Dec 2026 | M6.1–M6.3 software | 38 tests passed. M5.2 and M6 field checks remain pending. Run Open Ground Map.cmd to inspect five fixtures. | M7.1 · Feed simulated grids into the route checker. |
+| 22 Dec 2026 | M7.1 · Simulations | [Ten map-to-route checks](m7-1-simulated.csv), mirrored geometry and margin changes verified. 41 tests passed. | M7.2 · Overlay confirmed routes and bottlenecks. M5.2 still pending. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

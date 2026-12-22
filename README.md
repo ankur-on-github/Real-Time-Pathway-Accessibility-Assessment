@@ -8,14 +8,14 @@ Ankur Yadav and Rishav Kumar
 
 ## Overview
 
-Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype estimates opening widths from photos and checks continuous routes on separate, measured example grids. It cannot yet check a complete route directly from a photograph.
+Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Only simulated scenes have been checked. A single uncalibrated photo still produces opening estimates only.
 
 ## Team progress
 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** Connect the M6 grid to the M4 route check on simulated scenes. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** Draw the route and its tightest point on the overhead view and original image. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -32,6 +32,14 @@ Each export creates a new `results/calibration-…/` folder. Use `overhead.png` 
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
 
+## M7.1 · Check a route from a camera pair
+
+Open **Open Ground Map.cmd** and enter the wheelchair width and the extra clearance on each side. Select **Yes** to run the simulations. To repeat from the command line, run `python map_ground.py --demo --width 70 --margin 10`. The same options apply to the fixed-camera command below.
+
+The route checker receives the complete grid at its original scale. Each run saves `assessment.json` with the inputs, decision, largest confirmed continuous width, minimum row total and route coordinates. Coordinates are [x, y] in centimetres from the entrance's left corner, with y increasing toward the exit. Only passable examples include a route and a bottleneck. A blocked result rules out passage even if unseen ground is open. An uncertain result means that unseen ground could change the decision. All outputs remain experimental pending M5.2 and field checks.
+
+The demo writes `summary.csv` across both grid resolutions. See the [ten simulated results](docs/m7-1-simulated.csv) for the 90 cm requirement. The centre box has two 60 cm gaps at its front edge on the 1 cm grid. Because the map treats unseen ground behind it conservatively, the widest confirmed route is only 56 cm. Even the minimum row total of 111 cm would incorrectly suggest passage if used alone.
+
 ## M6 · Map obstacles and measure gaps
 
 Double-click **Open Ground Map.cmd** and select **Yes** for five simulated scenes or **No** for a saved calibration and a pair of matching photographs. The empty reference and current scene must come from the same fixed camera at the calibrated resolution, crop and zoom. The tool checks dimensions only. A shifted camera requires a new calibration and reference.
@@ -45,7 +53,7 @@ Use the actual paths. Cell size is in centimetres. Choose a multiple of the cali
 
 Look under `results/mapping-…/`. Each run saves the setup, a labelled comparison, evidence and grid images, `grid.npy` and `sections.json`. Read the maps from the top entrance to the bottom exit. Green cells are provisionally free (0), dark cells are contact estimates or boundaries (1), and amber cells are unknown (2). The red line is one sample cross-section. Each row in the JSON lists the start distance from the entrance, spans measured from the left, their widths, the largest gap and the sum.
 
-The algorithm compensates for moderate exposure changes and searches for colour changes relative to the empty image. It estimates a narrow contact band from the nearest edge of each connected change. The rest of the changed region stays unknown. A cell counts as free only if every sampled point is free. Brightness-only shadows can reduce observed space. Low-contrast objects can go undetected, coloured shadows can look like objects, and merged or overhanging objects can have misleading edges. This is an experimental map, not a route decision.
+The algorithm compensates for moderate exposure changes and searches for colour changes relative to the empty image. It estimates a narrow contact band from the nearest edge of each connected change. The rest of the changed region stays unknown. A cell counts as free only if every sampled point is free. Brightness-only shadows can reduce observed space. Low-contrast objects can go undetected, coloured shadows can look like objects, and merged or overhanging objects can have misleading edges. The route decision inherits these limitations.
 
 The demo repeats each layout with 5 cm and 1 cm cells. On the 180 cm synthetic path the edge box leaves 120 cm at both scales. For the centred box, the left gap is 55 cm at 5 cm resolution and 60 cm at 1 cm resolution. The right gap is 60 cm in both. The shadow and hidden patch remain unknown. Physical measurements are pending.
 
