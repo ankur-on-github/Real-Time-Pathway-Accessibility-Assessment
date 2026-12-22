@@ -8,7 +8,21 @@ Ankur Yadav and Rishav Kumar
 
 Can an object of a given width travel from one end of a pathway to the other? We plan to use a single fixed camera to estimate the widest continuous route, locate its narrowest point and show how the route changes as obstacles move.
 
-**Current status** — The starter imports the planned modules and prints an example configuration. Camera capture, vision algorithms, route assessment, live visualisation and experiments are pending.
+**Current status** — A manual photo tool measures ground distances from marked points. Automatic obstacle detection, continuous route assessment, live video and field validation are pending.
+
+## Try a manual measurement
+
+Run `python measure.py` with Python and Tkinter. In the demo, click the four white corners clockwise from the top left, then the two cyan dots from left to right. The synthetic gap is 120 cm. Use **Undo** to correct a click or **New gap** to keep the same calibration.
+
+1. Mark a rectangle on level ground with its length along the pathway. Measure its width and length in centimetres. Include the entire test area inside it.
+2. Photograph the rectangle and obstacles from a fixed angle with all corners visible. Choose **Open PNG** and enter the two measured dimensions. Use a frame with minimal lens distortion.
+3. Click far left, far right, near right and near left. Mark the two facing obstacle edges where they meet the ground at the same distance along the pathway.
+4. Read **Across** for the lateral separation. **Ground distance** is the straight line between clicks. If **Depth difference** is appreciable, the points are staggered. Re-mark them on the same cross-section before interpreting the gap.
+5. Check the reading against an independent tape measurement. Repeat at several depths and record the absolute errors. Do not infer a safe wheelchair route from one section. A route also needs continuous clearance and room to manoeuvre.
+
+The demo uses synthetic geometry. The tests in `python -m unittest discover` check the mapping and invalid inputs. Real-world accuracy remains unknown.
+
+**Related work** — [WalkSafe](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/gaps.py) estimates openings from a depth map and camera field of view. This tool independently maps marked ground points onto a measured rectangle using projective geometry. It includes no WalkSafe source or weights.
 
 ## Problem and motivation
 
@@ -58,6 +72,7 @@ Python provides the application and search logic. OpenCV and NumPy are planned f
 
 ```text
 main.py              Starter entry point
+measure.py           Manual PNG measurement and synthetic demo
 config/settings.py   Example clearance in centimetres
 src/                 Calibration, perspective transform, obstacle detection,
                      occupancy grid, gap estimation, path assessment, visualisation
