@@ -6,9 +6,74 @@ Ankur Yadav and Rishav Kumar
 
 ## Overview
 
-Can an object of a given width travel from one end of a pathway to the other? We plan to use a single fixed camera to estimate the widest continuous route, locate its narrowest point and show how the route changes as obstacles move.
+Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The current prototype estimates the width of openings in a single photo. It cannot yet tell whether a wheelchair can travel the whole route.
 
-**Current status** — The starter imports the planned modules and prints an example configuration. Camera capture, vision algorithms, route assessment, live visualisation and experiments are pending.
+## Team progress
+
+- **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
+- **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
+- **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
+- **What comes next.** Measure real gaps with a tape, compare those measurements with the estimates and test two layouts with the same total free space. Then add adjustable wheelchair width and side clearance, and check whether a continuous route exists around the obstacles.
+
+For example, a 90 cm clearance requirement could fit through a single 120 cm opening. Two separate 60 cm openings would be too narrow. Even the wider opening only tells us about one section of the path.
+
+## Estimate openings in a photograph
+
+On the configured Windows computer, double-click **Open Photo Tool.cmd**, choose a JPEG, PNG or WebP, and wait for the numbered overlay. Toggle **Show depth map** to inspect what the model saw. Each run saves an annotated photo, a depth visualisation and a JSON report under a new local `results/photo-…` directory. Keep these files private if the scene contains people.
+
+For a fresh installation, use Python with Tkinter and a virtual environment. Run these commands in the repository root.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-depth.txt
+.\.venv\Scripts\python.exe photo_gaps.py
+```
+
+For batch processing, append one or more image paths to the last command. The model loader uses a local DepthPro snapshot inside the virtual environment when present. Otherwise it downloads [Apple Depth Pro](https://huggingface.co/apple/DepthPro-hf/tree/de816c8ce7168afcb231f96d501d72b869d0beda) on first use (about 1.9 GB). Inference runs locally on CPU or a supported CUDA installation. No photo upload to a server is required.
+
+The photo tool displays the device and elapsed time after each analysis. The first photo includes model startup. Keep the window open to reuse the model. CUDA inference uses half precision with full-precision depth postprocessing. CPU inference uses full precision.
+
+For the tested Windows x64 Python 3.15 environment with an RTX 4060 Laptop GPU, install these CUDA builds after installing the depth requirements. A CPU-only PyTorch build cannot use the GPU.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1+cu126 torchvision==0.29.1+cu126
+```
+
+### Interpreting the numbers
+
+Aim straight down the path with both obstacles visible from the middle to three quarters of the way down the photo. The original WalkSafe percentile detector remains available in the depth baseline below. The photo tool instead pairs a depth increase with a depth decrease across six horizontal bands. It discards spans touching the frame and estimates lateral width as pixel span times nearer boundary depth divided by the model's estimated focal length in pixels. This projects both endpoints onto a common plane. Only compare edges at approximately the same distance from the camera.
+
+The detector looks for a 7% depth change over approximately 1% of the image width, at least 50 pixels between edges and 5% contrast inside the gap. Amber indicates a detection in only two consecutive bands or an edge depth difference over 25%. These are heuristic thresholds. Check the overlay even for unflagged results. A candidate can reflect open ground, shadows or perspective instead of two object boundaries. No detection means insufficient evidence. The tool cannot certify a wheelchair route. Check known widths with a tape measure before drawing conclusions.
+
+The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. Live video, continuous route assessment and field validation remain pending.
+
+## Try a manual measurement
+
+Run `python measure.py` with Python and Tkinter. In the demo, click the four white corners clockwise from the top left, then the two cyan dots from left to right. The synthetic gap is 120 cm. Use **Undo** to correct a click or **New gap** to keep the same calibration.
+
+1. Mark a rectangle on level ground with its length along the pathway. Measure its width and length in centimetres. Include the entire test area inside it.
+2. Photograph the rectangle and obstacles from a fixed angle with all corners visible. Choose **Open PNG** and enter the two measured dimensions. Use a frame with minimal lens distortion.
+3. Click far left, far right, near right and near left. Mark the two facing obstacle edges where they meet the ground at the same distance along the pathway.
+4. Read **Across** for the lateral separation. **Ground distance** is the straight line between clicks. If **Depth difference** is appreciable, the points are staggered. Re-mark them on the same cross-section before interpreting the gap.
+5. Check the reading against an independent tape measurement. Repeat at several depths and record the absolute errors. Do not infer a safe wheelchair route from one section. A route also needs continuous clearance and room to manoeuvre.
+
+The demo uses synthetic geometry. The tests in `python -m unittest discover` check the mapping and invalid inputs. Real-world accuracy remains unknown.
+
+## WalkSafe depth baseline
+
+The manual tool uses independent geometry. A separate comparison tool uses [WalkSafe by shahalam22](https://github.com/shahalam22/WalkSafe/tree/5c33a15e34af270545024089b1b73beee2c22cb1). The file `src/walksafe/gaps.py` comes from upstream `pipeline/gaps.py` with only the configuration import changed to a relative import. The gap and colour settings in `src/walksafe/__init__.py` come from upstream `config.py`. The authorisation reported by the project team does not establish a general licence for downstream users.
+
+From the repository root in PowerShell, use the project virtual environment with NumPy installed.
+
+```powershell
+.\.venv\Scripts\python.exe depth_gaps.py
+.\.venv\Scripts\python.exe depth_gaps.py data/images/depth.npy --clearance-cm 90
+.\.venv\Scripts\python.exe -m unittest discover
+```
+
+The first command generates two synthetic examples. For the second, provide your own 2D array of positive metric depths in metres. Ordinary photographs need a separate depth estimation step. No model weights are included.
+
+The detector uses relative depth in the lower image and a default horizontal field of view of 70 degrees. It assumes the median depth in an opening represents the plane where the width should be measured. Visible background behind an obstacle can make that estimate too large. The wrapper rejects invalid maps and ambiguous full-frame detections. Compare against tape measurements before interpreting estimates. A width comparison alone cannot confirm wheelchair access.
 
 ## Problem and motivation
 
@@ -58,6 +123,8 @@ Python provides the application and search logic. OpenCV and NumPy are planned f
 
 ```text
 main.py              Starter entry point
+photo_gaps.py        Automatic photo analysis and local image picker
+measure.py           Manual PNG measurement and synthetic demo
 config/settings.py   Example clearance in centimetres
 src/                 Calibration, perspective transform, obstacle detection,
                      occupancy grid, gap estimation, path assessment, visualisation
@@ -82,7 +149,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python main.py` after cloning. The starter uses only the standard library. For later vision work, install the dependencies inside the environment with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` on Windows or `.venv/bin/python -m pip install -r requirements.txt` on macOS or Linux.
+On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python main.py` after cloning. The starter uses only the standard library. The photo tool also needs the dependencies in requirements-depth.txt. For later vision work, install the dependencies inside the environment with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` on Windows or `.venv/bin/python -m pip install -r requirements.txt` on macOS or Linux.
 
 ### Expected starter output
 
