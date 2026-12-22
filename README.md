@@ -6,7 +6,16 @@ Ankur Yadav and Rishav Kumar
 
 ## Overview
 
-Can an object of a given width travel from one end of a pathway to the other? We plan to use a single fixed camera to estimate the widest continuous route, locate its narrowest point and show how the route changes as obstacles move.
+Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The current prototype estimates the width of openings in a single photo. It cannot yet tell whether a wheelchair can travel the whole route.
+
+## Team progress
+
+- **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
+- **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
+- **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
+- **What comes next.** Measure real gaps with a tape, compare those measurements with the estimates and test two layouts with the same total free space. Then add adjustable wheelchair width and side clearance, and check whether a continuous route exists around the obstacles.
+
+For example, a 90 cm clearance requirement could fit through a single 120 cm opening. Two separate 60 cm openings would be too narrow. Even the wider opening only tells us about one section of the path.
 
 ## Estimate openings in a photograph
 
