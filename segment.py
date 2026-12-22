@@ -1,5 +1,7 @@
 """Visualise learned image evidence without asserting metric clearance."""
 import argparse
+import csv
+import zipfile
 from datetime import datetime
 import json
 import os
@@ -30,7 +32,22 @@ def overlay(rgb, scores):
     return image
 
 
-def process(predictor, folder, image=None, video=None):
+def seoul_frame(index, root=DATA/"seoul"):
+    """Read one verified archive member. The measured width never enters inference."""
+    from PIL import Image, ImageOps
+    with (root/"pairs.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    if not 1 <= index <= len(rows):
+        raise ValueError(f"Select a Seoul row from 1 to {len(rows)}")
+    item = rows[index-1]
+    with zipfile.ZipFile(root/Path(item["archive"]).name) as z:
+        with z.open(item["member"]) as stream, Image.open(stream) as source:
+            rgb = ImageOps.exif_transpose(source).convert("RGB")
+            rgb.thumbnail((1280,1280), Image.Resampling.LANCZOS)
+            return np.asarray(rgb)
+
+
+def process(predictor, folder, image=None, video=None, seoul=None):
     folder.mkdir(parents=True)
     times = []
 
@@ -40,8 +57,8 @@ def process(predictor, folder, image=None, video=None):
         times.append((perf_counter()-t)*1000)
         return scores, cv2.cvtColor(overlay(rgb, scores), cv2.COLOR_RGB2BGR)
 
-    if image:
-        rgb = np.asarray(read_image(image))
+    if image or seoul is not None:
+        rgb = seoul_frame(seoul) if seoul is not None else np.asarray(read_image(image))
         scores, panel = infer(rgb)
         for label, values in zip(("floor", "box-region"), scores):
             if not cv2.imwrite(str(folder/(label+".png")), np.uint8(values*255)):
@@ -81,6 +98,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--pick", action="store_true", help="Choose a local image or video")
+    group.add_argument("--seoul", type=int, help="Verified local Seoul row, starting at 1")
     group.add_argument("--image", type=Path)
     group.add_argument("--video", type=Path)
     parser.add_argument("--model", type=Path, default=DATA/"model"/"best.pt")
@@ -105,6 +123,6 @@ if __name__ == "__main__":
     from src.predictor import Predictor
     model = Predictor(args.model)
     output = RESULTS/datetime.now().strftime("segment-%Y%m%d-%H%M%S-%f")
-    print(process(model, output, args.image, args.video), output)
+    print(process(model, output, args.image, args.video, args.seoul), output)
     if args.pick and os.name == "nt":
         os.startfile(output/("overlay.png" if args.image else "overlay.mp4"))

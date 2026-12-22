@@ -221,5 +221,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.8 | Strict support withheld both clear scenes. Keep AI optional. | Field checks deferred |
 | 22 Dec 2026 | M11.8 follow-up | [Change-only comparison](ai/change-review.json) retained both clear synthetic routes. All 73 tests passed. | Collect independent fixed-camera evidence later. |
 | 22 Dec 2026 | M11.1 complete | Verified 1,011 mobile files and five Seoul files. Matched 514 decoded photos by unique stem and dimensions. All 75 tests passed. | M5.2 still deferred. |
+| 22 Dec 2026 | M11.7 Seoul | Verified local archive inference for rows 1, 171 and 341 without using reference widths. | Metric field testing still deferred. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

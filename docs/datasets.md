@@ -61,6 +61,8 @@ python main.py segment --image path/to/photo.jpg
 python main.py segment --video path/to/video.mp4
 ```
 
+After Seoul verification run `python main.py segment --seoul 1` to try a row from 1 through 514 without extracting archives. The reader corrects orientation and limits the longest edge to 1280 pixels. Neither the recorded width nor coordinates enter the model. Rows 1, 171 and 341 ran on CUDA, one per archive. This checks input handling only. No segmentation labels or camera calibration were assumed.
+
 Use the checkpoint from training. The tool writes an overlay plus timing metadata in a new local results folder. For a still, it also saves the separate probability images. Teal indicates predicted free space, orange indicates the predicted obstacle region, and the original colours remain elsewhere. The uncalibrated mode never outputs centimetres or clearance decisions.
 
 A native 1280 × 2276 validation photo and an ordered 29-frame clip assembled from a single validation source were checked on CUDA. The original source recording is not distributed. The synthetic clip uses sampled images at 320 × 568 and 4 fps. All 29 output frames decoded. Median inference after the first frame was 4.5 ms, excluding decoding, overlay drawing and encoding.

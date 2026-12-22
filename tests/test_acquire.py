@@ -30,6 +30,10 @@ class SeoulTests(unittest.TestCase):
                     z.writestr(f"IMG_{i}.jpg", data.getvalue())
                     z.writestr(f"__MACOSX/._IMG_{i}.jpg", b"skip")
             check_seoul(folder, expected=3)
+            from segment import seoul_frame
+            self.assertEqual(seoul_frame(1, folder).shape, (60,80,3))
+            with self.assertRaises(ValueError):
+                seoul_frame(0, folder)
             with (folder/"pairs.csv").open() as f:
                 self.assertEqual(len(list(csv.DictReader(f))), 3)
             path.write_text(chr(10).join([header]+rows+[rows[0]]))
