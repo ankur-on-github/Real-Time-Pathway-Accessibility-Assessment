@@ -13,6 +13,7 @@ COMMANDS = {
     "replay": ("replay.py",),
     "live": ("live.py",),
     "simulate": ("live.py", "--simulate"),
+    "walkthrough": ("walkthrough.py",),
     "compare": ("compare.py",),
 }
 

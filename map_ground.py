@@ -51,6 +51,14 @@ def fixture(scene):
     return frame, ref, setup, visible
 
 
+def move_box(edge, reference, shift):
+    """Translate just the synthetic box, leaving the original path edges intact."""
+    image = reference.copy()
+    y, x = np.nonzero(np.any(edge != reference, axis=2))
+    image[y, x+shift] = edge[y, x]
+    return image
+
+
 def assess_map(grid, cell, width, margin, extra_error=0):
     """Preserve the map orientation and export route points in ground centimetres."""
     if not np.isfinite(extra_error) or extra_error < 0:

@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from calibrate import Calibration, RESULTS, read_image
-from map_ground import analyse_frame, fixture
+from map_ground import analyse_frame, fixture, move_box
 from src.visualization import INK, PANEL_SIZE
 
 
@@ -37,7 +37,7 @@ def simulate(folder):
             frame = ref.copy()
             if 8 <= i < 26:
                 shift = min(90, (i-8)*15, (25-i)*15)
-                frame[168:261, 185+shift:275+shift] = edge[168:261, 185:275]
+                frame = move_box(edge, ref, shift)
             if 30 <= i < 34:
                 frame.fill(0)
             output.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))

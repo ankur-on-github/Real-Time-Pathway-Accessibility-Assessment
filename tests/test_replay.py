@@ -9,10 +9,15 @@ from unittest.mock import Mock
 import cv2
 import numpy as np
 
+from map_ground import fixture, move_box
 from replay import evaluate, frames, replay, simulate
 
 
 class ReplayTests(unittest.TestCase):
+    def test_box_does_not_move_ground(self):
+        edge, ref, *_ = fixture("Edge box")
+        np.testing.assert_array_equal(move_box(edge, ref, 90), fixture("Centre box")[0])
+
     def test_recording_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

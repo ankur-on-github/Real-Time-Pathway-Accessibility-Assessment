@@ -8,6 +8,8 @@ Ankur Yadav and Rishav Kumar
 
 [Setup and first run](#setup-and-first-run) · `python main.py` runs an offline example.
 
+Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. The timing card reports the earlier default benchmark.
+
 ## Overview
 
 Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Only simulated scenes have been checked. A single uncalibrated photo still produces opening estimates only.

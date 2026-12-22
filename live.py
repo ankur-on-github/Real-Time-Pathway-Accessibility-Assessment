@@ -71,8 +71,9 @@ def stale(sample, at):
 class SimulatedCamera(Camera):
     """Paced input with a textured, stationary background for timing checks."""
     def capture(self):
-        from map_ground import fixture
+        from map_ground import fixture, move_box
         edge, base, setup, _ = fixture("Edge box")
+        clean = base.copy()
         mask = np.zeros(base.shape[:2], np.uint8)
         cv2.fillConvexPoly(mask, np.int32(setup.corners), 1)
         rng = np.random.default_rng(8)
@@ -85,7 +86,9 @@ class SimulatedCamera(Camera):
             phase = (number % 120)
             if 30 <= phase < 100:
                 shift = min(90, (phase-30)*4, (99-phase)*4)
-                frame[168:261, 185+shift:275+shift] = edge[168:261, 185:275]
+                moved = move_box(edge, clean, shift)
+                changed = np.any(moved != clean, axis=2)
+                frame[changed] = moved[changed]
             number += 1
             self.latest = Sample(number, now(), frame)
             self.stop.wait(max(0, start+number/15-now()))
