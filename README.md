@@ -4,6 +4,8 @@
 
 Ankur Yadav and Rishav Kumar
 
+**[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Open an issue](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/issues/new/choose)**
+
 **[Open the project planner](docs/roadmap.md)** · [Next session](docs/roadmap.md#next-session) · [Field tests](docs/roadmap.md#field-tests) · [Session log](docs/roadmap.md#session-log)
 
 [Setup and first run](#setup-and-first-run) · `python main.py` runs an offline example.
@@ -268,7 +270,7 @@ notebooks/           Exploratory work
 results/             Local generated outputs
 tests/               Automated checks for geometry, photos and routes
 requirements.txt     Core numerical and vision dependencies
-CONTRIBUTING.md      Team workflow and task ownership
+CONTRIBUTING.md      Contribution and review standards
 ```
 
 ## Setup and first run
@@ -296,4 +298,4 @@ The [project planner](docs/roadmap.md) tracks milestones, dependencies, completi
 
 ## Team and contributions
 
-Ankur Yadav and Rishav Kumar will coordinate through GitHub Issues and review each other's pull requests. Follow the [contribution guide](CONTRIBUTING.md) before starting a branch. Keep recordings, private documents and generated results local.
+Anyone can pick up a ready task. Check open issues and pull requests first, then share the task ID, scope and working branch. Credit collaborators for code, measurements, testing, analysis, documentation and review. See the [contribution guide](CONTRIBUTING.md) for the workflow and the [code of conduct](CODE_OF_CONDUCT.md) for community expectations.
