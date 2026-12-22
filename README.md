@@ -6,6 +6,8 @@ Ankur Yadav and Rishav Kumar
 
 **[Open the project planner](docs/roadmap.md)** · [Next session](docs/roadmap.md#next-session) · [Field tests](docs/roadmap.md#field-tests) · [Session log](docs/roadmap.md#session-log)
 
+[Setup and first run](#setup-and-first-run) · `python main.py` runs an offline example.
+
 ## Overview
 
 Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Only simulated scenes have been checked. A single uncalibrated photo still produces opening estimates only.
@@ -170,7 +172,7 @@ Aim straight down the path with both obstacles visible from the middle to three 
 
 The detector looks for a 7% depth change over approximately 1% of the image width, at least 50 pixels between edges and 5% contrast inside the gap. Amber indicates a detection in only two consecutive bands or an edge depth difference over 25%. These are heuristic thresholds. Check the overlay even for unflagged results. A candidate can reflect open ground, shadows or perspective instead of two object boundaries. No detection means insufficient evidence. The tool cannot certify a wheelchair route. Check known widths with a tape measure before drawing conclusions.
 
-The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. Live video, photo-to-grid integration and field validation remain pending.
+The original [WalkSafe depth pipeline](https://github.com/shahalam22/WalkSafe/blob/5c33a15e34af270545024089b1b73beee2c22cb1/pipeline/depth.py) is adapted in `src/walksafe/depth.py` with package imports, lazy depth-only model loading and optional focal length output. The model loader adapts upstream `models.py`. The new edge pairing and projection are in `src/photo_analysis.py`. This optional depth estimate is separate from the calibrated live camera path. Field validation remains pending.
 
 ## Try a manual measurement
 
@@ -244,10 +246,10 @@ flowchart TD
 
 ## Technology and repository structure
 
-Python provides the application and search logic. OpenCV and NumPy are planned for image processing and grid operations. Matplotlib can be added later for report figures if needed.
+Python provides the application and search logic. OpenCV and NumPy process frames and grids. Pillow renders the review panels.
 
 ```text
-main.py              Starter entry point
+main.py              Prototype launcher
 photo_gaps.py        Automatic photo analysis and local image picker
 measure.py           Manual PNG measurement and synthetic demo
 config/settings.py   Example clearance in centimetres
@@ -259,31 +261,24 @@ docs/                Methodology and development roadmap
 notebooks/           Exploratory work
 results/             Local generated outputs
 tests/               Automated checks for geometry, photos and routes
-requirements.txt     Planned numerical and vision dependencies
+requirements.txt     Core numerical and vision dependencies
 CONTRIBUTING.md      Team workflow and task ownership
 ```
 
-## Setup and starter run
+## Setup and first run
 
-Use Python 3.10 or newer. From PowerShell on Windows, run the following commands.
+Use Python 3.10 or newer with Tkinter. Obtain the branch containing this README and open PowerShell at its root.
 
 ```powershell
-git clone https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment.git
-cd Real-Time-Pathway-Accessibility-Assessment
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m unittest discover
 ```
 
-On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python main.py` after cloning. The starter uses only the standard library. The photo tool also needs the dependencies in requirements-depth.txt. For later vision work, install the dependencies inside the environment with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` on Windows or `.venv/bin/python -m pip install -r requirements.txt` on macOS or Linux.
+Use `.venv/bin/python` on Linux and macOS. The default command records a synthetic video, replays it and prints the path to the annotated MP4. It requires no webcam, downloads or weights after installation. The fixed-camera path runs on CPU. The separate uncalibrated photo experiment uses `requirements-depth.txt`, optional CUDA and model weights.
 
-### Expected starter output
-
-```text
-Pathway accessibility starter
-Planned stages: src.calibration -> src.perspective_transform -> src.obstacle_detection -> src.occupancy_grid -> src.gap_estimation -> src.path_assessment -> src.visualization
-Example clearance: 90 cm
-Starter check passed. No video was processed.
-```
+Use `python main.py calibration` for the calibration example, `scenes` or `limits` for paired images, `simulate` for the moving obstacle, `compare` for the development report, and `live` to open the webcam. Pass options after a mode, for example `python main.py simulate --benchmark`.
 
 ## Potential applications
 

@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M9.3 development branch `feature/comparison-report`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M10.1 prototype branch `feature/prototype-setup`
 
-> **Next software task — M10.1.** Check the integrated prototype from a clean copy. M5.2 and field checks remain pending.
+> **Next software task — M10.2.** Build a reproducible offline walkthrough. M5.2 and field checks remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -41,7 +41,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M7 | Complete a route check from one real scene | M7.1–M7.3 simulated, field validation pending | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
-| M10 | Reproducible release, demonstration and report | Planned | M9 | 2–3 sessions |
+| M10 | Reproducible release, demonstration and report | Prototype clean install passed | M9 | 2–3 sessions |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M10.1 from `feature/comparison-report` until merged. Check the integrated prototype from a clean copy. Keep the uncertainty rule provisional.
+Start M10.2 from `feature/prototype-setup` until merged. Build a reproducible offline walkthrough. Keep the uncertainty rule provisional.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -193,5 +193,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M9.1 draft | [Protocol](trial-protocol.md) and 18 anonymous trial IDs drafted. Field freeze pending. | M9.2 · Compare both methods on the same development grids. |
 | 22 Dec 2026 | M9.2 development | Both methods evaluated on 10 development maps. Field trials still open. | M9.3 · Generate the comparison table, error plot and failure review. |
 | 22 Dec 2026 | M9.3 development | [Simulated comparison](development/comparison.md) with raw observations, matched openings and failure examples. Field report pending. | M10.1 · Check the integrated prototype from a clean copy. |
+| 22 Dec 2026 | M10.1 prototype | Windows clean install passed 62 tests, replay, calibration and comparison. Release review pending. | M10.2 · Build a reproducible offline walkthrough. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
