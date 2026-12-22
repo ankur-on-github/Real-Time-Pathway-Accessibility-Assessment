@@ -10,6 +10,8 @@ Ankur Yadav and Rishav Kumar
 
 Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. The timing card reports the earlier default benchmark.
 
+[Read the development report](docs/development-report.md) · Physical trials remain pending.
+
 ## Overview
 
 Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype converts a calibrated empty/current image pair into a ground map and tests it for a continuous route. Only simulated scenes have been checked. A single uncalibrated photo still produces opening estimates only.
@@ -19,7 +21,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** M9 compares the connected route with the sum of free space across each row. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** The next physical checks are the six measured spans and fixed-camera obstacle trials. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 

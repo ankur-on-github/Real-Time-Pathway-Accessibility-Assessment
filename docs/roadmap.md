@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M10.2 prototype branch `feature/offline-walkthrough`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M10.3 draft branch `feature/development-report`
 
-> **Next software task — M10.3.** Write the development report and clearly separate field work. M5.2 and field checks remain pending.
+> **Next software task — M10.4.** Reproduce the development artifacts and check the prototype package. M5.2 and field checks remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M10.3 from `feature/offline-walkthrough` until merged. Write the development report and clearly separate field work. Keep the uncertainty rule provisional.
+Start M10.4 from `feature/development-report` until merged. Reproduce the development artifacts and check the prototype package. Keep the uncertainty rule provisional.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -195,5 +195,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M9.3 development | [Simulated comparison](development/comparison.md) with raw observations, matched openings and failure examples. Field report pending. | M10.1 · Check the integrated prototype from a clean copy. |
 | 22 Dec 2026 | M10.1 prototype | Windows clean install passed 62 tests, replay, calibration and comparison. Release review pending. | M10.2 · Build a reproducible offline walkthrough. |
 | 22 Dec 2026 | M10.2 prototype | 35-second walkthrough generated. Verified the moving box preserves the path edges. | M10.3 · Write the development report and clearly separate field work. |
+| 22 Dec 2026 | M10.3 draft | [Development report](development-report.md) documents provenance, methods, results and limitations. | M10.4 · Reproduce the development artifacts and check the prototype package. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
