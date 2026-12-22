@@ -21,7 +21,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** The next physical checks are the six measured spans and fixed-camera obstacle trials. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** Physical scale validation, fixed-camera trials and independent evaluation remain pending.
 
 ## Calibrate the ground plane
 
@@ -231,7 +231,7 @@ For a 90 cm clearance, a route centre must stay at least 45 cm from obstacles an
 
 The proposed contribution is to assess how obstacle placement changes **connected, usable width** over time. The display will flag uncertainty when visibility is insufficient. See the [methodology](docs/methodology.md) for assumptions and evaluation plans.
 
-## Planned architecture
+## Fixed-camera architecture
 
 ```mermaid
 flowchart TD
@@ -271,7 +271,7 @@ CONTRIBUTING.md      Team workflow and task ownership
 
 ## Setup and first run
 
-Use Python 3.10 or newer with Tkinter. Obtain the branch containing this README and open PowerShell at its root.
+Use Python 3.10 or newer with Tkinter. The clean Windows review used Python 3.15.2, NumPy 2.5.5, OpenCV 4.14.0.94 and Pillow 13.0.0. Obtain the branch containing this README and open PowerShell at its root.
 
 ```powershell
 python -m venv .venv

@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M10.3 draft branch `feature/development-report`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Review branch `feature/prototype-review`
 
-> **Next software task — M10.4.** Reproduce the development artifacts and check the prototype package. M5.2 and field checks remain pending.
+> **Development prototype reviewed.** M5.2 remains deferred. Real scale, obstacle checks, stable live throughput and held-out evaluation remain open. [Development report](development-report.md)
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -41,7 +41,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M7 | Complete a route check from one real scene | M7.1–M7.3 simulated, field validation pending | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
-| M10 | Reproducible release, demonstration and report | Prototype clean install passed | M9 | 2–3 sessions |
+| M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M10.4 from `feature/development-report` until merged. Reproduce the development artifacts and check the prototype package. Keep the uncertainty rule provisional.
+Continue from `feature/prototype-review`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -196,5 +196,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M10.1 prototype | Windows clean install passed 62 tests, replay, calibration and comparison. Release review pending. | M10.2 · Build a reproducible offline walkthrough. |
 | 22 Dec 2026 | M10.2 prototype | 35-second walkthrough generated. Verified the moving box preserves the path edges. | M10.3 · Write the development report and clearly separate field work. |
 | 22 Dec 2026 | M10.3 draft | [Development report](development-report.md) documents provenance, methods, results and limitations. | M10.4 · Reproduce the development artifacts and check the prototype package. |
+| 22 Dec 2026 | M10.4 prototype | Clean review passed 66 tests. Regenerated the synthetic observations and charts, decoded all 140 walkthrough frames and checked local links. | Retest with a stationary setup. M5.2 deferred. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
