@@ -2,11 +2,9 @@
 
 Keep `main` runnable. Use one short-lived branch per issue and ask the other member to review each pull request.
 
-## Suggested ownership
+## Picking up a task
 
-- **Ankur Yadav** takes camera calibration, perspective correction, reference comparison and obstacle footprints. Deliver a small example occupancy grid early so integration can start.
-- **Rishav Kumar** takes grid conventions, individual gap widths, the summed-width baseline, clearance-aware search and bottleneck estimation. Start with synthetic grids while camera work proceeds.
-- **Both** agree on the grid interface first. Pair on overlays and integration, alternate measuring and recording trials, and review each other's report sections.
+Either teammate can take a ready task from the [project planner](docs/roadmap.md). Check the latest session entry and any open work first. Use the task ID in the issue, claim it while working and leave a short handoff with evidence and the next action. If a prerequisite is still on a feature branch, confirm the branch contains it before starting.
 
 ## From issue to merge
 
@@ -31,7 +29,7 @@ git commit -m "Validate calibration point pairs"
 git push -u origin feature/calibration
 ```
 
-The initial test package is empty. A run with zero tests provides no algorithm validation.
+Check that the tests were discovered. Record any field checks separately from the automated tests.
 
 4. Open a pull request into `main`. Link the issue with `Closes #12` using the actual issue number. Explain assumptions, checks run and remaining limitations.
 5. The reviewer checks units, boundary conditions, reproducibility and unintended files. Address feedback on the same branch. Merge after review and remove the merged feature branch on GitHub.

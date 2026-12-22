@@ -4,6 +4,8 @@
 
 Ankur Yadav and Rishav Kumar
 
+**[Open the project planner](docs/roadmap.md)** · [Next session](docs/roadmap.md#next-session) · [Field tests](docs/roadmap.md#field-tests) · [Session log](docs/roadmap.md#session-log)
+
 ## Overview
 
 Our first goal is to help a wheelchair user assess whether there is enough room to get through a pathway. The prototype estimates opening widths from photos and checks continuous routes on separate, measured example grids. It cannot yet check a complete route directly from a photograph.
@@ -148,7 +150,7 @@ data/videos/         Local recordings
 docs/                Methodology and development roadmap
 notebooks/           Exploratory work
 results/             Local generated outputs
-tests/               Future automated tests
+tests/               Automated checks for geometry, photos and routes
 requirements.txt     Planned numerical and vision dependencies
 CONTRIBUTING.md      Team workflow and task ownership
 ```
@@ -181,12 +183,7 @@ Possible studies include campus walkways, warehouse aisles and vehicle access la
 
 ## Development roadmap
 
-1. Agree on grid coordinates and collect reference measurements.
-2. Develop the overhead view and synthetic route tests in parallel.
-3. Integrate obstacle maps, route search and live overlays.
-4. Compare both methods against measured layouts and prepare the report.
-
-See the [milestones](docs/roadmap.md) for acceptance criteria.
+The [project planner](docs/roadmap.md) tracks milestones, dependencies, completion checks and the final demonstration. Use its [session log](docs/roadmap.md#session-log) to pick up the next task.
 
 ## Team and contributions
 

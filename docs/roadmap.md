@@ -1,12 +1,175 @@
-# Development milestones
+# Pathway accessibility · Project planner
 
-| Stage | Work | Completion check |
+**Real-Time Pathway Accessibility Assessment Using Monocular Vision-Based Gap Estimation and Obstacle Analysis**
+
+Computer Vision · VIT Chennai · Project report
+
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · Local code baseline `ec778e2`
+
+> **Resume at M5.1 — Build the scaled overhead view.** We can estimate openings in a photograph. We can also find routes through a manually drawn map. The missing link is a reliable map made from the camera image. Start with four known points and prove the scale before adding automatic obstacle detection.
+
+[Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
+
+## What the finished project will do
+
+A fixed camera watches a short, level path. After one calibration, the operator enters a wheelchair's width and the extra space needed on each side. The prototype answers **“Does one continuous route of that width connect the entrance and exit?”** It updates the answer when an obstacle moves.
+
+For the demonstration, a 70 cm chair with 10 cm on either side needs 90 cm. These are adjustable example dimensions. On a 180 cm path, place a 60 cm box against one edge, then move it to the centre. The amount of free space stays the same. The first layout leaves a 120 cm opening. The second leaves two 60 cm openings. The experiment tests whether checking connectivity catches mistakes made by simply adding the openings.
+
+| What the operator sees | What it means |
+| --- | --- |
+| **Passable** with a route and its tightest point | The observed ground supports the requested width under the model. |
+| **Blocked** with the limiting area highlighted | Even counting unknown ground as open would leave no route of the requested width. |
+| **Uncertain** with a reason | Hidden ground, stale frames, unreliable calibration or measurement error could change the answer. Suppress any previous green route. |
+
+The final screen should pair the camera image with an overhead map. Show the required width, estimated widest connected width, individual gaps, obstacles, unseen ground and when the assessment last updated. Save a report per trial so a result can be reproduced.
+
+**Scope.** The first version uses a circular footprint, an open entrance and exit, and a level surface. It estimates geometric clearance. Chair length, turning radius, slopes, kerbs, overhead obstacles and moving-person prediction are outside this experiment. Test with marked layouts and templates. Do not use the output to direct someone through a real hazard. Bikes and other vehicle profiles belong in a later version with appropriate motion models.
+
+## Milestones
+
+The sequence below is the working order. The session ranges are estimates for the remaining work, with no assumed submission date. Revisit them after the first measured scene.
+
+| ID | Outcome | Status | Needs | Suggested effort |
+| --- | --- | --- | --- | --- |
+| M1 | Proposal and project foundation | Done | — | Complete |
+| M2 | Manual ground measurements | Done on examples | M1 | Complete |
+| M3 | Photo estimates and dataset review | Prototype done | M1 | Complete |
+| M4 | Wheelchair route search | Done on simulated maps | M1 | Complete |
+| M5 | Scaled overhead view from the camera | **Next** | M2 | 2–3 sessions |
+| M6 | Map obstacles and unseen ground | Planned | M5 | 2–3 sessions |
+| M7 | Complete a route check from one real scene | Planned | M4, M6 | 2–3 sessions |
+| M8 | Update the result on video and live input | Planned | M7 | 2–3 sessions |
+| M9 | Compare methods on independently measured trials | Planned | M7, M8 | 2–4 sessions |
+| M10 | Reproducible release, demonstration and report | Planned | M9 | 2–3 sessions |
+
+**First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
+
+## Already working
+
+- [x] **M1.1** Defined the problem, single-camera approach, comparison method and evaluation questions in the proposal and [methodology](methodology.md).
+- [x] **M1.2** Set up the [public repository](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment), Python environment, collaboration workflow and tests. `main.py` checks imports only.
+- [x] **M2.1** Built [manual measurement](../measure.py). Mark four rectangle corners and two ground points. The synthetic example returns 120 cm. Tests include an oblique camera and invalid geometry. Physical error is still unknown.
+- [x] **M3.1** Adapted [WalkSafe](https://github.com/shahalam22/WalkSafe/tree/5c33a15e34af270545024089b1b73beee2c22cb1) and [Apple Depth Pro](https://huggingface.co/apple/DepthPro-hf) for local inference. Kept the original gap detector as a baseline. Added paired-edge checks, image selection, annotations and saved results in the [photo tool](../photo_gaps.py).
+- [x] **M3.2** Timed two images on the RTX 4060 Laptop GPU. With the model loaded, the median of five runs was 1.01 s for the bus and 0.90 s for the street. The bus estimates were 19.4 cm and 146.3 cm, the latter uncertain. The street had no qualifying edge pair. Neither photo has a measured reference width. These timings apply only to the photo tool.
+- [x] **M3.3** Reviewed public datasets and ran five sample frames. An uncertain 12 cm opening appeared in a scene labelled clear. This illustrates why the photo tool alone cannot decide passage. No custom training has taken place.
+- [x] **M4.1** Built [grid conversion](../src/occupancy_grid.py), [route search](../src/path_assessment.py) and the [editable demo](../route_demo.py). They support side margins, unknown cells, widest connected width, a bottleneck and the summed-width comparison.
+- [x] **M4.2** Verified all 20 automated tests at the planning checkpoint. The suite covers manual geometry, depth inputs, photo boundaries and simulated routes. Physical measurements and live operation still need validation.
+
+**Repository checkpoint.** At review, GitHub `main` held the initial scaffold at `90f110c`. The photo work was on `feature/photo-depth` at `f667810` in [PR #1](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/pull/1). The local `feature/wheelchair-clearance` branch includes that work plus M4 at `ec778e2`. Continue from the latest project work. A fresh checkout of that initial `main` will lack the demos.
+
+## Next session
+
+### M5.1 · Turn four ground points into an overhead view
+
+**Input.** Begin with a synthetic image of a known rectangle so development can start without a campus visit. Then use a clear photograph with four measured corners. Reuse the corner order in [the manual tool](../src/ground_measurement.py), starting at the far left and moving clockwise.
+
+- [ ] **M5.1a** Implement the camera-to-ground mapping in [calibration.py](../src/calibration.py). Reject crossed, repeated or nearly collinear points and invalid dimensions.
+- [ ] **M5.1b** Implement [perspective_transform.py](../src/perspective_transform.py). Generate a top-down image at a known centimetres-per-pixel scale. Explicitly label entrance, exit and left/right. Convert the image orientation to grid row zero at the entrance.
+- [ ] **M5.1c** Save the input dimensions, corner coordinates, orientation, scale and camera setup ID. Test that reopening the same setup reproduces the same view and that changed image dimensions invalidate it.
+
+**Finish M5.1 when** independent check points on a synthetic perspective image land within one output pixel of their known positions, the orientation is correct, invalid input tests pass and a labelled before/after pair can be inspected. Record the test command, result and example location. Stop here for review before the field session.
+
+## Remaining work
+
+### M5.2 · Prove the scale in a real scene
+
+- [ ] **M5.2a** Choose a controlled, flat, unobstructed area. Fix one phone or webcam in place. Mark four corners, measure the rectangle, lock the resolution and zoom, and capture an empty reference. Record a short empty clip to check for drift.
+- [ ] **M5.2b** Tape-measure independent spans at the near, middle and far ends. Use at least two spans at each depth. Keep these check points separate from the calibration corners.
+- [ ] **M5.2c** Compare each physical length with the overhead measurement. Save the errors and images. A proposed pilot target is at most 5 cm absolute error on each of six spans. If it fails, investigate lens distortion, point placement, camera movement and uneven ground. Retest before trusting the scale.
+
+This target is a project planning choice. Passing it tests geometry only. End-to-end uncertainty also includes obstacle location and grid resolution.
+
+### M6 · Map the ground
+
+- [ ] **M6.1** Compare the current frame to the empty reference in [obstacle_detection.py](../src/obstacle_detection.py). Begin with one stationary box. Separate lighting changes and shadows from physical obstacles. Estimate the contact area on the floor. Projecting the whole upright object would distort its footprint.
+- [ ] **M6.2** Mark the path boundary, occupied footprints and unseen ground. Convert aligned masks into the existing grid with free, blocked and unknown cells. Keep the centimetres-per-cell scale explicit. Show the masks beside the original photograph.
+- [ ] **M6.3** Implement [gap_estimation.py](../src/gap_estimation.py). Measure each consecutive run of free cells and its position. Keep separate values for the largest individual gap and the sum across that row. Test a finer grid to check whether the result changes.
+
+**Finish when** an empty path, an edge obstacle, a central obstacle and a hidden patch each produce inspectable maps. Check visible edges against measured positions. Verify that a boundary is never counted as open and that occluded floor remains unknown. Record edge errors and the effect of shadows.
+
+**Training decision.** Start with the fixed-camera comparison. If it repeatedly misses low obstacles or mistakes lighting changes for obstructions, compare a lightweight free-space model or depth-assisted masks on the same development scenes. Only adopt the extra model if it improves the route decisions and fits the processing budget. Keep the final test scenes untouched.
+
+### M7 · Connect a real image to the route planner
+
+- [ ] **M7.1** Feed the measured grid into `assess(grid, cm_per_cell, width_cm, margin_cm)`. Verify units and axis order with a known off-centre example. Keep the manual grid editor and the uncalibrated photo tool available for diagnosis.
+- [ ] **M7.2** Implement the combined display in [visualization.py](../src/visualization.py). Draw the route and narrowest point on the map and project them back onto the photograph. Show the width required, width available, individual openings, status and reason. Save the map, overlay and machine-readable result together.
+- [ ] **M7.3** Add an uncertainty rule for marginal cases. Use development measurements and grid sensitivity to bound the error. If that interval crosses the requested clearance, return uncertain. Keep this error allowance separate from the user's side margin.
+
+**Finish when** one workflow takes a calibrated still image through to a route decision without hand-drawing the grid. Replay the edge, centre, staggered and hidden examples. Changing the requested width must recalculate the decision without recalibrating the camera. Confirm that lost calibration suppresses any previous route.
+
+### M8 · Move from a single image to a live camera
+
+- [ ] **M8.1** Replay a recorded sequence with an empty path, an obstacle entering, a blocked view and a reopening. Save frame times, status transitions and reasons. Check that a dropped frame or hidden camera cannot leave an old passable result on screen.
+- [ ] **M8.2** Connect the fixed camera to the same processing steps. Prefer the newest frame and keep the interface responsive. Pause assessment on camera movement or stale input. Provide recalibration and recovery controls.
+- [ ] **M8.3** Measure capture-to-display delay and completed assessments per second, including the slowest stages. A proposed demonstration target is at least two fresh assessments per second with 95% of delays below one second over a 60-second run. Benchmark the calibrated approach before running Depth Pro on every frame.
+
+**Finish when** a recorded sequence and a live run show the expected changes and recover from interrupted input. Record hardware, resolution, update rate and delays. If the target is missed, report the actual rate and document what limits it.
+
+### M9 · Evaluate and compare
+
+- [ ] **M9.1** Agree on the trial set and scoring rules before final testing. Keep exploratory sessions separate. Freeze the code revision, camera settings, margin, grid scale and uncertainty rule.
+- [ ] **M9.2** Run both methods on the same maps. The baseline compares the smallest row sum with the requested clearance. The proposed method checks whether one path connects both ends. Apply the same visibility policy to both and identify unassessable cases.
+- [ ] **M9.3** Save raw observations and produce a comparison table, a width-error plot, one paired layout illustration and a failure analysis. Check whether the connected method reduces false clear decisions without simply returning uncertain more often.
+
+**Finish when** every reported number can be reproduced from the recorded trials and another person can trace one correct and one difficult result from image to decision. A finding of no improvement is a valid outcome.
+
+## Field tests
+
+**Proposed evaluation set.** Collect three independently arranged layouts in each of the six groups below, for 18 held-out scenes. Use additional scenes for development. Repeated frames of the same arrangement do not count as extra scenes. Keep the example dimensions for the demonstration and vary them in the trials.
+
+| Group | What to arrange | What to check |
 | --- | --- | --- |
-| 1. Shared conventions | Agree on grid scale, axis directions, entrance, exit and unknown cells. | Both members can interpret the same hand-drawn grid and clearance. |
-| 2A. Camera geometry | Capture an empty scene, measure four points and create a scaled view. | Check independent distances in the warped view against tape measurements. |
-| 2B. Route logic | Build synthetic grids and compare separate gaps, summed widths and connected routes. | Tests distinguish one 120 cm gap from two 60 cm gaps at 90 cm clearance and cover staggered obstacles. |
-| 3. Integration | Convert obstacle and visibility masks into the shared grid. | A recorded scene produces a route, blocked decision or uncertain status with an inspectable overlay. |
-| 4. Live assessment | Add adjustable clearance, widest route search and bottleneck display. | Moving an obstacle updates the assessment and hidden ground triggers an uncertainty check. |
-| 5. Evaluation | Repeat measured trials and compare the baseline with route search. | Report width error, false clear decisions, uncertainty counts, processing speed and limitations. |
+| Clear path | No obstacle, different path widths | A missing obstacle pair must not automatically mean blocked. |
+| Edge opening | One wide passage next to a box | Compare the width with a tape measurement. |
+| Split opening | Same box centred, same total free width | Compare two narrow gaps against the single wide opening. |
+| Staggered obstacles | Vary the separation along the path | Include both a viable detour and a disconnected arrangement. |
+| Near the limit | Illustrative gaps of 85, 90 and 95 cm for a 90 cm request | Check exact fits and when measurement uncertainty changes the answer. |
+| Hidden or changing view | Hide a critical patch, then reveal it | Check when uncertainty is necessary and when the answer recovers. |
 
-Stages 2A and 2B can proceed in parallel. Both members should review the first integrated example before collecting evaluation data.
+**Independent reference.** Measure path boundaries, obstacle footprints and their offsets with a tape. Trace them on a scaled plan and check whether a matching circular template can travel the whole route. For hidden scenes, record the true layout before occlusion and separately record what the camera can see. Do not use the program's own output as the reference.
+
+| Record for every trial | How to use it |
+| --- | --- |
+| Scene ID, capture session, layout, camera setup, grid size, code revision and file paths | Replay the result and prevent closely related frames appearing in different splits. |
+| Requested width, side margin, physical gap, predicted gap, reference passage and visibility | Match the same opening and the same ground section. Flag missed detections separately. |
+| Both decisions, estimated bottleneck, reason for uncertainty, delay and output files | Trace errors to calibration, obstacle mapping, route search or timing. |
+
+**Report the following measures.**
+
+- Mean absolute width error in centimetres over matched measurements, plus the matched count and the number missed.
+- False clear rate for each method, calculated as blocked reference trials called passable divided by all blocked reference trials. Also report the reverse error on passable trials.
+- Uncertain count and fraction over all trials, broken down by layout. Show counts alongside percentages and mark empty denominators as unavailable.
+- Completed assessments per second, median and 95th-percentile delay, changes in status after an obstacle moves and failures on hidden ground. Separate startup from steady operation.
+
+### Data available when needed
+
+| Resource | Available now | Best use |
+| --- | --- | --- |
+| [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) | Five training images, labels, metadata and a local comparison on the development machine | Free-space masks and obstacle boxes. Preserve the source-video splits. A constrained label alone does not establish wheelchair clearance. |
+| [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) | Measurement CSV for 514 entries. No full image archive. Smallest listed width is 92 cm. | Additional width checks if the matching images are acquired. No below-90 cm example in these records. |
+| [GMRPD](https://github.com/HKUSTGZ-IADC/GMRPD) and [TrueSight](https://documents.uow.edu.au/~phung/TrueSight.html) | References only | Optional depth and scene recognition comparisons. Verify access terms before acquisition. |
+| Campus experiment | Still to collect | Main evidence for gap accuracy and continuous passage. |
+
+Keep raw photos, clips, weights and unredacted results outside tracked files. Link or cite data sources, check permission for any published examples and use anonymous scene IDs. The local comparison lives under `data/images/field-study/` and is excluded from Git.
+
+## Submission
+
+### M10 · Finish the demonstration and report
+
+- [ ] **M10.1 · Software.** Integrate reviewed branches in dependency order. Test setup from a clean copy with documented dependencies. Provide one launch command, a calibration example, a small shareable replay, a test command and CPU/GPU notes. Record the release commit.
+- [ ] **M10.2 · Demonstration.** Show the empty scene, enter the width and margin, move the box from edge to centre, then show a staggered path and an occlusion. Point out where the summed-width answer differs. End with measured performance and one limitation. Keep an offline recording for backup.
+- [ ] **M10.3 · Report.** Include problem and motivation, prior work, original contributions, architecture, calibration and grid design, experiment protocol, results, failures, limitations, conclusion, future work and references. Cite WalkSafe, Depth Pro and each dataset used. Keep permission records and university identifiers out of the public repository.
+- [ ] **M10.4 · Final review.** Reproduce the tables, check captions and units, run the full test suite, verify links, confirm the demonstrated version matches the report and prepare the required submission files. Record remaining limitations before marking the project complete.
+
+**Finish line.** A reviewer can run the prototype, inspect how it reached a decision, replay the same comparison and understand which claims the measurements support. No claim of safe independent navigation follows from the experiment.
+
+## Session log
+
+Either teammate can pick up a ready task. Use its ID in the issue or branch description, check the box only after its finish check passes, and update the milestone table and resume line. If blocked, record what is missing. Keep the next action small enough for one session.
+
+| Date | Task | Evidence or blocker | Next action |
+| --- | --- | --- | --- |
+| 22 Dec 2026 | M1–M4 reviewed | Local baseline `ec778e2`. All 20 tests passed. No calibrated scene-to-route result yet. | M5.1a · Map four measured points using a synthetic fixture. |
+
+Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
