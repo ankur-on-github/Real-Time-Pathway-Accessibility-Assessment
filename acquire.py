@@ -120,22 +120,39 @@ def destination(root, name):
     return path
 
 
-def check_seoul(folder):
+def check_seoul(folder, expected=514):
+    """Reconcile source HEIC/JPG names to the exported JPEGs without exposing GPS."""
+    from PIL import Image
     with (folder/"summary_attributes.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
-    names = {row["filename"] for row in rows}
-    if len(rows) != 514 or len(names) != len(rows):
-        raise ValueError("Unexpected measurement count")
-    photos = []
+    names = {Path(row["filename"]).stem.casefold(): row for row in rows}
+    if len(rows) != expected or len(names) != len(rows):
+        raise ValueError("Missing or duplicate measurement IDs")
+    matched = {}
     for part in (1,2,3):
-        with zipfile.ZipFile(folder/f"imagery_{part}.zip") as z:
-            if z.testzip():
-                raise ValueError("Invalid archive member")
-            photos.extend(Path(n).name for n in z.namelist()
-                          if n.lower().endswith(".heic") and not Path(n).name.startswith("._"))
-    if len(photos) != len(names) or set(photos) != names:
-        raise ValueError(f"Found {len(photos)} photos with {len(names-set(photos))} missing matches")
-    print(len(names), "measurements paired to images")
+        archive = folder/f"imagery_{part}.zip"
+        with zipfile.ZipFile(archive) as z:
+            for item in z.infolist():
+                path = Path(item.filename)
+                if path.name.startswith("._") or path.suffix.lower() not in (".jpg",".jpeg",".heic"):
+                    continue
+                key = path.stem.casefold()
+                if key not in names or key in matched:
+                    raise ValueError(f"Unmatched or duplicate photo ID {key}")
+                row = names[key]
+                with z.open(item) as f, Image.open(f) as image:
+                    image.load()
+                    if image.size != (int(row["width_px"]), int(row["height_px"])):
+                        raise ValueError(f"Unexpected dimensions for {key}")
+                matched[key] = dict(filename=row["filename"], archive=archive.name,
+                                    member=item.filename, width_m=float(row["width"]))
+    if matched.keys() != names.keys():
+        raise ValueError(f"Found {len(names.keys()-matched.keys())} missing matches")
+    with (folder/"pairs.csv").open("w", newline="", encoding="utf8") as f:
+        writer = csv.DictWriter(f, ["filename","archive","member","width_m"])
+        writer.writeheader()
+        writer.writerows(matched.values())
+    print(len(matched), "measurements matched to decoded images")
 
 
 def jobs(dataset):

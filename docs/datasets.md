@@ -5,7 +5,7 @@ Run from the repository root in an environment with CUDA-enabled PyTorch and tor
 ## M11.1 · Rebuild the local data
 
 - `python acquire.py mobile` retrieves [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset/tree/7eaeea41b2fb9708978e0b9c746b50b04c0cf3d6) from VasilchikovAV (CC BY-NC 4.0). Each file is checked against its Git blob ID or LFS SHA-256. Source files stay in `datasets/mobile`.
-- `python acquire.py seoul` downloads [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) to `datasets/seoul`. It verifies the publisher checksums, checks the image ZIP entries and matches filenames against the measurement CSV. Repeating the command reuses verified files and completed chunks. Allow at least 10 GB of temporary free space.
+- `python acquire.py seoul` downloads [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) to `datasets/seoul`. It verifies the publisher checksums, decodes the images and checks dimensions against the measurement CSV. Many source names use HEIC while distributed files use JPEG. Matching uses unique case-insensitive stems and rejects duplicates. The local pairs.csv omits GPS coordinates. Repeating the command reuses verified files and completed chunks. Allow at least 10 GB of temporary free space.
 
 The mobile annotations distinguish visible free-space polygons from rectangular obstacle regions. Seoul contains field attributes on a different collection. Never merge its width labels into the mobile masks. Use Seoul separately once the imagery is paired. The 514 listed measurements range from 0.92 to 10.15 m. None is below the 90 cm example requirement. The local scale check remains pending.
 
