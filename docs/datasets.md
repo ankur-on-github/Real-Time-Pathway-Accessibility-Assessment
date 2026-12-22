@@ -53,3 +53,14 @@ Append `--model datasets/model/best.pt` to the fixed-pair `map_ground.py` comman
 Floor probability must reach 0.5 and box probability must stay below 0.5 to retain free evidence. Other cells lose visibility. The network cannot erase existing contacts or reveal unseen ground. Calibration and an aligned empty reference remain necessary for a metric route. Synthetic and landscape images can differ substantially from the portrait training images.
 
 On Windows the live tool uses a dedicated process for inference. Direct use of PyTorch in the GUI background worker caused an access violation in this environment. The isolated worker completed 30 fresh assessments in a six-second simulated run. This was a smoke test only.
+
+## M11.7 · Single photo or recording
+
+```powershell
+python main.py segment --image path/to/photo.jpg
+python main.py segment --video path/to/video.mp4
+```
+
+Use the checkpoint from training. The tool writes an overlay plus timing metadata in a new local results folder. For a still, it also saves the separate probability images. Teal indicates predicted free space, orange indicates the predicted obstacle region, and the original colours remain elsewhere. The uncalibrated mode never outputs centimetres or clearance decisions.
+
+A native 1280 × 2276 validation photo and an ordered 29-frame clip assembled from a single validation source were checked on CUDA. The original source recording is not distributed. The synthetic clip uses sampled images at 320 × 568 and 4 fps. All 29 output frames decoded. Median inference after the first frame was 4.5 ms, excluding decoding, overlay drawing and encoding.

@@ -11,6 +11,7 @@ COMMANDS = {
     "scenes": ("map_ground.py", "--demo"),
     "limits": ("map_ground.py", "--limits"),
     "replay": ("replay.py",),
+    "segment": ("segment.py",),
     "live": ("live.py",),
     "simulate": ("live.py", "--simulate"),
     "walkthrough": ("walkthrough.py",),
