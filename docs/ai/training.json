@@ -1,0 +1,14 @@
+{
+  "seed": 411,
+  "epochs": 15,
+  "batch_size": 32,
+  "pretrained": true,
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "input_hw": [
+    288,
+    160
+  ],
+  "selection": "mean validation IoU"
+}

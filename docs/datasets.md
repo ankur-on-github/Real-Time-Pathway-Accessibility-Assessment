@@ -26,3 +26,9 @@ Run `python prepare.py`. It checks the official image lists against metadata and
 Run `python learn.py baseline`. At each pixel, predict a label if at least half of training images have it at that location. This tests how much can be inferred from composition alone. Validation IoU was 0.6144 for floor and zero for box regions. No box pixels were predicted, so precision is undefined.
 
 The learned model fine-tunes a torchvision ResNet-18 with ImageNet weights. It combines four feature scales and predicts two independent probability maps. The fixed threshold is 0.5 for each channel. Select the checkpoint with highest mean of the two validation IoUs over 15 epochs before testing. Scores pool pixel counts across frames. They do not measure wheelchair passability.
+
+## M11.4 · GPU training
+
+Run `python learn.py train` with CUDA to reproduce the experiment. The first run downloads the torchvision ResNet-18 weights. The optimizer uses AdamW, cosine learning-rate decay, mixed precision, horizontal flips and brightness jitter. Binary cross-entropy and soft Dice loss supervise both outputs. See [run settings](ai/training.json) and [validation history](ai/history.json). The seed sets the sampling order and initialization. GPU kernels can introduce small differences across runs.
+
+The RTX 4060 Laptop GPU ran 15 epochs in 38.03 seconds of combined epoch time including validation, excluding setup and checkpoint writes. Epoch 6 achieved the best mean validation IoU (0.8360). The selected local file is `datasets/model/best.pt` with SHA-256 `49292abcf65aa35bf5a5c57c97d67b0c052c47d8625e9d2c47e60c8a0724f358`. Training again replaces the local checkpoint. The repository contains no weights.
