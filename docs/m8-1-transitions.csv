@@ -1,0 +1,10 @@
+slot,time_s,source_index,source_ms,processing_ms,status,cause,reason,widest_confirmed_cm,lower_cm,upper_cm,required_cm,route_shown
+0,0.0,0,0.0,100.962,passable,clearance,The observed route still fits after allowing for width error.,180.0,175.0,185.0,90,True
+5,1.25,5,1250.0,7.468,uncertain,dropped_frame,Frame deliberately dropped in simulation.,,,,,False
+6,1.5,6,1500.0,88.535,passable,clearance,The observed route still fits after allowing for width error.,180.0,175.0,185.0,90,True
+11,2.75,11,2750.0,99.334,uncertain,measurement,Width uncertainty reaches the required clearance.,90.0,85.0,95.0,90,False
+12,3.0,12,3000.0,100.627,blocked,insufficient_width,Even the upper width estimate falls short.,75.0,70.0,85.0,90,False
+22,5.5,22,5500.0,97.773,uncertain,measurement,Width uncertainty reaches the required clearance.,90.0,85.0,95.0,90,False
+23,5.75,23,5750.0,98.705,passable,clearance,The observed route still fits after allowing for width error.,100.0,95.0,105.0,90,True
+30,7.5,30,7500.0,9.169,uncertain,hidden_camera,Camera view is blank or severely clipped.,,,,,False
+34,8.5,34,8500.0,83.728,passable,clearance,The observed route still fits after allowing for width error.,180.0,175.0,185.0,90,True

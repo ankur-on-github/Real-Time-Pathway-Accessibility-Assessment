@@ -5,6 +5,7 @@ import csv
 from datetime import datetime
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 import cv2
 import numpy as np
@@ -71,8 +72,19 @@ def assess_map(grid, cell, width, margin, extra_error=0):
                 bottleneck_xy_cm=xy(result.bottleneck) if result.bottleneck else None)
 
 
-def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
-        width=70, margin=10, extra_error=0, summary=None):
+class FrameAnalysis(NamedTuple):
+    grid: np.ndarray
+    detail: np.ndarray
+    rows: list
+    row: dict
+    decision: dict
+    camera: Image.Image
+    overhead: Image.Image
+    preview: Image.Image
+
+
+def analyse_frame(frame, ref, setup, name, cell, visible=None, pathway=None, *,
+                  width=70, margin=10, extra_error=0) -> FrameAnalysis:
     grid, detail = ground_map(frame, ref, setup, cell, visible=visible, pathway=pathway)
     rows = list(sections(grid, cell))
     # Select a narrow observed section with a contact for the preview.
@@ -81,6 +93,14 @@ def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
     decision = assess_map(grid, cell, width, margin, extra_error)
     decision.update(scene=name, setup_id=setup.setup_id, field_validated=False)
     camera, overhead, preview = render(frame, grid, setup, row, decision)
+    return FrameAnalysis(grid, detail, rows, row, decision, camera, overhead, preview)
+
+
+def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
+        width=70, margin=10, extra_error=0, summary=None):
+    grid, detail, rows, row, decision, camera, overhead, preview = analyse_frame(
+        frame, ref, setup, name, cell, visible, pathway,
+        width=width, margin=margin, extra_error=extra_error)
     folder.mkdir(parents=True)
     np.save(folder/"grid.npy", grid)
     Image.fromarray(np.asarray(COLOURS, np.uint8)[detail]).save(folder/"evidence.png")

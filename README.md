@@ -15,7 +15,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** M8.1 will replay recorded scenes and check that stale frames clear the previous route. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** M8.2 will connect the route checker to a live fixed camera. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -31,6 +31,24 @@ Open **Open Calibration.cmd** on the configured Windows computer. Choose **Examp
 Each export creates a new `results/calibration-…/` folder. Use `overhead.png` for measurements, `comparison.png` for the labelled preview and `setup.json` to repeat the mapping. Pixel (0, 0) is the near left corner. The output includes the origin and every full pixel step inside the measured extent. A 200 cm span at 1 cm per pixel therefore has 201 sample positions. The preview scales the image to fit the screen.
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
+
+## M8.1 · Replay a recorded video
+
+Double-click **Open Video Demo.cmd** on Windows or run `python replay.py --demo`. The demo records a 10-second synthetic clip at 4 frames per second and then decodes it. A box moves in from the side, blocks the route and moves away. The camera goes dark for one second before the view recovers. During replay the demo deliberately drops frame 5 after decoding. Replaying the saved source directly skips this fault injection.
+
+For your own constant-rate recording, use a matching empty reference and calibration from the same fixed camera, resolution, zoom and crop.
+
+```powershell
+python replay.py --video walk.mp4 --empty empty.png --setup setup.json --width 70 --margin 10 --cell 5
+```
+
+Open the new `results/replay-…/` folder. The annotated `review.mp4` uses the source's nominal frame rate. [Example transition log](docs/m8-1-transitions.csv).
+
+- `frames.csv` records each output slot, playback time, source index and timestamp when available, decision, reason, widths and route visibility. Processing time includes assessment, rendering and submitting the frame to the encoder. It excludes decoding and final encoder flush.
+- `transitions.csv` records the initial decision and every change in status or cause. Each event also has a numbered PNG. `run.json` and `setup.json` preserve the settings.
+- A blank, severely clipped or mismatched frame replaces the previous view with an uncertain panel. Missing timestamp slots and stalled timestamps after the clock starts also clear the route. An early decoder stop before the reported frame count writes a warning frame and reports a partial run. Gaps over ten seconds stop the replay.
+
+This is offline processing. Timestamp checks depend on the recording and decoder. With no usable timestamps, replay follows frame order and cannot identify every missing or duplicated frame. A frozen picture with advancing timestamps, partial lens coverage or camera movement can go undetected. Physical validation remains pending.
 
 ## M7.3 · Check borderline openings
 
