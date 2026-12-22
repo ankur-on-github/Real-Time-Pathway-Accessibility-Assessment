@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from map_ground import RESULTS, SCENES, LIMITS, assess_map, fixture, ground_map, sections
+from src.scoring import report
 from src.occupancy_grid import FREE, BLOCKED
 
 
@@ -81,6 +82,25 @@ def trial_rows(manifest):
             yield {**row, **outcome}
 
 
+def paired_maps(folder):
+    from PIL import Image, ImageDraw, ImageFont
+    from src.visualization import COLOURS
+    page = Image.new("RGB", (780, 570), "#f1f6f8")
+    draw = ImageDraw.Draw(page)
+    def text(x, y, message, size=18):
+        draw.text((x,y), message, font=ImageFont.load_default(size=size), fill="#123349")
+    text(28, 15, "Same box, different routes   /   Required 90 cm", 25)
+    for x, name in [(68,"Edge-box"), (462,"Centre-box")]:
+        grid = np.load(folder/(name+".npy"))
+        result = compare(grid)
+        view = Image.fromarray(np.asarray(COLOURS, np.uint8)[grid])
+        page.paste(view.resize((240,400), Image.Resampling.NEAREST), (x,85))
+        text(x, 53, name.replace("-", " "), 20)
+        text(x, 495, f'Sum   {result["summed_cm"]:g} cm   {result["summed"]}')
+        text(x, 526, f'Route   {result["connected_cm"]:g} cm   {result["connected"]}')
+    page.save(folder/"pair.png")
+
+
 def run(folder, manifest=None):
     folder.mkdir(parents=True)
     rows = list(trial_rows(manifest) if manifest else development(folder))
@@ -90,6 +110,9 @@ def run(folder, manifest=None):
         writer = csv.DictWriter(f, list(dict.fromkeys(k for row in rows for k in row)))
         writer.writeheader()
         writer.writerows(rows)
+    if manifest is None:
+        paired_maps(folder)
+    report(folder, rows, manifest is None)
     return rows
 
 

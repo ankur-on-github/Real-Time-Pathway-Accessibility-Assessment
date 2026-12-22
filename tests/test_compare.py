@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from src.scoring import scores, gaps
 from compare import compare, examples
 
 
@@ -23,3 +24,12 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(result[method], expected)
         self.assertEqual(compare(None)["summed"], "unassessable")
         self.assertEqual(compare(None)["connected"], "unassessable")
+
+    def test_denominators_and_missing_pairs(self):
+        rows = [dict(scene_id="one", reference="blocked", connected="passable",
+                     measured_gap_cm=70, predicted_gap_cm=68),
+                dict(scene_id="two", reference="blocked", connected="unassessable",
+                     measured_gap_cm=80, predicted_gap_cm="")]
+        self.assertEqual(scores(rows, "connected"), ["1/2 (50.0%)", "unavailable", "0/2 (0.0%)",
+                                                      "1/2 (50.0%)", "1/2 (50.0%)"])
+        self.assertEqual(gaps(rows), ([("one", 70, -2)], 1))
