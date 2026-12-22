@@ -21,6 +21,10 @@ class Assessment:
     bottleneck: Point | None
     widest_cm: float
     total_free_cm: float
+    error_cm: float
+    lower_cm: float
+    upper_cm: float
+    cause: str
 
 
 def _diameters(blocked, scale):
@@ -63,8 +67,25 @@ def _search(diameters, required):
     return []
 
 
-def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0) -> Assessment:
-    """Search for the widest observed passage. Margin applies on each side."""
+def _widest(observed):
+    import numpy as np
+
+    options = np.unique(observed[observed > 0])
+    lo, hi, best = 0, len(options), []
+    while lo < hi:
+        mid = (lo + hi) // 2
+        path = _search(observed, options[mid])
+        if path:
+            best = path
+            lo = mid + 1
+        else:
+            hi = mid
+    return best, min((float(observed[p]) for p in best), default=0.0)
+
+
+def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0,
+           *, error_cm: float = 0) -> Assessment:
+    """Search for the widest observed passage. Margin applies per side, error once to total width."""
     import numpy as np
 
     grid = np.asarray(grid)
@@ -76,17 +97,11 @@ def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0) -> A
             or min(cm_per_cell, width_cm) <= 0 or margin_cm < 0):
         raise ValueError("Use positive scale and width and a nonnegative margin.")
 
+    if not isfinite(error_cm) or error_cm < 0:
+        raise ValueError("Width uncertainty must be finite and nonnegative.")
+
     observed = _diameters(grid != FREE, cm_per_cell)
-    options = np.unique(observed[observed > 0])
-    lo, hi, best = 0, len(options), []
-    while lo < hi:
-        mid = (lo + hi) // 2
-        path = _search(observed, options[mid])
-        if path:
-            best = path
-            lo = mid + 1
-        else:
-            hi = mid
+    best, widest = _widest(observed)
     # Several points can share the minimum clearance (e.g. a straight
     # route along a wall). Prefer a measured obstacle row over the gate.
     contacts = (grid == BLOCKED).sum(axis=1)
@@ -97,17 +112,28 @@ def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0) -> A
         return observed[point], -int(contacts[row]), abs(r-len(grid))
 
     tight = min(best, key=tightness) if best else None
-    widest = float(observed[tight]) if tight is not None else 0.0
-    status = "blocked"
-    if widest >= required:
-        status = "passable"
-    elif (grid == UNKNOWN).any() and _search(_diameters(grid == BLOCKED, cm_per_cell), required):
-        status = "uncertain"
+    # The optimistic search is for bounding only. Never display its route.
+    possible = widest
+    if (grid == UNKNOWN).any():
+        _, possible = _widest(_diameters(grid == BLOCKED, cm_per_cell))
+    lower = max(0.0, widest - error_cm)
+    upper = possible + error_cm if possible else 0.0
+    if lower > required or (not error_cm and lower == required):
+        status, cause = "passable", "clearance"
+    elif upper < required:
+        status, cause = "blocked", "insufficient_width"
+    elif widest < required <= possible:
+        status, cause = "uncertain", "hidden_ground"
+    elif widest + error_cm < required:
+        status, cause = "uncertain", "hidden_and_measurement"
+    else:
+        status, cause = "uncertain", "measurement"
 
     route = tuple((r/2, c/2) for r, c in best) if status == "passable" else ()
     bottleneck = (tight[0]/2, tight[1]/2) if route else None
     total = int((grid == FREE).sum(axis=1).min()) * cm_per_cell
-    return Assessment(status, required, route, bottleneck, widest, total)
+    return Assessment(status, required, route, bottleneck, widest, total,
+                      error_cm, lower, upper, cause)
 
 
 def find_route(grid, cm_per_cell: float, clearance_cm: float) -> list[Point] | None:

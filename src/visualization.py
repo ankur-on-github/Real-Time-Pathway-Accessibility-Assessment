@@ -71,11 +71,14 @@ def render(frame, grid, setup, row, decision):
     to_map = np.diag([(size[0]-1)/width_cm, (size[1]-1)/length_cm, 1])
     overhead = draw_assessment(base, decision, to_map, section)
     state = decision["status"]
-    reason, accent = {
-        "passable": ("The observed route meets the requested width.", ROUTE),
-        "blocked": ("No route fits even if hidden ground is open.", "#ae382e"),
-        "uncertain": ("Passage depends on ground the camera cannot confirm.", "#925405"),
-    }[state]
+    accent = {"passable": ROUTE, "blocked": "#ae382e", "uncertain": "#925405"}[state]
+    reason = {
+        "clearance": "The observed route still fits after allowing for width error.",
+        "insufficient_width": "Even the upper width estimate falls short.",
+        "hidden_ground": "Passage depends on ground the camera cannot confirm.",
+        "measurement": "Width uncertainty reaches the required clearance.",
+        "hidden_and_measurement": "Hidden ground and width error together could change the decision.",
+    }[decision["cause"]]
     decision.update(reason=reason, section_start_cm=row["start_cm"],
                     section_centre_cm=y, section_gaps_cm=row["widths_cm"],
                     route_camera_px=project_xy(decision["route_xy_cm"], inverse)
@@ -99,8 +102,11 @@ def render(frame, grid, setup, row, decision):
         page.paste(thumb, (x+(limit-thumb.width)//2, 118+(342-thumb.height)//2))
 
     text(816,95,state.upper(),30,accent)
+    text(24,56, f"Provisional width range including hidden ground    "
+         f"{decision['lower_cm']:.1f} to {decision['upper_cm']:.1f} cm"
+         f"      /      Width error ±{decision['error_cm']:g} cm", 15)
     metrics = [("Required clearance",decision["required_cm"]),
-               ("Widest confirmed route",decision["widest_confirmed_cm"]),
+               ("Widest observed route",decision["widest_confirmed_cm"]),
                ("Minimum row total",decision["min_row_total_cm"])]
     for i,(label,value) in enumerate(metrics):
         top = 145 + i*75

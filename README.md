@@ -15,7 +15,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** M7.3 will flag borderline widths when measurement error could change the decision. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** M8.1 will replay recorded scenes and check that stale frames clear the previous route. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -32,6 +32,22 @@ Each export creates a new `results/calibration-…/` folder. Use `overhead.png` 
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
 
+## M7.3 · Check borderline openings
+
+Run `python map_ground.py --limits` for nominal 85, 90 and 95 cm openings. Run `python map_ground.py --demo` for the five original layouts. Both commands use a 70 cm chair plus 10 cm on each side by default. See [all 16 simulated results](docs/m7-3-simulated.csv).
+
+![An exact 90 cm fit is uncertain on a 5 cm grid](docs/m7-3-limit.png)
+
+The lower estimate subtracts the width allowance from the widest observed route, down to zero. The upper estimate treats hidden ground as open and adds the allowance. If even that map has no connected passage, the upper estimate stays zero. Only the observed route can appear on screen.
+
+- **Passable** when the lower estimate exceeds the request.
+- **Blocked** when the upper estimate falls short.
+- **Uncertain** when the range touches or spans the request. Both overlays omit the route and bottleneck.
+
+**Provisional simulation rule.** The original five scenes differed by up to 1 cm between grids. In the three extra scenes, the largest deviation from the nominal opening was 1 cm on the fine grid and 5 cm on the coarse grid. The camera workflow therefore uses one cell with a 1 cm minimum. This is a development heuristic, not a statistical confidence interval or a validated field bound. Revisit it after M5.2 and the obstacle checks.
+
+Use `--extra-error 4` to add 4 cm once to the total width allowance. The requested side margins stay unchanged. Manual grids retain exact comparisons by default. The preview, `assessment.json` and `summary.csv` report the range and reason. The exports also separate the grid and extra error terms.
+
 ## M7.2 · See the route in both views
 
 Run `python map_ground.py --demo` and open `examples.png` in the new `results/mapping-…/` folder. Each scene has a `comparison.png` showing the decision, reason, clearance and individual openings. The camera entrance is at the bottom and the overhead entrance is at the top.
@@ -46,7 +62,7 @@ Inspect `camera-overlay.png` at the original camera resolution and `overhead-ove
 
 Open **Open Ground Map.cmd** and enter the wheelchair width and the extra clearance on each side. Select **Yes** to run the simulations. To repeat from the command line, run `python map_ground.py --demo --width 70 --margin 10`. The same options apply to the fixed-camera command below.
 
-The route checker receives the complete grid at its original scale. Each run saves `assessment.json` with the inputs, decision, largest confirmed continuous width, minimum row total and route coordinates. Coordinates are [x, y] in centimetres from the entrance's left corner, with y increasing toward the exit. Only passable examples include a route and a bottleneck. A blocked result rules out passage even if unseen ground is open. An uncertain result means that unseen ground could change the decision. All outputs remain experimental pending M5.2 and field checks.
+The route checker receives the complete grid at its original scale. Each run saves `assessment.json` with the inputs, decision, largest confirmed continuous width, minimum row total and route coordinates. Coordinates are [x, y] in centimetres from the entrance's left corner, with y increasing toward the exit. Only passable examples include a route and a bottleneck. A blocked result rules out passage even if unseen ground is open. Unseen ground, measurement error or both can make the result uncertain. All outputs remain experimental pending M5.2 and field checks.
 
 The demo writes `summary.csv` across both grid resolutions. See the [ten simulated results](docs/m7-1-simulated.csv) for the 90 cm requirement. The centre box has two 60 cm gaps at its front edge on the 1 cm grid. Because the map treats unseen ground behind it conservatively, the widest confirmed route is only 56 cm. Even the minimum row total of 111 cm would incorrectly suggest passage if used alone.
 

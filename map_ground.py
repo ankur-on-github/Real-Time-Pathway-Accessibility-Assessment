@@ -15,10 +15,10 @@ from src.gap_estimation import sections
 from src.path_assessment import assess
 from src.obstacle_detection import ground_map
 from src.occupancy_grid import BLOCKED, UNKNOWN
-
 from src.visualization import COLOURS, PANEL_SIZE, render
 
 SCENES = ("Empty", "Edge box", "Centre box", "Hidden patch", "Shadow")
+LIMITS = {f"Gap {gap} cm": gap for gap in (85, 90, 95)}
 
 
 def fixture(scene):
@@ -35,6 +35,10 @@ def fixture(scene):
         cv2.rectangle(frame, (x,190), (x+89,260), (185,65,34), -1)
         cv2.fillConvexPoly(frame, np.int32([(x,190),(x+89,190),(x+80,168),(x+12,168)]),
                            (237,117,64))
+    elif scene in LIMITS:
+        # At the contact line, the right boundary is x=455. Round to a camera pixel.
+        right = round(455 - 1.5 * LIMITS[scene])
+        cv2.rectangle(frame, (185,190), (right-1,260), (185,65,34), -1)
     elif scene == "Hidden patch":
         visible[181:290,270:370] = 0
         frame[visible == 0] = 0
@@ -45,15 +49,21 @@ def fixture(scene):
     return frame, ref, setup, visible
 
 
-def assess_map(grid, cell, width, margin):
+def assess_map(grid, cell, width, margin, extra_error=0):
     """Preserve the map orientation and export route points in ground centimetres."""
-    result = assess(grid, cell, width, margin)
+    if not np.isfinite(extra_error) or extra_error < 0:
+        raise ValueError("Extra width error must be finite and nonnegative.")
+    # Provisional floor from paired 1 cm / 5 cm simulation runs.
+    grid_error = max(1.0, cell)
+    result = assess(grid, cell, width, margin, error_cm=grid_error + extra_error)
 
     def xy(point):
         row, column = point
         return [column * cell, row * cell]
 
-    return dict(status=result.status, width_cm=width, margin_per_side_cm=margin,
+    return dict(cause=result.cause, lower_cm=result.lower_cm, upper_cm=result.upper_cm,
+                grid_error_cm=grid_error, extra_error_cm=extra_error, error_cm=result.error_cm,
+                status=result.status, width_cm=width, margin_per_side_cm=margin,
                 required_cm=result.required_cm, widest_confirmed_cm=result.widest_cm,
                 min_row_total_cm=result.total_free_cm, cm_per_cell=cell,
                 coordinates="x right, y toward exit from entrance left, centimetres",
@@ -62,13 +72,13 @@ def assess_map(grid, cell, width, margin):
 
 
 def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
-        width=70, margin=10, summary=None):
+        width=70, margin=10, extra_error=0, summary=None):
     grid, detail = ground_map(frame, ref, setup, cell, visible=visible, pathway=pathway)
     rows = list(sections(grid, cell))
     # Select a narrow observed section with a contact for the preview.
     contact_rows = [r for r in rows if BLOCKED in grid[r["row"]]]
     row = min(contact_rows or rows, key=lambda r: r["largest_cm"])
-    decision = assess_map(grid, cell, width, margin)
+    decision = assess_map(grid, cell, width, margin, extra_error)
     decision.update(scene=name, setup_id=setup.setup_id, field_validated=False)
     camera, overhead, preview = render(frame, grid, setup, row, decision)
     folder.mkdir(parents=True)
@@ -87,20 +97,21 @@ def run(frame, ref, setup, folder, name, cell, visible=None, pathway=None, *,
     if summary is not None:
         summary.append({key: decision[key] for key in (
             "scene", "cm_per_cell", "width_cm", "margin_per_side_cm", "required_cm",
-            "status", "widest_confirmed_cm", "min_row_total_cm")})
+            "status", "widest_confirmed_cm", "min_row_total_cm", "grid_error_cm",
+            "extra_error_cm", "error_cm", "lower_cm", "upper_cm", "cause")})
     print(name, cell, decision["status"], row["intervals_cm"], folder)
     return preview
 
 
-def example(folder, width=70, margin=10):
+def example(folder, width=70, margin=10, extra_error=0, *, scenes=SCENES):
     summary = []
     stride = PANEL_SIZE[1]+8
-    sheet = Image.new("RGB", (PANEL_SIZE[0], stride*len(SCENES)), "#d9e2e8")
-    for i, scene in enumerate(SCENES):
+    sheet = Image.new("RGB", (PANEL_SIZE[0], stride*len(scenes)), "#d9e2e8")
+    for i, scene in enumerate(scenes):
         frame, ref, setup, visible = fixture(scene)
         for cell in (5, 1):
             view = run(frame, ref, setup, folder/f"{i}-{cell}cm", scene, cell, visible,
-                       width=width, margin=margin, summary=summary)
+                       width=width, margin=margin, extra_error=extra_error, summary=summary)
             if cell == 5:
                 sheet.paste(view, (0, stride*i))
     with (folder/"summary.csv").open("w", newline="", encoding="utf8") as output:
@@ -114,12 +125,16 @@ def example(folder, width=70, margin=10):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--limits", action="store_true", help="Simulate 85, 90 and 95 cm openings")
     for key in ("setup", "empty", "current", "visible", "pathway"):
         parser.add_argument("--"+key, type=Path)
     parser.add_argument("--cell", type=float, default=5)
     parser.add_argument("--width", type=float, default=70, help="Chair width in cm")
     parser.add_argument("--margin", type=float, default=10, help="Extra cm on each side")
+    parser.add_argument("--extra-error", type=float, default=0,
+                        help="Additional whole-width error in cm beyond grid uncertainty")
     args = parser.parse_args()
+    args.demo = args.demo or args.limits
     gui = not any((args.demo, args.setup, args.empty, args.current, args.visible, args.pathway))
     folder = RESULTS/datetime.now().strftime("mapping-%Y%m%d-%H%M%S-%f")
     if gui:
@@ -147,7 +162,8 @@ def main():
                 return
     try:
         if args.demo:
-            preview = example(folder, args.width, args.margin)
+            preview = example(folder, args.width, args.margin, args.extra_error,
+                              scenes=LIMITS if args.limits else SCENES)
         else:
             if not all((args.setup, args.empty, args.current)):
                 parser.error("Provide --setup, --empty and --current.")
@@ -155,7 +171,8 @@ def main():
                 return np.asarray(read_image(path).convert("L")) if path else None
             run(np.asarray(read_image(args.current)), np.asarray(read_image(args.empty)),
                 Calibration.load(args.setup), folder, "Fixed camera   /   unvalidated scale",
-                args.cell, mask(args.visible), mask(args.pathway), width=args.width, margin=args.margin)
+                args.cell, mask(args.visible), mask(args.pathway), width=args.width, margin=args.margin,
+                extra_error=args.extra_error)
             preview = folder/"comparison.png"
         if gui:
             import os
