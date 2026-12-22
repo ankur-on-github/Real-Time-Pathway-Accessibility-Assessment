@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M8.3 branch `feature/live-benchmark`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M9.1 draft branch `feature/trial-protocol`
 
-> **Next software task — M9.1.** Prepare the evaluation protocol and trial manifest. M5.2 and field checks remain pending.
+> **Next software task — M9.2.** Compare both methods on the same development grids. M5.2 and field checks remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -40,7 +40,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M6 | Map obstacles and unseen ground | Implemented on synthetic scenes | M5.1 | 2–3 sessions |
 | M7 | Complete a route check from one real scene | M7.1–M7.3 simulated, field validation pending | M4, M6 | 2–3 sessions |
 | M8 | Update the result on video and live input | Benchmark recorded, fixed-view retest needed | M7 | 2–3 sessions |
-| M9 | Compare methods on independently measured trials | Planned | M7, M8 | 2–4 sessions |
+| M9 | Compare methods on independently measured trials | Protocol drafted | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Planned | M9 | 2–3 sessions |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M9.1 from `feature/live-benchmark` until merged. Prepare the evaluation protocol and trial manifest. Keep the uncertainty rule provisional.
+Start M9.2 from `feature/trial-protocol` until merged. Compare both methods on the same development grids. Keep the uncertainty rule provisional.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -190,5 +190,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M8.1 · Recorded replay | [40 frames, nine logged states](m8-1-transitions.csv) including a dropped frame, blockage, covered camera and recovery. Verified the encoded route on every frame. 51 tests passed. | M8.2 · Live camera. M5.2 remains pending. |
 | 22 Dec 2026 | M8.2 | BisonCam diagnostic at 640 × 480 completed 46 assessments in seven seconds including startup. Movement and loss of input tested separately with fixtures. | M8.3 · Benchmark camera processing for 60 seconds. |
 | 22 Dec 2026 | M8.3 | [Timing report](benchmark.md). Synthetic target passed. Webcam target missed after alignment loss. | M9.1 · Prepare the evaluation protocol and trial manifest. |
+| 22 Dec 2026 | M9.1 draft | [Protocol](trial-protocol.md) and 18 anonymous trial IDs drafted. Field freeze pending. | M9.2 · Compare both methods on the same development grids. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

@@ -32,6 +32,10 @@ Each export creates a new `results/calibration-…/` folder. Use `overhead.png` 
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
 
+## M9 · Comparative evaluation
+
+[Field protocol](docs/trial-protocol.md) · [Blank manifest for 18 independent layouts](docs/trial-manifest.csv). Keep filled copies in the ignored results folder. No held-out measurements have been collected.
+
 ## M8.3 · Measure live processing
 
 [Timing results and limitations](docs/benchmark.md)
