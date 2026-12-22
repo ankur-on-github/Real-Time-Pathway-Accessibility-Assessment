@@ -15,7 +15,7 @@ Our first goal is to help a wheelchair user assess whether there is enough room 
 - **What we reused.** WalkSafe uses Apple's Depth Pro to estimate how far away things are in a photo. We adapted that part and kept WalkSafe's original gap detector for comparison.
 - **What we added.** The photo tool looks for two visible edges across several horizontal strips. It estimates the width between them, draws the measurement and flags uncertain estimates. A separate manual tool uses a measured rectangle on the ground as a reference.
 - **What we tested.** On two street photos, the RTX 4060 Laptop GPU took about one second per photo after startup. The bus photo produced estimates of 19 cm and 146 cm. The wider estimate was uncertain. The other photo had no reliable pair of edges. Neither scene had a known width, so these tests checked operation and speed only.
-- **What comes next.** M8.2 will connect the route checker to a live fixed camera. M5.2 physical scale validation and measured obstacle comparisons remain pending.
+- **What comes next.** M8.3 measures live processing speed and latency. M5.2 physical scale validation and measured obstacle comparisons remain pending.
 
 ## Calibrate the ground plane
 
@@ -31,6 +31,14 @@ Open **Open Calibration.cmd** on the configured Windows computer. Choose **Examp
 Each export creates a new `results/calibration-…/` folder. Use `overhead.png` for measurements, `comparison.png` for the labelled preview and `setup.json` to repeat the mapping. Pixel (0, 0) is the near left corner. The output includes the origin and every full pixel step inside the measured extent. A 200 cm span at 1 cm per pixel therefore has 201 sample positions. The preview scales the image to fit the screen.
 
 For a command-line example run `python calibrate.py --demo`. Reuse a calibration with `python calibrate.py --photo frame.png --setup setup.json`, using the actual paths. This is a ground-plane transform. Lens distortion, elevated objects and real-world measurement error still need separate checks.
+
+## M8.2 · Live fixed camera
+
+Double-click **Open Live Camera.cmd** for a webcam diagnostic. This exercises the route pipeline with temporary geometry and suppresses all clearance advice. No frames are written to disk. Press Q to close and R to reconnect and recheck alignment.
+
+- For a measured setup run `python live.py --setup setup.json --empty empty.png`. Keep the fixed camera, crop and resolution unchanged. Use `--camera 1` to select a second device.
+- To calibrate in memory, run `python live.py --ground 180 300` using your actual rectangle width and length in cm. Press C on an empty view. Click far left, far right, near right and near left, then Enter. C restarts selection. Recalibration reuses the specified dimensions. Do not include obstacles in the reference.
+- The newest frame replaces older waiting frames. A stale view or result expires after one second. Camera movement, missing landmarks or a changed resolution pause the display. Restore the original view and press R or recalibrate with C. Alignment relies on distributed background features and can fail in both directions. Do not use this prototype for navigation.
 
 ## M8.1 · Replay a recorded video
 

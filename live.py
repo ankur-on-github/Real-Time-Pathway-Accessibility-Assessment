@@ -1,0 +1,259 @@
+"""Live fixed-camera review. No frames are written to disk."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+import os
+from pathlib import Path
+from threading import Event, Thread
+from time import monotonic as now, sleep
+
+import cv2
+import numpy as np
+
+from calibrate import Calibration, read_image
+from replay import evaluate
+
+WINDOW = "Pathway | Live research prototype"
+MAX_AGE = 1.0
+
+
+@dataclass(frozen=True)
+class Sample:
+    number: int
+    at: float
+    rgb: np.ndarray
+
+
+class Camera:
+    """One producer, one replaceable slot. Never queue old camera images."""
+    def __init__(self, index, size):
+        self.index, self.size = index, size
+        self.stop = Event()
+        self.latest = None
+        self.error = "Opening camera"
+        self.thread = Thread(target=self.capture, daemon=True)
+
+    def capture(self):
+        cap = cv2.VideoCapture(self.index, cv2.CAP_DSHOW if os.name == "nt" else cv2.CAP_ANY)
+        try:
+            if not cap.isOpened():
+                self.error = "Camera unavailable"
+                return
+            if self.size:
+                cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.size[0])
+                cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.size[1])
+            number = 0
+            while not self.stop.is_set():
+                ok, image = cap.read()
+                stamp = now()
+                if not ok:
+                    self.error = "Camera disconnected"
+                    self.latest = None
+                    return
+                if self.latest and np.array_equal(image, self.latest.rgb[:, :, ::-1]):
+                    sleep(.005)
+                    continue
+                number += 1
+                self.latest = Sample(number, stamp, cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+        finally:
+            cap.release()
+
+    def close(self):
+        self.stop.set()
+        self.thread.join(timeout=2)
+
+
+def stale(sample, at):
+    return sample is None or at - sample.at >= MAX_AGE
+
+
+class Alignment:
+    """Require distributed matching landmarks before trusting the fixed reference."""
+    def __init__(self, ref):
+        self.gray = cv2.cvtColor(ref, cv2.COLOR_RGB2GRAY)
+        self.points = cv2.goodFeaturesToTrack(self.gray, 200, .01, 10)
+
+    def check(self, frame):
+        if self.points is None or len(self.points) < 10:
+            return "Too few reference features"
+        gray = cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY)
+        pts, valid, error = cv2.calcOpticalFlowPyrLK(self.gray, gray, self.points, None)
+        mask = (valid.ravel() == 1) & (error.ravel() < 24)
+        a, b = self.points[mask, 0], pts[mask, 0]
+        if len(a) < 10:
+            return "Landmarks lost or lens covered"
+        transform, inside = cv2.estimateAffinePartial2D(a, b, ransacReprojThreshold=2)
+        h, w = gray.shape
+        if transform is None or inside.sum() < max(10, len(a)*.55):
+            return "Unreliable camera alignment"
+        spread = np.ptp(a[inside.ravel() == 1], axis=0)
+        if spread[0] < .25*w or spread[1] < .25*h:
+            return "Landmarks too concentrated"
+        corners = np.float32([[0,0], [w,0], [w,h], [0,h]])
+        projected = cv2.transform(corners[None], transform)[0]
+        if np.linalg.norm(projected-corners, axis=1).max() > max(4, .008*w):
+            return "Camera moved"
+        return None
+
+
+class Session:
+    def __init__(self, setup, ref, settings):
+        if setup.image_size != ref.shape[1::-1]:
+            raise ValueError("Reference and setup dimensions differ.")
+        self.setup, self.ref, self.settings = setup, ref, settings
+        self.alignment = Alignment(ref)
+
+    def process(self, sample):
+        if sample.rgb.shape != self.ref.shape:
+            return "Resolution changed", None
+        reason = self.alignment.check(sample.rgb)
+        if reason:
+            return reason, None
+        decision, page = evaluate(sample.rgb, None, self.ref, self.setup,
+                                  f"Live    /    Frame {sample.number}", **self.settings)
+        if decision["cause"] == "hidden_camera":
+            return decision["reason"], None
+        return None, cv2.cvtColor(np.asarray(page), cv2.COLOR_RGB2BGR)
+
+
+def diagnostic(ref, settings):
+    h, w = ref.shape[:2]
+    corners = [(w*.35,h*.2), (w*.65,h*.2), (w*.8,h*.85), (w*.2,h*.85)]
+    return Session(Calibration("diagnostic", (w,h), corners, 180, 300), ref, settings)
+
+
+def panel(message, image=None):
+    page = np.full((600,1120,3), (63,45,19), np.uint8)
+    if image is not None:
+        page[:480,:640] = cv2.resize(image[:,:,::-1], (640,480))
+    cv2.putText(page, message, (20,535), cv2.FONT_HERSHEY_SIMPLEX, .73, (125,215,255), 2)
+    return page
+
+
+def run(args):
+    settings = dict(width=args.width, margin=args.margin, cell=args.cell, extra_error=args.extra_error)
+    session = None
+    if args.setup:
+        session = Session(Calibration.load(args.setup), np.asarray(read_image(args.empty)), settings)
+    test = session is None
+    size = session.setup.image_size if session else None
+    camera = Camera(args.camera, size)
+    pool = ThreadPoolExecutor(max_workers=1)
+    camera.thread.start()
+    start = now()
+    pending = shown = calibration = None
+    paused = ""
+    last = completed = 0
+    clicks = []
+    try:
+        cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
+
+        def click(event, x, y, flags, param):
+            if (event == cv2.EVENT_LBUTTONDOWN and calibration is not None
+                    and 0 <= x < 640 and 0 <= y < 480 and len(clicks) < 4):
+                clicks.append((x,y))
+
+        cv2.setMouseCallback(WINDOW, click)
+        while not args.seconds or now()-start < args.seconds:
+            sample = camera.latest
+            if stale(sample, now()):
+                shown = pending = calibration = None
+                if last or sample is not None:
+                    paused = "Input stale or disconnected"
+                page = panel(paused or camera.error)
+            elif calibration is not None:
+                page = panel("Click far left, far right, near right, near left. Enter accepts. C restarts.",
+                             calibration)
+                for point in clicks:
+                    cv2.circle(page, point, 5, (0,180,255), -1)
+            elif paused:
+                page = panel("PAUSED   /   " + paused, None if args.private else sample.rgb)
+            elif session is None:
+                page = panel("Warming up camera")
+                if sample.number >= 25:
+                    session = diagnostic(sample.rgb, settings)
+                    print("Diagnostic only. Shape", sample.rgb.shape, flush=True)
+            else:
+                if pending and pending.done():
+                    reason, result = pending.result()
+                    pending = None
+                    if reason:
+                        paused, shown = reason, None
+                    elif not stale(submitted, now()):
+                        shown = (submitted, result)
+                        completed += 1
+                if not pending and not paused and sample.number != last:
+                    submitted, last = sample, sample.number
+                    pending = pool.submit(session.process, sample)
+                if not shown or stale(shown[0], now()):
+                    page = panel(paused or "Waiting for a fresh assessment")
+                elif test:
+                    page = panel(f"DIAGNOSTIC ONLY   /   No measured scale   /   Processed frame {shown[0].number}",
+                                 None if args.private else shown[0].rgb)
+                else:
+                    page = shown[1].copy()
+            cv2.rectangle(page, (0,562), (1120,600), (63,45,19), -1)
+            cv2.putText(page, "R  reconnect and recheck     C  recalibrate empty view     Q  close",
+                        (22,588), cv2.FONT_HERSHEY_SIMPLEX, .56, (240,245,245), 1)
+            cv2.imshow(WINDOW, page)
+            key = cv2.waitKey(15) & 255
+            if key in (27, ord("q")) or cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                break
+            if key == ord("r"):
+                camera.close()
+                camera = Camera(args.camera, size)
+                camera.thread.start()
+                shown = pending = calibration = None
+                paused, last = "", 0
+                if test:
+                    session = None
+            if key == ord("c") and not stale(sample, now()) and not args.private:
+                if test and not args.ground:
+                    paused = "Restart with --ground WIDTH LENGTH in cm"
+                    shown = pending = None
+                    continue
+                calibration = sample.rgb
+                shown = pending = None
+                clicks.clear()
+            if key == 13 and calibration is not None and len(clicks) == 4:
+                h, w = calibration.shape[:2]
+                points = [(x*w/640, y*h/480) for x,y in clicks]
+                ground = args.ground or (None if test else (session.setup.width_cm, session.setup.length_cm))
+                try:
+                    if ground is None:
+                        raise ValueError("Provide --ground WIDTH LENGTH to calibrate")
+                    setup = Calibration("live", (w,h), points, *ground)
+                    session = Session(setup, calibration, settings)
+                    size, test, paused = setup.image_size, False, ""
+                except ValueError as exc:
+                    paused = str(exc)
+                calibration = None
+    finally:
+        camera.close()
+        pool.shutdown(wait=True, cancel_futures=True)
+        cv2.destroyAllWindows()
+        print("Fresh assessments", completed, "Last pause", paused or "none")
+    return completed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--setup", type=Path)
+    parser.add_argument("--empty", type=Path)
+    parser.add_argument("--ground", nargs=2, type=float, metavar=("WIDTH", "LENGTH"))
+    parser.add_argument("--seconds", type=float, default=0)
+    parser.add_argument("--private", action="store_true", help="Hide diagnostic camera image")
+    for key, default in [("width",70), ("margin",10), ("cell",5), ("extra-error",0)]:
+        parser.add_argument("--"+key, type=float, default=default)
+    args = parser.parse_args()
+    if bool(args.setup) != bool(args.empty):
+        parser.error("Supply --empty and --setup together.")
+    try:
+        run(args)
+    except (ValueError, OSError, cv2.error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
