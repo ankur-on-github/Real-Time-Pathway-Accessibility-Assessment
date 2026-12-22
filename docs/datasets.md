@@ -32,3 +32,16 @@ The learned model fine-tunes a torchvision ResNet-18 with ImageNet weights. It c
 Run `python learn.py train` with CUDA to reproduce the experiment. The first run downloads the torchvision ResNet-18 weights. The optimizer uses AdamW, cosine learning-rate decay, mixed precision, horizontal flips and brightness jitter. Binary cross-entropy and soft Dice loss supervise both outputs. See [run settings](ai/training.json) and [validation history](ai/history.json). The seed sets the sampling order and initialization. GPU kernels can introduce small differences across runs.
 
 The RTX 4060 Laptop GPU ran 15 epochs in 38.03 seconds of combined epoch time including validation, excluding setup and checkpoint writes. Epoch 6 achieved the best mean validation IoU (0.8360). The selected local file is `datasets/model/best.pt` with SHA-256 `49292abcf65aa35bf5a5c57c97d67b0c052c47d8625e9d2c47e60c8a0724f358`. Training again replaces the local checkpoint. The repository contains no weights.
+
+## M11.5 · Frozen evaluation
+
+Run `python learn.py test` for the selected model. [Held-out scores](ai/test.json) cover 143 frames from four source videos. The mean IoU across both outputs was 90.56%. Pixels were evaluated at model resolution, pooled across the test split. Strong correlations within videos mean the effective number of independent settings is small.
+
+| Method and output | IoU | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Position prior · floor | 66.23% | 76.17% | 83.53% | 79.68% |
+| Learned · floor | 93.43% | 96.05% | 97.17% | 96.61% |
+| Position prior · box region | 0% | undefined | 0% | 0% |
+| Learned · box region | 87.69% | 95.75% | 91.24% | 93.44% |
+
+Floor IoU ranged from 91.26% to 94.71% across videos. Box-region IoU ranged from 77.79% to 93.65% on the three videos with positive regions. The remaining video had neither positive labels nor predicted boxes. No model selection used test scores.

@@ -1,0 +1,177 @@
+{
+  "position_prior": {
+    "images": 143,
+    "pixels": {
+      "free_space": {
+        "iou": 0.662264,
+        "precision": 0.761703,
+        "recall": 0.835336,
+        "f1": 0.796822
+      },
+      "box_region": {
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "videos": [
+      {
+        "images": 38,
+        "pixels": {
+          "free_space": {
+            "iou": 0.662639,
+            "precision": 0.696589,
+            "recall": 0.931487,
+            "f1": 0.797093
+          },
+          "box_region": {
+            "iou": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      {
+        "images": 23,
+        "pixels": {
+          "free_space": {
+            "iou": 0.628022,
+            "precision": 0.629939,
+            "recall": 0.995179,
+            "f1": 0.771516
+          },
+          "box_region": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        }
+      },
+      {
+        "images": 36,
+        "pixels": {
+          "free_space": {
+            "iou": 0.641914,
+            "precision": 0.663755,
+            "recall": 0.951239,
+            "f1": 0.78191
+          },
+          "box_region": {
+            "iou": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      {
+        "images": 46,
+        "pixels": {
+          "free_space": {
+            "iou": 0.686125,
+            "precision": 0.958029,
+            "recall": 0.707388,
+            "f1": 0.813848
+          },
+          "box_region": {
+            "iou": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "epoch": 6,
+  "model": {
+    "images": 143,
+    "pixels": {
+      "free_space": {
+        "iou": 0.934345,
+        "precision": 0.960525,
+        "recall": 0.971657,
+        "f1": 0.966059
+      },
+      "box_region": {
+        "iou": 0.876918,
+        "precision": 0.957545,
+        "recall": 0.912392,
+        "f1": 0.934424
+      }
+    },
+    "videos": [
+      {
+        "images": 38,
+        "pixels": {
+          "free_space": {
+            "iou": 0.912579,
+            "precision": 0.929493,
+            "recall": 0.980449,
+            "f1": 0.954291
+          },
+          "box_region": {
+            "iou": 0.87232,
+            "precision": 0.951649,
+            "recall": 0.912775,
+            "f1": 0.931807
+          }
+        }
+      },
+      {
+        "images": 23,
+        "pixels": {
+          "free_space": {
+            "iou": 0.920788,
+            "precision": 0.941005,
+            "recall": 0.9772,
+            "f1": 0.958761
+          },
+          "box_region": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        }
+      },
+      {
+        "images": 36,
+        "pixels": {
+          "free_space": {
+            "iou": 0.947087,
+            "precision": 0.965711,
+            "recall": 0.980044,
+            "f1": 0.972825
+          },
+          "box_region": {
+            "iou": 0.777908,
+            "precision": 0.953932,
+            "recall": 0.808272,
+            "f1": 0.875082
+          }
+        }
+      },
+      {
+        "images": 46,
+        "pixels": {
+          "free_space": {
+            "iou": 0.942877,
+            "precision": 0.97835,
+            "recall": 0.962969,
+            "f1": 0.970599
+          },
+          "box_region": {
+            "iou": 0.936504,
+            "precision": 0.964053,
+            "recall": 0.97039,
+            "f1": 0.967211
+          }
+        }
+      }
+    ]
+  }
+}
