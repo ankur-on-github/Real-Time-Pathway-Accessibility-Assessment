@@ -1,5 +1,10 @@
 """Adapted from shahalam22/WalkSafe pipeline/depth.py. See README."""
 
+import os
+
+# Set before importing PyTorch. Defer CUDA module loading on Windows.
+os.environ.setdefault("CUDA_MODULE_LOADING", "LAZY")
+
 import torch
 import numpy as np
 import cv2
@@ -11,9 +16,13 @@ def estimate(frame_bgr, H, W, *, return_focal=False):
     processor, model, device = models.load()
     pil    = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
     inputs = processor(images=[pil], return_tensors="pt")
-    inputs = {k: v.to(device) for k, v in inputs.items()}
-    with torch.no_grad():
+    inputs = {k: v.to(device=device, dtype=model.dtype) for k, v in inputs.items()}
+    with torch.inference_mode():
         outputs = model(**inputs)
+    # Keep focal length and inverse-depth calculations in full precision.
+    outputs.predicted_depth = outputs.predicted_depth.float()
+    if outputs.field_of_view is not None:
+        outputs.field_of_view = outputs.field_of_view.float()
     post = processor.post_process_depth_estimation(
         outputs, target_sizes=[(H, W)])
     field = post[0]["predicted_depth"].cpu().numpy().astype(np.float32)

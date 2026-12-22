@@ -22,6 +22,14 @@ python -m venv .venv
 
 For batch processing, append one or more image paths to the last command. The model loader uses a local DepthPro snapshot inside the virtual environment when present. Otherwise it downloads [Apple Depth Pro](https://huggingface.co/apple/DepthPro-hf/tree/de816c8ce7168afcb231f96d501d72b869d0beda) on first use (about 1.9 GB). Inference runs locally on CPU or a supported CUDA installation. No photo upload to a server is required.
 
+The photo tool displays the device and elapsed time after each analysis. The first photo includes model startup. Keep the window open to reuse the model. CUDA inference uses half precision with full-precision depth postprocessing. CPU inference uses full precision.
+
+For the tested Windows x64 Python 3.15 environment with an RTX 4060 Laptop GPU, install these CUDA builds after installing the depth requirements. A CPU-only PyTorch build cannot use the GPU.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1+cu126 torchvision==0.29.1+cu126
+```
+
 ### Interpreting the numbers
 
 Aim straight down the path with both obstacles visible from the middle to three quarters of the way down the photo. The original WalkSafe percentile detector remains available in the depth baseline below. The photo tool instead pairs a depth increase with a depth decrease across six horizontal bands. It discards spans touching the frame and estimates lateral width as pixel span times nearer boundary depth divided by the model's estimated focal length in pixels. This projects both endpoints onto a common plane. Only compare edges at approximately the same distance from the camera.

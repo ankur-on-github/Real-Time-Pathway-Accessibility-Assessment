@@ -28,6 +28,8 @@ def load():
         options = {"revision": REVISION}
     processor = DepthProImageProcessorFast.from_pretrained(source, **options)
     model = DepthProForDepthEstimation.from_pretrained(
-        source, use_safetensors=True, **options
+        source, use_safetensors=True,
+        dtype=torch.float16 if device == "cuda" else torch.float32,
+        **options,
     )
     return processor, model.to(device).eval(), device

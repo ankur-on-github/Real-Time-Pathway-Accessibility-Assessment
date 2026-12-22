@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
 from pathlib import Path
+from time import perf_counter
 import tkinter as tk
 from tkinter import filedialog, ttk
 
@@ -16,7 +17,12 @@ RESULTS = Path(__file__).resolve().parent / "results"
 
 
 def process(path: Path):
+    started = perf_counter()
     photo, heat, report = analyse(path)
+    import torch
+    from src.walksafe.models import load
+    device = load()[2]
+    report["device"] = torch.cuda.get_device_name() if device == "cuda" else "CPU"
     output = RESULTS / datetime.now().strftime("photo-%Y%m%d-%H%M%S-%f")
     output.mkdir(parents=True)
     w, h = photo.size
@@ -41,8 +47,11 @@ def process(path: Path):
                       font_size=size, stroke_width=2, stroke_fill="#0a1824")
     photo.save(output / "openings.png")
     heat.save(output / "depth.png")
+    report["processing_seconds"] = round(perf_counter() - started, 3)
     (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf8")
-    return (photo, heat), "     ".join(labels) or report["note"], output
+    summary = "     ".join(labels) or report["note"]
+    timing = f"{report['device']} · {report['processing_seconds']:.2f} s"
+    return (photo, heat), summary + "\n" + timing, output
 
 
 def window():
@@ -101,7 +110,7 @@ def window():
             toggle.set(False)
             canvas.configure(image="", text="Estimating depth and looking for openings…")
             status.set(Path(path).name)
-            folder.set("First run can take several minutes on CPU.")
+            folder.set("The first photo includes model startup. Keep the window open for faster repeats.")
             finish(worker.submit(process, Path(path)))
 
     choose = ttk.Button(toolbar, text="Choose photo", command=pick)
