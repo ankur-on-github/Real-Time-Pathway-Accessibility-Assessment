@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M9.1 draft branch `feature/trial-protocol`
+Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M9.2 development branch `feature/paired-evaluation`
 
-> **Next software task — M9.2.** Compare both methods on the same development grids. M5.2 and field checks remain pending.
+> **Next software task — M9.3.** Generate the comparison table, error plot and failure review. M5.2 and field checks remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -72,7 +72,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Start M9.2 from `feature/trial-protocol` until merged. Compare both methods on the same development grids. Keep the uncertainty rule provisional.
+Start M9.3 from `feature/paired-evaluation` until merged. Generate the comparison table, error plot and failure review. Keep the uncertainty rule provisional.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -191,5 +191,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M8.2 | BisonCam diagnostic at 640 × 480 completed 46 assessments in seven seconds including startup. Movement and loss of input tested separately with fixtures. | M8.3 · Benchmark camera processing for 60 seconds. |
 | 22 Dec 2026 | M8.3 | [Timing report](benchmark.md). Synthetic target passed. Webcam target missed after alignment loss. | M9.1 · Prepare the evaluation protocol and trial manifest. |
 | 22 Dec 2026 | M9.1 draft | [Protocol](trial-protocol.md) and 18 anonymous trial IDs drafted. Field freeze pending. | M9.2 · Compare both methods on the same development grids. |
+| 22 Dec 2026 | M9.2 development | Both methods evaluated on 10 development maps. Field trials still open. | M9.3 · Generate the comparison table, error plot and failure review. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

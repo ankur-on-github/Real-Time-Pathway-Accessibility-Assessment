@@ -36,6 +36,8 @@ For a command-line example run `python calibrate.py --demo`. Reuse a calibration
 
 [Field protocol](docs/trial-protocol.md) · [Blank manifest for 18 independent layouts](docs/trial-manifest.csv). Keep filled copies in the ignored results folder. No held-out measurements have been collected.
 
+Run `python compare.py` for ten development scenes. Eight come from simulated camera pairs and two staggered cases use hand-built grids. Each method sees exactly the same map. Run `python compare.py --manifest results/trials.csv` only for independently labelled cases. Grid paths are relative to the manifest. Leave a missing grid blank and record a reason. The software rejects mixed settings and duplicate IDs. Width comparisons require separately matched gaps. Review the protocol before collecting data.
+
 ## M8.3 · Measure live processing
 
 [Timing results and limitations](docs/benchmark.md)
