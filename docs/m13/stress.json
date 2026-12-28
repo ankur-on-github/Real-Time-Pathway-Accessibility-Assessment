@@ -1,0 +1,348 @@
+{
+  "paired": {
+    "all": {
+      "original": {
+        "n": 160,
+        "blocked": 60,
+        "passable": 100,
+        "definite": 80,
+        "uncertain": 80,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 160,
+        "blocked": 60,
+        "passable": 100,
+        "definite": 88,
+        "uncertain": 72,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 160,
+        "blocked": 60,
+        "passable": 100,
+        "definite": 80,
+        "uncertain": 80,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 160,
+        "blocked": 60,
+        "passable": 100,
+        "definite": 88,
+        "uncertain": 72,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    },
+    "limit": {
+      "original": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    },
+    "obscured": {
+      "original": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 8,
+        "uncertain": 32,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 8,
+        "uncertain": 32,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 40,
+        "blocked": 16,
+        "passable": 24,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    },
+    "split": {
+      "original": {
+        "n": 40,
+        "blocked": 20,
+        "passable": 20,
+        "definite": 40,
+        "uncertain": 0,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 40,
+        "blocked": 20,
+        "passable": 20,
+        "definite": 40,
+        "uncertain": 0,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 40,
+        "blocked": 20,
+        "passable": 20,
+        "definite": 40,
+        "uncertain": 0,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 40,
+        "blocked": 20,
+        "passable": 20,
+        "definite": 40,
+        "uncertain": 0,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    },
+    "staggered": {
+      "original": {
+        "n": 40,
+        "blocked": 8,
+        "passable": 32,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 40,
+        "blocked": 8,
+        "passable": 32,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 40,
+        "blocked": 8,
+        "passable": 32,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 40,
+        "blocked": 8,
+        "passable": 32,
+        "definite": 16,
+        "uncertain": 24,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    }
+  },
+  "noise": {
+    "all": {
+      "original": {
+        "n": 352,
+        "blocked": 160,
+        "passable": 192,
+        "definite": 112,
+        "uncertain": 240,
+        "false_clear": 8,
+        "false_block": 12
+      },
+      "reveal": {
+        "n": 352,
+        "blocked": 160,
+        "passable": 192,
+        "definite": 224,
+        "uncertain": 128,
+        "false_clear": 16,
+        "false_block": 24
+      },
+      "adaptive": {
+        "n": 352,
+        "blocked": 160,
+        "passable": 192,
+        "definite": 92,
+        "uncertain": 260,
+        "false_clear": 4,
+        "false_block": 6
+      },
+      "combined": {
+        "n": 352,
+        "blocked": 160,
+        "passable": 192,
+        "definite": 184,
+        "uncertain": 168,
+        "false_clear": 8,
+        "false_block": 12
+      }
+    },
+    "degraded": {
+      "original": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 44,
+        "uncertain": 88,
+        "false_clear": 4,
+        "false_block": 6
+      },
+      "reveal": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 88,
+        "uncertain": 44,
+        "false_clear": 8,
+        "false_block": 12
+      },
+      "adaptive": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 24,
+        "uncertain": 108,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 48,
+        "uncertain": 84,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    },
+    "misreported": {
+      "original": {
+        "n": 88,
+        "blocked": 40,
+        "passable": 48,
+        "definite": 32,
+        "uncertain": 56,
+        "false_clear": 4,
+        "false_block": 6
+      },
+      "reveal": {
+        "n": 88,
+        "blocked": 40,
+        "passable": 48,
+        "definite": 64,
+        "uncertain": 24,
+        "false_clear": 8,
+        "false_block": 12
+      },
+      "adaptive": {
+        "n": 88,
+        "blocked": 40,
+        "passable": 48,
+        "definite": 32,
+        "uncertain": 56,
+        "false_clear": 4,
+        "false_block": 6
+      },
+      "combined": {
+        "n": 88,
+        "blocked": 40,
+        "passable": 48,
+        "definite": 64,
+        "uncertain": 24,
+        "false_clear": 8,
+        "false_block": 12
+      }
+    },
+    "standard": {
+      "original": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 36,
+        "uncertain": 96,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "reveal": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 72,
+        "uncertain": 60,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "adaptive": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 36,
+        "uncertain": 96,
+        "false_clear": 0,
+        "false_block": 0
+      },
+      "combined": {
+        "n": 132,
+        "blocked": 60,
+        "passable": 72,
+        "definite": 72,
+        "uncertain": 60,
+        "false_clear": 0,
+        "false_block": 0
+      }
+    }
+  }
+}

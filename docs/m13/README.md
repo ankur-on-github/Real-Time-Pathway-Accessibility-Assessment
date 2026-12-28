@@ -44,3 +44,14 @@ Run `python seoul_benchmark.py` after the depth cache completes. [Aggregate resu
 The matched constant baseline predicts 3.035 m for every photograph. Direct estimates reduced MAE from 1.208 to 0.936 m, a 22.5% reduction. Mean signed error was −0.415 m. Only 8 of 272 estimates fell within 3 cm. Of the evaluation estimates, the 78 touching an image edge had MAE 1.345 m versus 0.771 m for the others. The median surveyed width of the 72 missing cases was 4.10 m. These groups contain different scenes and do not isolate the cause of error.
 
 The [dataset](https://doi.org/10.5281/zenodo.22908353) protocol defines sidewalk width in metres but does not specify a corresponding image row. Modelled visible floor, surveyed sidewalk width and traversable clearance are distinct. Fixed intervals included 249/272 references and adaptive intervals 260/272, with median interval lengths over four metres. These widths are unsuitable for centimetre-scale decisions.
+
+## M13.5 · Controlled failures
+
+Run `python stress_routes.py` to regenerate [counts](stress.json) and the paired.csv and noise.csv records under results/m13. No model weights required.
+
+The 160 original cases use 5 cm cells. The 352 additional trials use 1 cm cells, two chair widths, eleven true offsets from −12 to +12 cm around the required opening, two visibility states and eight perturbation settings. A single rectangular obstruction extends from the left wall. The true gap determines the reference, including equality. A reveal removes the visibility mask but retains the same measurement error. The algorithm sees only the observed grid and declared error class.
+
+- Standard and degraded classes declare their respective 5 and 10 cm bounds. Each includes both error extremes and zero error. Across these 264 trials the fixed rule gave 80 definite decisions, 4 false clears and 6 false blocks. Combined evidence gave 120 definite decisions with zero errors on this subset.
+- The remaining 88 trials declare 5 cm despite ±10 cm perturbations. Additional views increased false clears from 4 to 8 out of 40 blocked cases. This is a deliberately adversarial reliability check. Never promote the second view without validating the measurement model.
+
+Repeated and mirrored cases are correlated. Preserve all groups, including failures.
