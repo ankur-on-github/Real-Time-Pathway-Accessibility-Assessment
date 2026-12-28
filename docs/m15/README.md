@@ -16,3 +16,9 @@
 Run `python camera_audit.py`. The [metadata counts](metadata.json) cover 994 Mobile and 514 Seoul JPEG files. No nonempty orientation, focal length, 35 mm equivalent, camera model or focal-plane X resolution tags were found in the inspected EXIF directories. Neither dataset manifest supplies a measured camera height or camera-to-ground pose. Seoul's sidewalk slope is a property of the ground, not a camera angle. The M13 focal values are predictions.
 
 No private EXIF values were exported. These results concern the distributed files only.
+
+## M15.2 · Height and orientation
+
+[Camera maths](../../src/metric_camera.py) projects a pixel ray onto the ground using the perpendicular camera height and a unit normal. Reject rays at or above the horizon. Analytic tests recover known 3D points with varying pitch and roll. They also confirm a 20% height change scales the same endpoints by 20%.
+
+Run `python height_study.py` with the verified M13 and M14 caches. The fitted plane has equation β·X = 1, so its implied height is 1/‖β‖. Replace that height only, preserving the estimated orientation, rays and selected openings. On 267 available photographs from 344 evaluation rows, [mean absolute errors](height.json) were 94.19 cm for the previous plane and 92.21, 134.79 and 195.24 cm for 1.2, 1.5 and 1.8 m respectively. The primary 1.5 m assumption performed worse. The lowest error does not establish the true capture height.
