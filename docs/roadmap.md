@@ -43,7 +43,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
-| M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.6 done, M12.7 next | M7–M11 | In progress |
+| M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 done, M12.8 next | M7–M11 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -74,7 +74,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. M12.7 · Prepare the Review-1 presentation. Keep M5.2 pending.
+Continue from research/m12-vision-review. M12.8 · Complete private cover fields, record and verify the submission. Keep M5.2 pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -151,7 +151,7 @@ Use Computer Vision as the primary domain. The proposed contribution is a pre-tr
 - [x] **M12.4** [Freeze 160 paired scenarios, reference labels and scoring rules](experiment.md).
 - [x] **M12.5** [Run matched clearance comparisons and GPU segmentation stress test](m12/README.md).
 - [x] **M12.6** [Report paired errors, coverage and latency across 160 simulated cases](m12/README.md).
-- [ ] **M12.7** Prepare the prescribed Review-1 slides and verify every citation, figure, unit and claim.
+- [x] **M12.7** [Prepare the 12-slide technical draft and timed presenter script](m12/review.md).
 - [ ] **M12.8** Record the 4–5 minute explanation with the presenter’s face clearly visible throughout. Verify sharing, insert the video link on slide 1, export the complete PDF, check the link and submit the PDF in Teams.
 
 ### Review-1 compliance checklist
@@ -258,5 +258,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 28 Dec 2026 | M12.4 | [Freeze 160 paired scenarios, reference labels and scoring rules](experiment.md) | M12.5 |
 | 28 Dec 2026 | M12.5 | [Run matched clearance comparisons and GPU segmentation stress test](m12/README.md) | M12.6 |
 | 28 Dec 2026 | M12.6 | [Report paired errors, coverage and latency across 160 simulated cases](m12/README.md) | M12.7 |
+| 28 Dec 2026 | M12.7 | [Prepare the 12-slide technical draft and timed presenter script](m12/review.md) | M12.8 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
