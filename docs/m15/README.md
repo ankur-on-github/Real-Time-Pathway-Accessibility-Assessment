@@ -10,3 +10,9 @@
 - Use the ten public training scenes from [Middlebury 2014](https://vision.middlebury.edu/stereo/data/scenes2014/) with perfect rectification. Score available verified scenes and disclose failures. The older dataset serves as a geometry test, not a new paper in the course review.
 - On a fixed grid of nonoverlapping horizontal point pairs, compare 3D distances using Depth Pro alone, reference intrinsics, a scale anchor, both and stereo matching. Use identical valid pairs for the primary comparison. Reference disparity is for scoring and the declared assisted anchor only. These are point distances, not labelled wheelchair routes.
 - Reassess width availability, error and interval decisions on Seoul, calibrating radii on every third member of archive 1 as in M14. Keep archived data and predictions local. Treat all reused datasets as exploratory.
+
+## M15.1 · Camera information
+
+Run `python camera_audit.py`. The [metadata counts](metadata.json) cover 994 Mobile and 514 Seoul JPEG files. No nonempty orientation, focal length, 35 mm equivalent, camera model or focal-plane X resolution tags were found in the inspected EXIF directories. Neither dataset manifest supplies a measured camera height or camera-to-ground pose. Seoul's sidewalk slope is a property of the ground, not a camera angle. The M13 focal values are predictions.
+
+No private EXIF values were exported. These results concern the distributed files only.
