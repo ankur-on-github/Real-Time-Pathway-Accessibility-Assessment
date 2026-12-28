@@ -1,0 +1,51 @@
+{
+  "median": {
+    "source": "median",
+    "constant": 3.035,
+    "fit_n": 114,
+    "radius_m": 2.045,
+    "interval_n": 56
+  },
+  "raw": {
+    "source": "raw",
+    "factor": 1.0,
+    "fit_n": 0,
+    "radius_m": 2.7267592962146114,
+    "interval_n": 46
+  },
+  "raw_scaled": {
+    "source": "raw",
+    "factor": 1.340028396161634,
+    "fit_n": 90,
+    "radius_m": 2.5903722363376755,
+    "interval_n": 46
+  },
+  "guided": {
+    "source": "guided",
+    "factor": 1.0,
+    "fit_n": 0,
+    "radius_m": 2.745197523272072,
+    "interval_n": 46
+  },
+  "guided_scaled": {
+    "source": "guided",
+    "factor": 1.3256577878518196,
+    "fit_n": 91,
+    "radius_m": 2.6073708719865207,
+    "interval_n": 46
+  },
+  "plane": {
+    "source": "plane",
+    "factor": 1.0,
+    "fit_n": 0,
+    "radius_m": 2.723715846224464,
+    "interval_n": 46
+  },
+  "plane_scaled": {
+    "source": "plane",
+    "factor": 1.2855636202649776,
+    "fit_n": 90,
+    "radius_m": 2.659979504102605,
+    "interval_n": 46
+  }
+}

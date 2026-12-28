@@ -32,3 +32,9 @@ Run `python boundary_study.py` after the verified M13 cache and prepared Mobile 
 Run `python width_features.py`. It verifies archive and model identities. Depth Pro predicts axial depth and focal length. Assuming a centred principal point and square pixels, fit inverse depth as a linear function of normalised camera rays on the lower visible floor. Five weighted least-squares passes downweight outliers. Reject sparse or poorly conditioned fits, nonpositive vertical depth gradients in inverse depth and median relative residuals over 15%. Intersect the two endpoint rays of the widest run on each sampled row with the plane. Use the median 3D separation from six or more valid rows.
 
 [Available estimates](available.json) out of 514 photographs were 408 original, 410 guided and 403 plane. Missing rows stay blank in results/m14/features.csv. Tests cover known geometry with outliers and unsupported fits. Depth scale still comes from a learned model. The fit cannot supply independent metric calibration.
+
+## M14.4 · Separate scale and residual fitting
+
+Run `python width_calibration.py`. Archive 1 provides 114 fitting rows and 56 separate interval rows. Multiply each available image estimate by the median ratio of field width to model width in the fitting subset. The constant baseline uses its median field width. For each method sort absolute errors on the interval subset and use the one-based ceiling of 0.9 × (n+1). [Fitted values](models.json) retain counts for each method.
+
+The plane correction was 1.286× from 90 usable fits. Its empirical radius was 2.66 m from 46 other examples. A large radius limits usefulness. Coverage on new locations is not guaranteed. Tests change evaluation labels and verify identical fitted parameters.
