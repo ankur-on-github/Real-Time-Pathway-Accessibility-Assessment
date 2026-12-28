@@ -12,3 +12,10 @@
 6. Compare coverage against the frozen baseline and report limitations. Treat 90% decision coverage, no observed false clears and 3 cm width MAE as goals only. Do not tune on the evaluation archives or deploy changes automatically.
 
 All experiments are offline. Keep M5.2 pending and data, weights, GPS and local outputs outside Git.
+
+## M13.1 · Two different uses of a second frame
+
+Run `python observe.py` with the prepared Mobile split and M11 weights. [Counts](observation.json).
+
+- On 143 actual frames across four videos, optical flow aligns the prior predicted mask to the current frame for 139 pairs. The first frame of each video uses its own prediction. Intersection raised pooled pixel precision from 96.05% to 97.32%, but recall fell from 97.17% to 91.36% and IoU fell from 93.43% to 89.12%. Keep optional. This comparison uses floor outside obstacle boxes, not physical clearances.
+- On the 160 M12 maps, fill unknown cells only from a registered second observation of the same static scene. Reject conflicts and evidence older than 0.5 seconds, an experimental cutoff. Registration and stability must be supplied by the caller. The ideal simulated reveal increased definite decisions from 80 to 88, with zero false clears among 60 blocked cases. These are matched observations from the prior study, not new independent trials.
