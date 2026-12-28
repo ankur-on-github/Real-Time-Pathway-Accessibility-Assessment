@@ -1,0 +1,132 @@
+{
+  "Adirondack": {
+    "shape": [
+      1988,
+      2880
+    ],
+    "finite": 5691206,
+    "sha256": {
+      "calib.txt": "eface1c113178399b8fc62470244cf4baea03a41304fc55ade487505e31604fe",
+      "im0.png": "b322bad57398336a2730ad4363b267dff2324adcdf0b8aef2a01f931aeaf5ab9",
+      "im1.png": "aeacdae282f68f20ea7175640e061ecddab686886b4a43fe5d4eff255f27beaa",
+      "disp0.pfm": "7f60d0734b9a00c8ac56db21a36a2193b67e4ddb02d84360c476c094574a03ff"
+    }
+  },
+  "Jadeplant": {
+    "shape": [
+      1988,
+      2632
+    ],
+    "finite": 5106848,
+    "sha256": {
+      "calib.txt": "e3126eb5d28a92e865ead5af200b7fca4a60aa7ff9968113ff8aec80d3470bb1",
+      "im0.png": "cf89b6da3f1b21763e2b58653319cf34a186d595b5a87efff6c51d5162fd649d",
+      "im1.png": "3a676b24b781fb23c8592c249fccd73d703b673d338fa1311a43f3c7d1a25a51",
+      "disp0.pfm": "c615cba16584aca8bf5bbeb3e29ec75f5360c9dad61a79e89745acc20190b550"
+    }
+  },
+  "Motorcycle": {
+    "shape": [
+      2000,
+      2964
+    ],
+    "finite": 5761176,
+    "sha256": {
+      "calib.txt": "04ad21246ac7beb81fd7d8d9ad908da855f89c0818dcd90461d6d3a50f96d48b",
+      "im0.png": "caed0f8d075dd962c3720b134c6684f3b8e0cbd621c608c626093c6427b08edf",
+      "im1.png": "3202c23bdab212b31f4f6505607f0d539a8bdf59fc20ea85cc2b5a43012ac3c0",
+      "disp0.pfm": "e380ceec77374a25ab0632c5cefe9c5f431aff545f8397157d3915566a77c2fd"
+    }
+  },
+  "Piano": {
+    "shape": [
+      1920,
+      2820
+    ],
+    "finite": 5100315,
+    "sha256": {
+      "calib.txt": "e9a1f7990c912fa7fe8ec766157ce96b2f024e5054dfc6d913d39f65bd5fe63b",
+      "im0.png": "78cb8443ff3f7b23967f10c4253c3dcc56a96b75572e450e09150f2893bea2ea",
+      "im1.png": "b0eefcb015e7914ea18b6e973a5930794b0b2339d24a831d60312395b32b21bf",
+      "disp0.pfm": "e93f9efd2f31cd544330fe0310d0098edb41e7762663515229bc6d7a8e8eae9a"
+    }
+  },
+  "Pipes": {
+    "shape": [
+      1924,
+      2960
+    ],
+    "finite": 5455738,
+    "sha256": {
+      "calib.txt": "facbb4986b41bf8d08b11b379d85420c44d870614163bcbccc5e91000823e1f2",
+      "im0.png": "403b40f6575cc576ab11a94a90453d388182ca195cc9e4067462e432aaa0be2c",
+      "im1.png": "735a59cc6e1259694d980fa4135d8a7e00b88d39390a279a438249e27c3df23a",
+      "disp0.pfm": "88c6e3725f018f37078edc747a326eb2a5beda860f81d366afc698e7a97c68a8"
+    }
+  },
+  "Playroom": {
+    "shape": [
+      1908,
+      2800
+    ],
+    "finite": 5013906,
+    "sha256": {
+      "calib.txt": "2324add4663411f5a27c73baafa8e76d2c5bcd9c36b9ee96e587ef875e270103",
+      "im0.png": "4bd87407731b9e1e91177fc990f24c82bcd447e4922d2838b46c18dfb98f02c4",
+      "im1.png": "6d66e711a85ce6889d711ba1df40d2127466f33e2675e7f5883aaa77a2b0becb",
+      "disp0.pfm": "5c9bee6ec945658f38c12b4cf9a5ee74f6377d2aa714b0cdfae6d475009bba0e"
+    }
+  },
+  "Playtable": {
+    "shape": [
+      1848,
+      2724
+    ],
+    "finite": 4878210,
+    "sha256": {
+      "calib.txt": "8fd3f4379ee8eba2d4b4fa0bacfc6e74a6a8c9384a41829d1c76870e9ff95e12",
+      "im0.png": "e30fb1151b31203aa46c193581f556370f349f5dc72e24625c46d9ebff421e03",
+      "im1.png": "1499c3f332737f1e6b37546029b293a52a25fbec04ea4f7375a5c1fbc948c0f3",
+      "disp0.pfm": "b0ec15bfceb4b801efeb86fd981837e4ba59929e48728820b330f99b9f98f8b4"
+    }
+  },
+  "Recycle": {
+    "shape": [
+      1924,
+      2864
+    ],
+    "finite": 5399322,
+    "sha256": {
+      "calib.txt": "95791f58828918e68ebef1378b0911fede0d1cfd839387e803707f9a7ead03e7",
+      "im0.png": "6b15f531750bec3a8845c3048c055e4d797bd652d24da49d4943244c7785c285",
+      "im1.png": "0024b80d62676d26b951b148637891a8dee24b3d700e952fbbbc39687346765f",
+      "disp0.pfm": "70accfbdaf8518e570a257ea846a7a071f8712ba59d0a7eafa6e2c6509a09bf0"
+    }
+  },
+  "Shelves": {
+    "shape": [
+      2000,
+      2952
+    ],
+    "finite": 5275456,
+    "sha256": {
+      "calib.txt": "c955f6148e45b23fc518d552ed1c97b43f5cdf9135c6db037f314cef0ad61bad",
+      "im0.png": "3c8b49478e04f19e5b3ae7e81c69ae4f3773fba3d30b05ac85deb21584712d0f",
+      "im1.png": "c744ebc8c6870744dd73094c50761290ea97270d28c88dd2ad7d2d4c317a8382",
+      "disp0.pfm": "7e47d531f5a01041fab17f179d89916f98220d6b839bd6ce2cbc46e173f6a89a"
+    }
+  },
+  "Vintage": {
+    "shape": [
+      1924,
+      2912
+    ],
+    "finite": 5434709,
+    "sha256": {
+      "calib.txt": "6d4804abc7c3b310a6e73220bb5b911c5dc43a747aa7c0daf2f6e1a8741ceab8",
+      "im0.png": "c724d85b05ce9f9571ae2eb691b6848a86fc8bfa070059ff742b368eed53a1f7",
+      "im1.png": "15629709c80c3e32f187e2c83791d0f0f860b844fb8c31f126f2062ca5a989ed",
+      "disp0.pfm": "6479e961f6004882d069f5a95dccd27a2461d51c3cdd17ab8156f53f89b09e68"
+    }
+  }
+}
