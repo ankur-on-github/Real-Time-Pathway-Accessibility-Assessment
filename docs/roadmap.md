@@ -44,7 +44,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
-| M13 | [Evidence and uncertainty](m13/README.md) | M13.6 next | M11, M12 | In progress |
+| M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -75,7 +75,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Start M13.6. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Review the M13 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -182,7 +182,7 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M13.3** Apply evidence-dependent uncertainty and test conservative decisions.
 - [x] **M13.4** Benchmark field width estimates on Seoul with separate calibration data.
 - [x] **M13.5** Stress-test errors, occlusion and failed assumptions.
-- [ ] **M13.6** Compare methods and decide whether the evidence supports deployment.
+- [x] **M13.6** Compare methods and decide whether the evidence supports deployment.
 
 ## Field tests
 
@@ -282,5 +282,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M13.3 | Scale uncertainty with observation quality and retain grid safeguards | M13.4 |
 | 29 Dec 2026 | M13.4 | Benchmark 514 Seoul images with separate calibration and matched baselines | M13.5 |
 | 29 Dec 2026 | M13.5 | Stress-test static reveals and incorrect error bounds across 512 simulations | M13.6 |
+| 29 Dec 2026 | M13.6 | Publish matched M13 comparisons and reproduce the report with 105 tests passing | Field evidence pending |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

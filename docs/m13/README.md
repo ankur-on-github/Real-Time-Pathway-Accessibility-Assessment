@@ -55,3 +55,16 @@ The 160 original cases use 5 cm cells. The 352 additional trials use 1 cm cells,
 - The remaining 88 trials declare 5 cm despite ±10 cm perturbations. Additional views increased false clears from 4 to 8 out of 40 blocked cases. This is a deliberately adversarial reliability check. Never promote the second view without validating the measurement model.
 
 Repeated and mirrored cases are correlated. Preserve all groups, including failures.
+
+## M13.6 · Decision and reproduction
+
+[Final comparison](comparison.md). Keep the live defaults unchanged. Temporal agreement loses usable floor pixels. A second registered observation recovers some decisions but cannot correct a shared calibration error. None of the simulated coverage improvements establishes real-world performance. The 90% route coverage and 3 cm width targets remain unmet. Keep M5.2 separate.
+
+From the root directory use Python in the project environment.
+
+- `python main.py evidence --published` rebuilds the comparison from committed aggregates with standard Python only.
+- `python main.py evidence` runs both dataset evaluations and the simulation suite, reusing completed local depth predictions. To recompute from scratch, use a fresh results/m13/depth directory. Use the same versioned datasets, prepared splits and checkpoint. Outputs stay in results/m13.
+- `python main.py section "path/to/image.jpg"` estimates a visible cross-section for inspection only.
+- `python -m unittest discover` runs the regression suite. The PDF check from M12 requires PyMuPDF.
+
+The evidence does not justify enabling autonomous clearance decisions or narrowing the grid error allowance.
