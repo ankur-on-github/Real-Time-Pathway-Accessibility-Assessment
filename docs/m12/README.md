@@ -15,3 +15,7 @@ The clearest evidence comes from split openings. Connected search decided all 40
 Connected search cost 13.00 ms median and 24.81 ms p95 on the recorded CPU. These timings exclude camera processing. Adding the frozen GPU model raised p95 to 32.06 ms and reduced coverage to 36/160. All 100 passable scenes became uncertain. Keep segmentation optional. These flat-colour diagrams differ from training imagery and cannot establish performance on photographs.
 
 Examples from cases.csv include split_+0_70_0_1 (split opening), limit_+0_70_0_0 (exact fit) and obscured_+10_70_0_1 (hidden passable ground). Physical measurements and end-to-end validation remain pending.
+
+## Interactive demonstration
+
+Run `python replay_experiment.py` from the project root. Open `results/M12/compare.html` locally. No server, model download or camera is needed. The generator checks the three primary decisions against the archived CSV before displaying the saved AI results. Pair 9 shows the same obstacle moving from the wall to the centre. Select Obscured to see the effect of hiding ground. Next pair cycles through all 80 pairs. The offset is k in the [protocol](../experiment.md).

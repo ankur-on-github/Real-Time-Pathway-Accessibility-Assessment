@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheelchair clearance · Paired simulations</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:24px;background:#f5f6f2;color:#15314a;font:16px/1.45 system-ui}
+small{font-weight:700;letter-spacing:.09em;color:#236764}h1{font-size:clamp(24px,4vw,40px);margin:.2em 0}h2{margin:0 0 12px;font-size:22px}
+nav,main,.map{display:flex;gap:18px;align-items:center}nav{flex-wrap:wrap;padding:15px 0;border-block:1px solid #a9babb}
+button,select{padding:8px;font:inherit;border:1px solid #8da7ae;background:white;color:inherit;border-radius:4px}button{background:#134c56;color:white;cursor:pointer}
+article{background:white;padding:20px;flex:1;min-width:0}main{align-items:stretch}
+svg{width:42%;max-height:360px}dl{flex:1;margin:0}dt{font-size:14px;color:#4e6378}dd{margin:0 0 10px;font-weight:650}
+.passable{color:#006758}.blocked{color:#a13320}.uncertain{color:#875200}
+footer{margin-top:16px;font-size:14px} @media(max-width:800px){main{display:block}article{margin-bottom:15px}body{padding:12px}}
+</style>
+<small>COMPUTER VISION / 160 SIMULATED CASES</small>
+<h1>Can the chair cross the passage?</h1>
+<nav aria-label="Case controls"><label>Layout <select id="family"><option>Split</option><option>Staggered</option><option>Limit</option><option>Obscured</option></select></label>
+<label>Chair width <select id="width"><option>70</option><option>80</option></select> cm</label>
+<label>Offset <select id="offset"><option>-10</option><option>-5</option><option selected>0</option><option>5</option><option>10</option></select> cm</label>
+<label><input id="mirror" type="checkbox"> Mirror</label><button id="next">Next pair</button></nav>
+<p id="summary"></p><main aria-live="polite" id="panels"></main>
+<footer>Entrance at top. Dark areas mark obstacles, amber marks hidden ground and teal traces a confirmed route. The reference uses the full layout. All other methods see only the observation. AI uses schematic images outside its training distribution. These simulations do not establish real-world safety.</footer>
+<script>
+const pairs=/*TRIALS*/[],by=id=>document.getElementById(id)
+const names={split:['Wall obstacle','Central obstacle'],staggered:['Same side','Opposite sides'],limit:['Near opening','Far opening'],obscured:['Visible','Hidden']}
+function panel(r){
+ const bands=r.bands.map(([x,y,w,t])=>`<rect x="${x}" y="${y}" width="${w}" height="5" fill="${t===1?'#193952':'#edb352'}"/>`).join('')
+ const draw=r.route?`<polyline points="${r.route}" fill="none" stroke="#00806c" stroke-width="4"/>`:''
+ const rows=['reference','local','summed','connected','ai'].map((key,i)=>`<dt>${['Reference','Local check','Summed width','Connected search','AI + connected'][i]}</dt><dd class="${r[key]}">${r[key]}</dd>`).join('')
+ return `<article><h2>${names[r.family][r.variant]}</h2><div class="map"><svg viewBox="0 0 180 300" role="img" aria-label="${r.id} overhead map"><rect width="180" height="300" fill="#e0edea"/><g shape-rendering="crispEdges">${bands}</g>${draw}</svg><dl>${rows}</dl></div><p>Minimum row total <b>${r.total} cm</b><br>Widest observed route <b>${r.widest} cm</b></p>Decision reason: ${r.reason.replaceAll('_',' ')}</article>`
+}
+function show(){
+ const index=by('family').selectedIndex*20+by('offset').selectedIndex*4+by('width').selectedIndex*2+Number(by('mirror').checked)
+ if(!pairs.length){by('summary').textContent='Run python replay_experiment.py and open results/M12/compare.html.';return}
+ by('summary').textContent='Pair '+(index+1)+' of 80. Required width '+(+by('width').value+10)+' cm including 5 cm on each side. Width error allowance 5 cm.'
+ by('panels').innerHTML=pairs[index].map(panel).join('')
+ by('next').onclick=()=>{const n=(index+1)%80;by('family').selectedIndex=Math.floor(n/20);by('offset').selectedIndex=Math.floor(n/4)%5;by('width').selectedIndex=Math.floor(n/2)%2;by('mirror').checked=!!(n%2);show()}
+}
+document.querySelectorAll('input,select').forEach(e=>e.onchange=show);show()
+</script></html>

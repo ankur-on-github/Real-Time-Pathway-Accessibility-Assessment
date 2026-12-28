@@ -212,7 +212,7 @@ Keep raw photos, clips, weights and unredacted results outside tracked files. Li
 ### M10 · Finish the demonstration and report
 
 - [ ] **M10.1 · Software.** Integrate reviewed branches in dependency order. Test setup from a clean copy with documented dependencies. Provide one launch command, a calibration example, a small shareable replay, a test command and CPU/GPU notes. Record the release commit.
-- [ ] **M10.2 · Demonstration.** Show the empty scene, enter the width and margin, move the box from edge to centre, then show a staggered path and an occlusion. Point out where the summed-width answer differs. End with measured performance and one limitation. Keep an offline recording for backup.
+- [ ] **M10.2 · Demonstration.** [Offline paired simulation viewer](m12/README.md) ready. Show the empty scene, enter the width and margin, move the box from edge to centre, then show a staggered path and an occlusion. Point out where the summed-width answer differs. End with measured performance and one limitation. Keep an offline recording for backup.
 - [ ] **M10.3 · Report.** Include problem and motivation, prior work, original contributions, architecture, calibration and grid design, experiment protocol, results, failures, limitations, conclusion, future work and references. Cite WalkSafe, Depth Pro and each dataset used. Keep permission records and university identifiers out of the public repository.
 - [ ] **M10.4 · Final review.** Reproduce the tables, check captions and units, run the full test suite, verify links, confirm the demonstrated version matches the report and prepare the required submission files. Record remaining limitations before marking the project complete.
 
