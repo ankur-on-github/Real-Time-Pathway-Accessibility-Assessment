@@ -6,7 +6,7 @@ Computer Vision · VIT Chennai · Project report
 
 Ankur Yadav and Rishav Kumar · Status checked 28 December 2026 · Research branch `research/m12-vision-review`
 
-> **BCSE306L Review-1** · [Computer Vision research plan](#m12--computer-vision-research) · [Base paper](base-paper.md). M5.2 and field validation remain pending.
+> **BCSE306L Review-1** · [Computer Vision research plan](#m12--computer-vision-research) · [Base paper](base-paper.md) · [Literature review](literature-review.md). M5.2 and field validation remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -43,7 +43,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
-| M12 | Computer Vision research and BCSE306L Review-1 | M12.1 done, M12.2 next | M7–M11 | In progress |
+| M12 | Computer Vision research and BCSE306L Review-1 | M12.1 and M12.2 done, M12.3 next | M7–M11 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -74,7 +74,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from `research/m12-vision-review`, based on `feature/dataset-ai`. Complete M12.2 before formalising the gap. Keep M5.2 deferred and separate original team work from individual course work.
+Continue from `research/m12-vision-review`, based on `feature/dataset-ai`. Start M12.3 by testing the proposed research gap against the closest prior methods [1], [3] and [5] in the literature review. Keep M5.2 deferred and separate original team work from individual course work.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -146,7 +146,7 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 Use Computer Vision as the primary domain. The proposed contribution is a pre-traversal assessment for a specified footprint. Treat AI as optional evidence. Separate existing team implementation from the new course comparison. Confirm reuse and attribution expectations before submitting.
 
 - [x] **M12.1** Select a recent, peer-reviewed journal paper. Inspect its first page, methodology, limitations and evaluation. See [selection and study notes](base-paper.md).
-- [ ] **M12.2** Verify eight or nine additional papers within five years of submission. Prepare the template table and numbered IEEE references.
+- [x] **M12.2** Review nine additional papers from 2023–2026. See the [three literature tables and IEEE references](literature-review.md). Recheck the five-year cutoff at submission.
 - [ ] **M12.3** Finalise the research question and link each proposed extension to evidence. Check for prior implementations before claiming novelty.
 - [ ] **M12.4** Design a matched experiment with a paper-inspired local obstacle check, summed-width baseline and connected-clearance method. Specify common inputs, reference labels and error policy in advance. Distinguish adaptations from exact reproductions.
 - [ ] **M12.5** Implement and test the adapted comparator. Run paired trials on split, staggered, near-limit and obscured layouts. Compare geometry alone with optional AI support. Preserve failures.
@@ -253,5 +253,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.1 complete | Verified 1,011 mobile files and five Seoul files. Matched 514 decoded photos by unique stem and dimensions. All 75 tests passed. | M5.2 still deferred. |
 | 22 Dec 2026 | M11.7 Seoul | Verified local archive inference for rows 1, 171 and 341 without using reference widths. | Metric field testing still deferred. |
 | 28 Dec 2026 | M12.1 | [2026 wheelchair paper](base-paper.md) checked against Review-1 and the project. | M12.2 literature matrix |
+| 28 Dec 2026 | M12.2 | [Nine supporting papers](literature-review.md) screened and grouped for Review-1. Ten distinct DOIs including the base. | M12.3 formal research gap |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
