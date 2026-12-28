@@ -38,3 +38,9 @@ Run `python width_features.py`. It verifies archive and model identities. Depth 
 Run `python width_calibration.py`. Archive 1 provides 114 fitting rows and 56 separate interval rows. Multiply each available image estimate by the median ratio of field width to model width in the fitting subset. The constant baseline uses its median field width. For each method sort absolute errors on the interval subset and use the one-based ceiling of 0.9 × (n+1). [Fitted values](models.json) retain counts for each method.
 
 The plane correction was 1.286× from 90 usable fits. Its empirical radius was 2.66 m from 46 other examples. A large radius limits usefulness. Coverage on new locations is not guaranteed. Tests change evaluation labels and verify identical fitted parameters.
+
+## M14.5 · Paired comparison
+
+Run `python width_comparison.py`. [All methods and archive breakdown](comparison.json). Local predictions stay in results/m14/predictions.csv. MAE means mean absolute error, RMSE means root mean squared error and bias is estimate minus field width.
+
+The primary comparison on 266 shared photos went against the proposed scale correction. Corrected plane MAE was 1.006 m versus 0.950 m for M13. Absolute error decreased in 157 cases but increased in 109, with larger losses outweighing the gains. In archive 2 the correction plus plane reduced MAE from 0.812 to 0.784 m relative to M13. In archive 3 it raised MAE from 1.107 to 1.258 m. The fitted scale did not transfer consistently.
