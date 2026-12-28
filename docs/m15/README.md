@@ -22,3 +22,9 @@ No private EXIF values were exported. These results concern the distributed file
 [Camera maths](../../src/metric_camera.py) projects a pixel ray onto the ground using the perpendicular camera height and a unit normal. Reject rays at or above the horizon. Analytic tests recover known 3D points with varying pitch and roll. They also confirm a 20% height change scales the same endpoints by 20%.
 
 Run `python height_study.py` with the verified M13 and M14 caches. The fitted plane has equation β·X = 1, so its implied height is 1/‖β‖. Replace that height only, preserving the estimated orientation, rays and selected openings. On 267 available photographs from 344 evaluation rows, [mean absolute errors](height.json) were 94.19 cm for the previous plane and 92.21, 134.79 and 195.24 cm for 1.2, 1.5 and 1.8 m respectively. The primary 1.5 m assumption performed worse. The lowest error does not establish the true capture height.
+
+## M15.3 · Scale from a known segment
+
+Run `python reference_length.py datasets/middlebury2014/Piano/im0.png --reference 1200 700 1400 700 --metres 0.21215055 --target 1400 1300 1600 1300` after the stereo download. Coordinates are x then y in the upright full-size image. Choose two distinct visible endpoints of a measured rigid object and two separate target points. This tool requires manual coordinates. It does not assume a universal object size.
+
+Back-project each endpoint with its own axial depth. Multiply the predicted target distance by the ratio of known to predicted reference length. This corrects a uniform scale factor only. The Piano example uses stereo data in place of a measured object. Its target was 0.852 m according to disparity, 0.846 m with Depth Pro and 0.742 m after adjustment. A single reference can make errors worse. This diagnostic example is separate from the fixed-grid benchmark. Analytic tests check different ranges, missing depths and overlapping endpoints.
