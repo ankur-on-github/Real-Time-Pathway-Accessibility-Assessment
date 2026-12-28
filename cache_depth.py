@@ -1,4 +1,5 @@
 """Cache image evidence only. No reference dimensions enter the models."""
+import csv
 import hashlib
 from pathlib import Path
 from time import perf_counter
@@ -10,6 +11,24 @@ from prepare import DATA
 from segment import seoul_frame
 
 CACHE = Path("results/m13/depth")
+
+
+def check_manifest(cache=CACHE, manifest=DATA/"seoul/pairs.csv"):
+    """Bind index-based predictions to the same ordered archive members."""
+    with manifest.open(encoding="utf8") as f:
+        names = [(r["archive"], r["member"]) for r in csv.DictReader(f)]
+    if len(names) != 514 or len(set(names)) != len(names):
+        raise ValueError("Incomplete or duplicate Seoul images")
+    digest = hashlib.sha256(repr(names).encode()).hexdigest()
+    stamp = cache/"members.sha256"
+    if stamp.exists():
+        if stamp.read_text().strip() != digest:
+            raise ValueError("Image order changed. Start with a fresh cache directory.")
+    elif any(cache.glob("*.npz")):
+        raise ValueError("Unidentified predictions. Start with a fresh cache directory.")
+    else:
+        stamp.write_text(digest)
+    return digest
 
 
 def infer(rgb, model):
@@ -28,6 +47,7 @@ def generate():
     from src.predictor import Predictor
     from src.walksafe.models import REVISION
     CACHE.mkdir(parents=True, exist_ok=True)
+    check_manifest()
     weights = DATA/"model/best.pt"
     model = Predictor(weights)
     signature = REVISION+"-"+hashlib.sha256(weights.read_bytes()).hexdigest()

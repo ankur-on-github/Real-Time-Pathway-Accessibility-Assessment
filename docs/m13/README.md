@@ -36,3 +36,11 @@ Three analytic tests cover separated gaps, missing evidence and edge/outlier han
 - For single photographs, compare a fixed residual radius with an adaptive radius. The latter scales with a heuristic of 0.05 m plus row-width scatter, 2% of distance, 0.03 m per missing row and 0.25 m if any run touches an edge. Use the ceiling of 0.9 × (n+1) as the one-based rank of absolute calibration errors divided by scale, then multiply by the new scale. Floor radii at 0.05 m, truncate negative endpoints to zero and withhold missing predictions. Archive differences may break the exchangeability assumption. These are empirical intervals for widths, never clearance bounds for routes.
 
 Tests cover insufficient calibration samples, weak evidence, positive finite bounds and the transition to uncertain when error increases.
+
+## M13.4 · Field width comparison
+
+Run `python seoul_benchmark.py` after the depth cache completes. [Aggregate results](seoul.json) include the model and archive-order fingerprints. The local CSV in results/m13/sections.csv retains missing estimates. The GPU ran all 514 images, including 170 calibration photos (136 estimates) and 344 evaluation photos (272 estimates). The cache order follows the verified pairs manifest. Do not reuse it with changed images.
+
+The matched constant baseline predicts 3.035 m for every photograph. Direct estimates reduced MAE from 1.208 to 0.936 m, a 22.5% reduction. Mean signed error was −0.415 m. Only 8 of 272 estimates fell within 3 cm. Of the evaluation estimates, the 78 touching an image edge had MAE 1.345 m versus 0.771 m for the others. The median surveyed width of the 72 missing cases was 4.10 m. These groups contain different scenes and do not isolate the cause of error.
+
+The [dataset](https://doi.org/10.5281/zenodo.22908353) protocol defines sidewalk width in metres but does not specify a corresponding image row. Modelled visible floor, surveyed sidewalk width and traversable clearance are distinct. Fixed intervals included 249/272 references and adaptive intervals 260/272, with median interval lengths over four metres. These widths are unsuitable for centimetre-scale decisions.
