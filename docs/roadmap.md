@@ -4,7 +4,7 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 28 December 2026 · Research branch `research/m12-vision-review`
+Ankur Yadav and Rishav Kumar · Status checked 29 December 2026 · Research branch `research/m12-vision-review`
 
 > **BCSE306L Review-1** · [Computer Vision research plan](#m12--computer-vision-research) · [Base paper](base-paper.md) · [Literature review](literature-review.md) · [Research gap and methodology](research-gap.md). M5.2 and field validation remain pending.
 
@@ -44,6 +44,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
+| M13 | [Evidence and uncertainty](m13/README.md) | M13.1 next | M11, M12 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -74,7 +75,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. M12.8 · Complete private cover fields, record and verify the submission. Keep M5.2 pending.
+Continue from research/m12-vision-review. Start M13.1. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -172,6 +173,17 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 8. IEEE references with a matching citation for every entry.
 9. Thank you.
 
+## M13 · Evidence and uncertainty
+
+[Protocol and results](m13/README.md). Experimental only. M5.2 stays pending.
+
+- [ ] **M13.1** Test multi-frame observations and alignment safeguards.
+- [ ] **M13.2** Fuse monocular depth with segmentation for image width estimates.
+- [ ] **M13.3** Apply evidence-dependent uncertainty and test conservative decisions.
+- [ ] **M13.4** Benchmark field width estimates on Seoul with separate calibration data.
+- [ ] **M13.5** Stress-test errors, occlusion and failed assumptions.
+- [ ] **M13.6** Compare methods and decide whether the evidence supports deployment.
+
 ## Field tests
 
 **Proposed evaluation set.** Collect three independently arranged layouts in each of the six groups below, for 18 held-out scenes. Use additional scenes for development. Repeated frames of the same arrangement do not count as extra scenes. Keep the example dimensions for the demonstration and vary them in the trials.
@@ -264,5 +276,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 28 Dec 2026 | M12.6 | [Report paired errors, coverage and latency across 160 simulated cases](m12/README.md) | M12.7 |
 | 28 Dec 2026 | M12.7 | [Prepare the 12-slide technical draft and timed presenter script](m12/review.md) | M12.8 |
 | 28 Dec 2026 | M12.8 prep | [Offline checks](m12/submission.md) tested with synthetic inputs. All 85 tests passed. | Personal fields, recording and submission pending |
+| 29 Dec 2026 | M13 | Plan six offline evidence and coverage experiments | M13.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
