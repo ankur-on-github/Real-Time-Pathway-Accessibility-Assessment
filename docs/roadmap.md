@@ -139,6 +139,8 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 - [x] **M11.7** Test image and video inference, including cases without calibration.
 - [x] **M11.8** Compare methods on identical inputs and document limitations and next steps.
 
+**Follow-up** · [Real-image audit](m12/image-audit.md) on 657 photos. Pixel labels and field widths cannot validate route decisions.
+
 ## M12 · Computer Vision research
 
 **Working title** · Vision-Based Wheelchair Accessibility Assessment Using Semantic Segmentation and Continuous Clearance-Aware Path Planning
