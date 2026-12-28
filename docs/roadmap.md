@@ -45,6 +45,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
 | M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
+| M14 | [Width estimation](m14/README.md) | M14.1 next | M11, M12 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -75,7 +76,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Review the M13 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Start M14.1. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -184,6 +185,17 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M13.5** Stress-test errors, occlusion and failed assumptions.
 - [x] **M13.6** Compare methods and decide whether the evidence supports deployment.
 
+## M14 · Width estimation
+
+[Protocol and findings](m14/README.md). Keep M5.2 pending.
+
+- [ ] **M14.1** Audit large errors and missing predictions.
+- [ ] **M14.2** Refine boundaries and test on real images.
+- [ ] **M14.3** Recover ground planes from camera rays and depth.
+- [ ] **M14.4** Calibrate scale and estimate residual uncertainty separately.
+- [ ] **M14.5** Compare width methods on matched photographs.
+- [ ] **M14.6** Recheck coverage and decide whether to deploy.
+
 ## Field tests
 
 **Proposed evaluation set.** Collect three independently arranged layouts in each of the six groups below, for 18 held-out scenes. Use additional scenes for development. Repeated frames of the same arrangement do not count as extra scenes. Keep the example dimensions for the demonstration and vary them in the trials.
@@ -283,5 +295,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M13.4 | Benchmark 514 Seoul images with separate calibration and matched baselines | M13.5 |
 | 29 Dec 2026 | M13.5 | Stress-test static reveals and incorrect error bounds across 512 simulations | M13.6 |
 | 29 Dec 2026 | M13.6 | Publish matched M13 comparisons and reproduce the report with 105 tests passing | Field evidence pending |
+| 29 Dec 2026 | M14 | Define width benchmark, calibration split and decision rules | M14.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
