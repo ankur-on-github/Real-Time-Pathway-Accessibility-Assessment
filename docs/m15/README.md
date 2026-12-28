@@ -42,3 +42,18 @@ Run `python distance_study.py` with the project depth dependencies. [Results by 
 Each scene uses nine horizontal rows of six disjoint segments. Reserve the top row and use its first valid segment as a simulated known object. Score the other 48. Estimate distances between back-projected endpoints, which may lie at different depths. Reference intrinsics replace the predicted focal length and centred principal point, with axial depth adjusted by the focal-length ratio. The two assisted methods multiply all lengths by the reference ratio. Reference disparity never enters stereo matching or Depth Pro.
 
 Of 480 candidate targets, 446 had reference data and 251 had predictions from all methods. Report pooled absolute errors on these 251 only. Selection can favour textured regions and excludes unavailable stereo results. The 10 scenes are not independent samples of sidewalk conditions. Local per-pair records stay in results/m15/distances.csv.
+
+## M15.6 · Coverage and deployment
+
+[Final comparison](report.md) · [Width decisions](decisions.json)
+
+Use the [M14 split](../m14/README.md) and a 90% empirical absolute-error radius per height, fitted on the available rows of every third archive 1 member. Count a definite width decision only if the whole interval lies strictly above or below the required width. Missing estimates remain in the denominator. No evaluation width fell below either threshold.
+
+Stereo reduced matched mean error but returned results on only 56.3% of reference pairs. It missed the 3 cm mean-error goal. The apparent increase in threshold decisions with assumed camera height does not establish improved reliability. Keep live settings unchanged. No M5.2 field work was attempted.
+
+### Reproduce
+
+- `python main.py scale-study --published` generates the comparison from Git aggregates without a GPU or models.
+- `python main.py scale-study` runs the full offline evaluation with the project depth environment, requests, local Mobile and Seoul files, the M13 depth cache and M14 features and masks. Missing Middlebury files download on the first run. Outputs go to results/m15.
+- `python main.py reference --help` describes the measured-object tool.
+- `python -m unittest discover` runs the regression suite.

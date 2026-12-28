@@ -16,6 +16,8 @@ Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline 
 
 [Dataset and AI workflow](docs/datasets.md) · Double-click **Open AI Image or Video.cmd** with the local trained checkpoint to inspect predicted free space and obstacle regions. This tool does not measure distances.
 
+[M15 camera geometry](docs/m15/report.md) · [Reproduction steps](docs/m15/README.md) · Experimental scale and stereo results.
+
 [M14 width results](docs/m14/report.md) · [Reproduction steps](docs/m14/README.md) · The image methods remain experimental.
 
 [M13 comparison](docs/m13/comparison.md) · [Reproduction steps](docs/m13/README.md) · Run `python main.py evidence --published` for a model-free summary. These offline results do not validate physical passage.

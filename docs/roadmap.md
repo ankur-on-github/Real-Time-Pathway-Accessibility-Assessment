@@ -46,7 +46,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
 | M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M14 | [Width estimation](m14/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
-| M15 | [Camera geometry and scale](m15/README.md) | M15.6 next | M11, M12 | In progress |
+| M15 | [Camera geometry and scale](m15/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -77,7 +77,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Start M15.6. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Review the M15 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -206,7 +206,7 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M15.3** Implement known-length reference scaling.
 - [x] **M15.4** Verify real calibrated stereo and depth datasets.
 - [x] **M15.5** Compare learned and geometric distances on matched points.
-- [ ] **M15.6** Reassess width errors, coverage and deployment limits.
+- [x] **M15.6** Reassess width errors, coverage and deployment limits.
 
 ## Field tests
 
@@ -320,5 +320,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M15.3 | Add known-segment scaling and test separate endpoints on Piano | M15.4 |
 | 29 Dec 2026 | M15.4 | Download and verify ten calibrated Middlebury stereo scenes | M15.5 |
 | 29 Dec 2026 | M15.5 | Compare five calibrated and learned methods on 251 matched point pairs | M15.6 |
+| 29 Dec 2026 | M15.6 | Report camera scale and coverage limits with 124 tests passing | Field evidence pending |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

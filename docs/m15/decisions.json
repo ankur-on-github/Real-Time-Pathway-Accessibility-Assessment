@@ -1,0 +1,150 @@
+{
+  "M14_plane": {
+    "calibration_n": 46,
+    "radius_m": 2.723715846224464,
+    "metrics": {
+      "n": 267,
+      "mae_m": 0.9419266543242255,
+      "rmse_m": 1.2529754912849045,
+      "bias_m": -0.39830322465893414,
+      "within_3cm": 9
+    },
+    "thresholds": {
+      "80": {
+        "n": 344,
+        "available": 267,
+        "hits": 259,
+        "actual_below": 0,
+        "above": 56,
+        "below": 0,
+        "uncertain": 211,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 267,
+        "hits": 259,
+        "actual_below": 0,
+        "above": 45,
+        "below": 0,
+        "uncertain": 222,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  },
+  "1.2": {
+    "calibration_n": 46,
+    "radius_m": 2.5381280500719776,
+    "metrics": {
+      "n": 267,
+      "mae_m": 0.9221331437635187,
+      "rmse_m": 1.3145757765650574,
+      "bias_m": 0.22912164227341886,
+      "within_3cm": 11
+    },
+    "thresholds": {
+      "80": {
+        "n": 344,
+        "available": 267,
+        "hits": 244,
+        "actual_below": 0,
+        "above": 101,
+        "below": 0,
+        "uncertain": 166,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 267,
+        "hits": 244,
+        "actual_below": 0,
+        "above": 93,
+        "below": 0,
+        "uncertain": 174,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  },
+  "1.5": {
+    "calibration_n": 46,
+    "radius_m": 3.7601600625899727,
+    "metrics": {
+      "n": 267,
+      "mae_m": 1.3479115141097173,
+      "rmse_m": 1.8431781097460318,
+      "bias_m": 0.9881529891713616,
+      "within_3cm": 8
+    },
+    "thresholds": {
+      "80": {
+        "n": 344,
+        "available": 267,
+        "hits": 249,
+        "actual_below": 0,
+        "above": 90,
+        "below": 0,
+        "uncertain": 177,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 267,
+        "hits": 249,
+        "actual_below": 0,
+        "above": 80,
+        "below": 0,
+        "uncertain": 187,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  },
+  "1.8": {
+    "calibration_n": 46,
+    "radius_m": 4.964753594884238,
+    "metrics": {
+      "n": 267,
+      "mae_m": 1.9524281039303992,
+      "rmse_m": 2.553555294244951,
+      "bias_m": 1.7471843360693045,
+      "within_3cm": 2
+    },
+    "thresholds": {
+      "80": {
+        "n": 344,
+        "available": 267,
+        "hits": 246,
+        "actual_below": 0,
+        "above": 73,
+        "below": 0,
+        "uncertain": 194,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 267,
+        "hits": 246,
+        "actual_below": 0,
+        "above": 71,
+        "below": 0,
+        "uncertain": 196,
+        "missing": 77,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  }
+}
