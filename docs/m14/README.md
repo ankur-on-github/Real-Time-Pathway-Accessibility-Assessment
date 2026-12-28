@@ -44,3 +44,19 @@ The plane correction was 1.286× from 90 usable fits. Its empirical radius was 2
 Run `python width_comparison.py`. [All methods and archive breakdown](comparison.json). Local predictions stay in results/m14/predictions.csv. MAE means mean absolute error, RMSE means root mean squared error and bias is estimate minus field width.
 
 The primary comparison on 266 shared photos went against the proposed scale correction. Corrected plane MAE was 1.006 m versus 0.950 m for M13. Absolute error decreased in 157 cases but increased in 109, with larger losses outweighing the gains. In archive 2 the correction plus plane reduced MAE from 0.812 to 0.784 m relative to M13. In archive 3 it raised MAE from 1.107 to 1.258 m. The fitted scale did not transfer consistently.
+
+## M14.6 · Coverage and deployment decision
+
+[Comparison tables](report.md) · [Counts for each threshold](decisions.json)
+
+Keep M14 offline. On the common 266 photos the unscaled plane lowered MAE by 0.62 cm relative to M13, but both averaged over 94 cm. Across all 344 evaluation photos the scaled plane resolved 91 width comparisons at 90 cm, versus 45 for M13 when using the same interval-fitting protocol. The scale correction increased overall error. All field widths exceed both thresholds. Even a constant estimate resolves every case here, illustrating why this sample cannot validate false-clear rates.
+
+Rechecked all four M13 methods on the original 160 layouts and 352 stress cases. The photo methods were not used for simulated route labels or deployed. No M5.2 physical measurements were collected.
+
+### Reproduction
+
+- `python main.py width-study --published` regenerates the report from tracked aggregate files with the project core environment.
+- `python main.py width-study` runs all six stages from the project root with the [M13 data and depth cache](../m13/README.md), prepared Mobile samples and frozen weights. Results and local diagnostics go to results/m14.
+- `python -m unittest discover` checks the project, including independent scale and interval splits, paired scoring and reproduction of this report.
+
+Before reconsidering deployment, collect independent measurements at marked image locations, including both sides of the clearance threshold.

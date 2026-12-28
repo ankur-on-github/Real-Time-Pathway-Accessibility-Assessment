@@ -45,7 +45,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
 | M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
-| M14 | [Width estimation](m14/README.md) | M14.6 next | M11, M12 | In progress |
+| M14 | [Width estimation](m14/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -76,7 +76,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Start M14.6. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Review the M14 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -194,7 +194,7 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M14.3** Recover ground planes from camera rays and depth.
 - [x] **M14.4** Calibrate scale and estimate residual uncertainty separately.
 - [x] **M14.5** Compare width methods on matched photographs.
-- [ ] **M14.6** Recheck coverage and decide whether to deploy.
+- [x] **M14.6** Recheck coverage and decide whether to deploy.
 
 ## Field tests
 
@@ -301,5 +301,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M14.3 | Fit robust ground planes and intersect camera rays for width estimates | M14.4 |
 | 29 Dec 2026 | M14.4 | Separate scale fitting from empirical width uncertainty calibration | M14.5 |
 | 29 Dec 2026 | M14.5 | Compare seven width estimators on 344 evaluation photographs | M14.6 |
+| 29 Dec 2026 | M14.6 | Publish width accuracy and coverage results with 115 tests passing | Field evidence pending |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

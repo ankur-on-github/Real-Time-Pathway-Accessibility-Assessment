@@ -11,6 +11,7 @@ COMMANDS = {
     "scenes": ("map_ground.py", "--demo"),
     "limits": ("map_ground.py", "--limits"),
     "replay": ("replay.py",),
+    "width-study": ("run_width.py",),
     "evidence": ("run_evidence.py",),
     "section": ("photo_section.py",),
     "segment": ("segment.py",),
