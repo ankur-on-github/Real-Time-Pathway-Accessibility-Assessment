@@ -19,3 +19,11 @@ Run `python observe.py` with the prepared Mobile split and M11 weights. [Counts]
 
 - On 143 actual frames across four videos, optical flow aligns the prior predicted mask to the current frame for 139 pairs. The first frame of each video uses its own prediction. Intersection raised pooled pixel precision from 96.05% to 97.32%, but recall fell from 97.17% to 91.36% and IoU fell from 93.43% to 89.12%. Keep optional. This comparison uses floor outside obstacle boxes, not physical clearances.
 - On the 160 M12 maps, fill unknown cells only from a registered second observation of the same static scene. Reject conflicts and evidence older than 0.5 seconds, an experimental cutoff. Registration and stability must be supplied by the caller. The ideal simulated reveal increased definite decisions from 80 to 88, with zero false clears among 60 blocked cases. These are matched observations from the prior study, not new independent trials.
+
+## M13.2 · Depth and segmentation
+
+Install both [AI](../../requirements-ai.txt) and [depth](../../requirements-depth.txt) dependencies, the local M11 weights and [datasets](../datasets.md). Run `python cache_depth.py` from the root to populate the resumable Seoul cache, or `python photo_section.py "path/to/image.jpg"` for one photo. Uses the existing WalkSafe depth adaptation with Apple Depth Pro. No route labels are produced.
+
+Use full-frame predictions at a common resolution, long edge 512 pixels. At 11 rows between 60% and 80% height, select the longest contiguous floor run outside obstacle boxes. Require at least five pixels and 90% positive finite depth. Multiply run length by median depth and divide by predicted focal length in the same pixel units. Take the median across at least six valid rows. Record median absolute deviation, range to ground and edge contact. This assumes roughly constant depth across each opening. Edge truncation, perspective and disconnected objects can bias the result.
+
+Three analytic tests cover separated gaps, missing evidence and edge/outlier handling. The first 50 Seoul frames produced 30 estimates and 20 explicit abstentions before comparison with any measured widths.

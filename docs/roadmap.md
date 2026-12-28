@@ -44,7 +44,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
-| M13 | [Evidence and uncertainty](m13/README.md) | M13.2 next | M11, M12 | In progress |
+| M13 | [Evidence and uncertainty](m13/README.md) | M13.3 next | M11, M12 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -75,7 +75,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Start M13.2. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Start M13.3. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -178,7 +178,7 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 [Protocol and results](m13/README.md). Experimental only. M5.2 stays pending.
 
 - [x] **M13.1** Test multi-frame observations and alignment safeguards.
-- [ ] **M13.2** Fuse monocular depth with segmentation for image width estimates.
+- [x] **M13.2** Fuse monocular depth with segmentation for image width estimates.
 - [ ] **M13.3** Apply evidence-dependent uncertainty and test conservative decisions.
 - [ ] **M13.4** Benchmark field width estimates on Seoul with separate calibration data.
 - [ ] **M13.5** Stress-test errors, occlusion and failed assumptions.
@@ -278,5 +278,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 28 Dec 2026 | M12.8 prep | [Offline checks](m12/submission.md) tested with synthetic inputs. All 85 tests passed. | Personal fields, recording and submission pending |
 | 29 Dec 2026 | M13 | Plan six offline evidence and coverage experiments | M13.1 |
 | 29 Dec 2026 | M13.1 | Test registered static views and temporal masks on four videos | M13.2 |
+| 29 Dec 2026 | M13.2 | Combine visible floor runs with Depth Pro and focal length | M13.3 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
