@@ -1,6 +1,7 @@
 """Retrieve the official ETH3D two-view training files to the ignored dataset tree."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -21,11 +22,15 @@ def fetch(name):
                 for block in r.iter_content(1024*256):
                     f.write(block)
         temp.replace(target)
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    published = Path("docs/m16/data.json")
+    if published.exists() and digest != json.loads(published.read_text())["sha256"][name]:
+        raise ValueError("Unexpected ETH3D archive revision")
     exe = shutil.which("7z") or r"C:\Program Files\7-Zip\7z.exe"
     subprocess.run([exe, "t", str(target)], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([exe, "x", str(target), "-o"+str(ROOT), "-y"], check=True,
                    stdout=subprocess.DEVNULL)
-    return hashlib.sha256(target.read_bytes()).hexdigest()
+    return digest
 
 
 def acquire():
@@ -55,7 +60,7 @@ def load(folder):
     disp = read_pfm(folder/"disp0GT.pfm")
     shape = int(meta["height"]), int(meta["width"])
     if (any(a is None or a.shape != shape for a in (left, right, mask, disp))
-            or not np.isfinite([b, f, offset]).all() or min(f, b) <= 0):
+            or not np.isfinite([b, f, offset]).all() or min(f, b) <= 0 or offset != 0):
         raise ValueError("Invalid stereo data")
     valid = (mask == 255) & np.isfinite(disp) & (disp+offset > 0)
     if not valid.any():
@@ -65,7 +70,6 @@ def load(folder):
 
 
 def verify():
-    import json
     import numpy as np
     from cache_depth import check_manifest, CACHE
     from outdoor_frames import mobile

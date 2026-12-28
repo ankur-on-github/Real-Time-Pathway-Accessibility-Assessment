@@ -26,3 +26,9 @@ Run `python outdoor_data.py` after the M13 cache and prepared Mobile split. Requ
 Run `python outdoor_depth.py` with the project Depth Pro environment. The WalkSafe adaptation takes only the left image, duplicated into three channels. OpenCV semi-global matching takes the rectified pair with a 128-pixel search and five-pixel blocks. The selected pairs have zero disparity offset. Reject missing or nonpositive predictions. Calculate absolute relative error as mean absolute error divided by the corresponding reference depth at each pixel before averaging.
 
 [Per-scene and pooled results](depth.json) use pixels as weights, not independent statistical trials. Depth Pro returned 3,030,958 depths with 1.820 m MAE. Stereo returned 2,399,553 (79.2%). On those same pixels MAE was 1.842 m for monocular and 0.638 m for stereo. Absolute relative errors were 35.47% and 8.42%. Stereo RMSE was still 2.839 m. These measure distance along the camera axis, not opening width. The benchmark includes outdoor structures and vegetation, not exclusively paths.
+
+## M16.3 · Fusion with the floor mask
+
+Run `python outdoor_frames.py` then `python outdoor_masks.py`. The RTX 4060 Laptop GPU produced Depth Pro estimates for 242 original outdoor photos and M11 floor and box predictions at 160 × 288. A pixel stays eligible only if the original mask supports it, the surrounding 3 × 3 depth neighbourhood is finite and positive, and its maximum is at most 1.25 times its minimum. The rule can withhold but never add ground. Model signatures are checked against M13.
+
+[Mask results](masks.json) show 546 withheld test pixels. Compared with the manual floor polygons excluding box regions, IoU went from 93.43% to 93.45% and boundary F1 within two pixels from 61.75% to 61.98%. These are small differences on repeated video frames. No inference of improved real-world safety follows.
