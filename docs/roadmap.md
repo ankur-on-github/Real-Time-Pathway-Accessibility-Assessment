@@ -46,6 +46,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.7 drafted, M12.8 in progress | M7–M11 | In progress |
 | M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M14 | [Width estimation](m14/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
+| M15 | [Camera geometry and scale](m15/README.md) | M15.1 next | M11, M12 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -76,7 +77,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Review the M14 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Start M15.1. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -196,6 +197,17 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M14.5** Compare width methods on matched photographs.
 - [x] **M14.6** Recheck coverage and decide whether to deploy.
 
+## M15 · Camera geometry and scale
+
+[Protocol and findings](m15/README.md). Keep M5.2 pending.
+
+- [ ] **M15.1** Audit camera metadata and calibration evidence.
+- [ ] **M15.2** Test camera height and orientation geometry.
+- [ ] **M15.3** Implement known-length reference scaling.
+- [ ] **M15.4** Verify real calibrated stereo and depth datasets.
+- [ ] **M15.5** Compare learned and geometric distances on matched points.
+- [ ] **M15.6** Reassess width errors, coverage and deployment limits.
+
 ## Field tests
 
 **Proposed evaluation set.** Collect three independently arranged layouts in each of the six groups below, for 18 held-out scenes. Use additional scenes for development. Repeated frames of the same arrangement do not count as extra scenes. Keep the example dimensions for the demonstration and vary them in the trials.
@@ -302,5 +314,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M14.4 | Separate scale fitting from empirical width uncertainty calibration | M14.5 |
 | 29 Dec 2026 | M14.5 | Compare seven width estimators on 344 evaluation photographs | M14.6 |
 | 29 Dec 2026 | M14.6 | Publish width accuracy and coverage results with 115 tests passing | Field evidence pending |
+| 29 Dec 2026 | M15 | Plan camera geometry, reference scaling and matched depth comparisons | M15.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
