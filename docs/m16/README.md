@@ -14,3 +14,9 @@ Keep M5.2 pending and all changes offline. Use complementary real datasets becau
 6. On Mobile compare total visible floor, contiguous and depth-supported openings, and connected-path evidence. Select each threshold by balanced accuracy on outdoor validation only, favouring fewer incorrect clear calls on ties. Evaluate on all outdoor test frames, including subgroup counts. Treat the publisher's clear/constrained labels as a visual task, never proof of physical fit. Recheck earlier simulated routes separately.
 
 Preserve failures and missing predictions. Do not merge denominators across tasks. No change to the operational margins or camera settings.
+
+## M16.1 · Acquisition and verification
+
+Run `python outdoor_data.py` after the M13 cache and prepared Mobile split. Requires 7-Zip on PATH or its standard Windows installation. The [ETH3D training downloads](https://www.eth3d.net/datasets) supply rectified grayscale stereo imagery, calibration and reference disparity. We selected the outdoor electro, facade, forest, playground and terrace groups, excluding delivery area and terrains. The 17 pairs include multiple views of the same places. Count only finite positive disparity plus offset with non-occlusion mask 255. Depth in metres equals baseline in metres times focal length in pixels divided by disparity plus offset.
+
+[Verification](data.json) records archive checksums, dimensions, 3,030,958 reference pixels and 99 validation and 143 test Mobile images from disjoint videos. [Existing sources](../datasets.md) include Mobile and Seoul. The 514 Seoul caches match M13 image order and model signature. Local data remain ignored.

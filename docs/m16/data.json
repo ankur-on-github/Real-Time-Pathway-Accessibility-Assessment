@@ -1,0 +1,138 @@
+{
+  "eth3d": {
+    "electro_1l": {
+      "shape": [
+        489,
+        927
+      ],
+      "valid": 369772
+    },
+    "electro_1s": {
+      "shape": [
+        435,
+        717
+      ],
+      "valid": 224717
+    },
+    "electro_2l": {
+      "shape": [
+        489,
+        927
+      ],
+      "valid": 204227
+    },
+    "electro_2s": {
+      "shape": [
+        435,
+        717
+      ],
+      "valid": 95712
+    },
+    "electro_3l": {
+      "shape": [
+        489,
+        927
+      ],
+      "valid": 266377
+    },
+    "electro_3s": {
+      "shape": [
+        435,
+        717
+      ],
+      "valid": 208437
+    },
+    "facade_1s": {
+      "shape": [
+        425,
+        707
+      ],
+      "valid": 196669
+    },
+    "forest_1s": {
+      "shape": [
+        441,
+        715
+      ],
+      "valid": 122711
+    },
+    "forest_2s": {
+      "shape": [
+        440,
+        715
+      ],
+      "valid": 119039
+    },
+    "playground_1l": {
+      "shape": [
+        490,
+        941
+      ],
+      "valid": 216801
+    },
+    "playground_1s": {
+      "shape": [
+        436,
+        712
+      ],
+      "valid": 98495
+    },
+    "playground_2l": {
+      "shape": [
+        490,
+        941
+      ],
+      "valid": 230422
+    },
+    "playground_2s": {
+      "shape": [
+        436,
+        712
+      ],
+      "valid": 125915
+    },
+    "playground_3l": {
+      "shape": [
+        490,
+        941
+      ],
+      "valid": 171079
+    },
+    "playground_3s": {
+      "shape": [
+        436,
+        712
+      ],
+      "valid": 87366
+    },
+    "terrace_1s": {
+      "shape": [
+        434,
+        713
+      ],
+      "valid": 132547
+    },
+    "terrace_2s": {
+      "shape": [
+        434,
+        713
+      ],
+      "valid": 160672
+    }
+  },
+  "sha256": {
+    "two_view_training.7z": "cb7683a01ba037759f30b5a4f561d302453e20f1f7095cbdc51c8564b218224b",
+    "two_view_training_gt.7z": "e440f7ec4444dfd2af33a44495f325a3aed06762432e2419277596ba7dcb9b40"
+  },
+  "mobile": {
+    "val": {
+      "images": 99,
+      "videos": 3
+    },
+    "test": {
+      "images": 143,
+      "videos": 4
+    }
+  },
+  "seoul": 514
+}
