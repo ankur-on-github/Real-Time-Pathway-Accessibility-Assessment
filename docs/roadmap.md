@@ -156,6 +156,8 @@ Use Computer Vision as the primary domain. The proposed contribution is a pre-tr
 - [x] **M12.7** [Prepare the 12-slide technical draft and timed presenter script](m12/review.md).
 - [ ] **M12.8** [Offline checks and submission guide](m12/submission.md) ready. Record the 4–5 minute explanation with the presenter’s face clearly visible throughout. Verify sharing, insert the video link on slide 1, export the complete PDF, check the link and submit the PDF in Teams.
 
+**Exploratory follow-up** · [Coverage and second views](m12/coverage.md). Keep the original 5 cm error setting until independent validation. M5.2 remains deferred.
+
 ### Review-1 compliance checklist
 
 Follow the supplied nine-slide template in order. Use its allowed duplicates. The rubric awards 6 marks for the deck and 4 for the video.
