@@ -26,3 +26,9 @@ Archive 1 had 136 estimates and 34 missing. Errors exceeded 1 m on 60 estimates.
 Run `python boundary_study.py` after the verified M13 cache and prepared Mobile test split. A local linear filter uses grayscale image structure to smooth the floor mask, limiting edits to a one-pixel boundary band. These experimental masks do not replace operational obstacle evidence.
 
 [Results](boundary.json) on 143 real frames using the RTX 4060 Laptop GPU show pooled boundary F1 rising from 61.75% to 62.02%. We use a 3 × 3 morphological gradient and nearest-edge matches within two pixels. Floor IoU rose from 93.43% to 93.45%. The 514 original Seoul photos guided 157,795 pixel changes across their cached masks. Seoul has no reference masks in this study, so changed pixels alone do not show better detection.
+
+## M14.3 · Ground geometry
+
+Run `python width_features.py`. It verifies archive and model identities. Depth Pro predicts axial depth and focal length. Assuming a centred principal point and square pixels, fit inverse depth as a linear function of normalised camera rays on the lower visible floor. Five weighted least-squares passes downweight outliers. Reject sparse or poorly conditioned fits, nonpositive vertical depth gradients in inverse depth and median relative residuals over 15%. Intersect the two endpoint rays of the widest run on each sampled row with the plane. Use the median 3D separation from six or more valid rows.
+
+[Available estimates](available.json) out of 514 photographs were 408 original, 410 guided and 403 plane. Missing rows stay blank in results/m14/features.csv. Tests cover known geometry with outliers and unsupported fits. Depth scale still comes from a learned model. The fit cannot supply independent metric calibration.
