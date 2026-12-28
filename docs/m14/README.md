@@ -20,3 +20,9 @@ All raw data and per-image diagnostics remain local.
 Run `python width_audit.py` after M13. It verifies the existing model signature, archive manifest and evaluation MAE. The local ranked list is results/m14/largest.csv. [Aggregate counts](audit.json).
 
 Archive 1 had 136 estimates and 34 missing. Errors exceeded 1 m on 60 estimates. Among the 20 largest misses, 19 underestimated width and 10 touched an image boundary. The worst miss was 5.02 m. Interior estimates also underestimated width by 0.94 m on average. Cropping alone cannot explain the observed bias. The reference protocol does not identify an exact image row.
+
+## M14.2 · Boundary refinement
+
+Run `python boundary_study.py` after the verified M13 cache and prepared Mobile test split. A local linear filter uses grayscale image structure to smooth the floor mask, limiting edits to a one-pixel boundary band. These experimental masks do not replace operational obstacle evidence.
+
+[Results](boundary.json) on 143 real frames using the RTX 4060 Laptop GPU show pooled boundary F1 rising from 61.75% to 62.02%. We use a 3 × 3 morphological gradient and nearest-edge matches within two pixels. Floor IoU rose from 93.43% to 93.45%. The 514 original Seoul photos guided 157,795 pixel changes across their cached masks. Seoul has no reference masks in this study, so changed pixels alone do not show better detection.
