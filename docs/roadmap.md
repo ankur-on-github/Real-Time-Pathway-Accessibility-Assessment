@@ -4,9 +4,9 @@
 
 Computer Vision · VIT Chennai · Project report
 
-Ankur Yadav and Rishav Kumar · Status checked 22 December 2026 · M11 branch `feature/dataset-ai`
+Ankur Yadav and Rishav Kumar · Status checked 28 December 2026 · Research branch `research/m12-vision-review`
 
-> **[Dataset and AI development](datasets.md) completed on development data.** M5.2 remains deferred. Real scale, obstacle checks, stable live throughput and held-out evaluation remain open. [Development report](development-report.md)
+> **BCSE306L Review-1** · [Computer Vision research plan](#m12--computer-vision-research) · [Base paper](base-paper.md). M5.2 and field validation remain pending.
 
 [Milestones](#milestones) · [Already working](#already-working) · [Next session](#next-session) · [Remaining work](#remaining-work) · [Field tests](#field-tests) · [Submission](#submission) · [Session log](#session-log)
 
@@ -43,6 +43,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
+| M12 | Computer Vision research and BCSE306L Review-1 | M12.1 done, M12.2 next | M7–M11 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -73,7 +74,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-M11 software and dataset checks are complete on `feature/dataset-ai`. The remaining evidence requires a fixed view with stable landmarks, independent measurements and held-out arrangements. Keep M5.2 deferred until physical collection resumes. M9 and M10 remain open for the field study and review.
+Continue from `research/m12-vision-review`, based on `feature/dataset-ai`. Complete M12.2 before formalising the gap. Keep M5.2 deferred and separate original team work from individual course work.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -137,6 +138,35 @@ Keep M5.2 deferred. This phase evaluates image segmentation independently of met
 - [x] **M11.6** Integrate the segmentation output with the calibrated planner while preserving uncertainty.
 - [x] **M11.7** Test image and video inference, including cases without calibration.
 - [x] **M11.8** Compare methods on identical inputs and document limitations and next steps.
+
+## M12 · Computer Vision research
+
+**Working title** · Vision-Based Wheelchair Accessibility Assessment Using Semantic Segmentation and Continuous Clearance-Aware Path Planning
+
+Use Computer Vision as the primary domain. The proposed contribution is a pre-traversal assessment for a specified footprint. Treat AI as optional evidence. Separate existing team implementation from the new course comparison. Confirm reuse and attribution expectations before submitting.
+
+- [x] **M12.1** Select a recent, peer-reviewed journal paper. Inspect its first page, methodology, limitations and evaluation. See [selection and study notes](base-paper.md).
+- [ ] **M12.2** Verify eight or nine additional papers within five years of submission. Prepare the template table and numbered IEEE references.
+- [ ] **M12.3** Finalise the research question and link each proposed extension to evidence. Check for prior implementations before claiming novelty.
+- [ ] **M12.4** Design a matched experiment with a paper-inspired local obstacle check, summed-width baseline and connected-clearance method. Specify common inputs, reference labels and error policy in advance. Distinguish adaptations from exact reproductions.
+- [ ] **M12.5** Implement and test the adapted comparator. Run paired trials on split, staggered, near-limit and obscured layouts. Compare geometry alone with optional AI support. Preserve failures.
+- [ ] **M12.6** Report false clears, false blocks, coverage, uncertainty, counts and p95 latency. Separate segmentation IoU from route outcomes. Report physical width MAE/RMSE only after independent measurement.
+- [ ] **M12.7** Prepare the prescribed Review-1 slides and verify every citation, figure, unit and claim.
+- [ ] **M12.8** Record the 4–5 minute explanation with the presenter’s face clearly visible throughout. Verify sharing, insert the video link on slide 1, export the complete PDF, check the link and submit the PDF in Teams.
+
+### Review-1 compliance checklist
+
+Follow the supplied nine-slide template in order. Use its allowed duplicates. The rubric awards 6 marks for the deck and 4 for the video.
+
+1. Title, candidate name, registration number, slot, photo and video link. Written instructions specify Anyone with the link – Viewer. The template mentions edit access. Use Viewer unless the instructor clarifies otherwise.
+2. Base paper title, journal and year with the actual first-page image including abstract.
+3. Introduction, background, problem and objectives in 1–2 slides.
+4. Literature review in 1–3 slides, 7–10 recent papers. Include number, authors/year, title/source, method, findings and research gap. End with the gaps.
+5. Research gap and proposed method in 1–2 slides.
+6. Architecture diagram with calibrated and optional learned components distinguished.
+7. Integrated modules and algorithms still to implement. Include the faculty’s requested comparison and KPIs here or alongside the proposed method.
+8. IEEE references with a matching citation for every entry.
+9. Thank you.
 
 ## Field tests
 
@@ -222,5 +252,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 22 Dec 2026 | M11.8 follow-up | [Change-only comparison](ai/change-review.json) retained both clear synthetic routes. All 73 tests passed. | Collect independent fixed-camera evidence later. |
 | 22 Dec 2026 | M11.1 complete | Verified 1,011 mobile files and five Seoul files. Matched 514 decoded photos by unique stem and dimensions. All 75 tests passed. | M5.2 still deferred. |
 | 22 Dec 2026 | M11.7 Seoul | Verified local archive inference for rows 1, 171 and 341 without using reference widths. | Metric field testing still deferred. |
+| 28 Dec 2026 | M12.1 | [2026 wheelchair paper](base-paper.md) checked against Review-1 and the project. | M12.2 literature matrix |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
