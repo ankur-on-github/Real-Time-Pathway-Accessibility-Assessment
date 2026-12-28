@@ -27,3 +27,12 @@ Install both [AI](../../requirements-ai.txt) and [depth](../../requirements-dept
 Use full-frame predictions at a common resolution, long edge 512 pixels. At 11 rows between 60% and 80% height, select the longest contiguous floor run outside obstacle boxes. Require at least five pixels and 90% positive finite depth. Multiply run length by median depth and divide by predicted focal length in the same pixel units. Take the median across at least six valid rows. Record median absolute deviation, range to ground and edge contact. This assumes roughly constant depth across each opening. Edge truncation, perspective and disconnected objects can bias the result.
 
 Three analytic tests cover separated gaps, missing evidence and edge/outlier handling. The first 50 Seoul frames produced 30 estimates and 20 explicit abstentions before comparison with any measured widths.
+
+## M13.3 · Evidence-dependent uncertainty
+
+[Experimental functions](../../src/evidence.py) have two separate roles.
+
+- For static metric maps use the largest of the original 5 cm allowance, grid pitch and the sum of supplied calibration residual and repeatability error. The 5 cm per-side margin remains separate. A smaller starting allowance requires explicit independent evidence and a sufficiently fine grid. No such field validation exists. The live tool remains unchanged.
+- For single photographs, compare a fixed residual radius with an adaptive radius. The latter scales with a heuristic of 0.05 m plus row-width scatter, 2% of distance, 0.03 m per missing row and 0.25 m if any run touches an edge. Use the ceiling of 0.9 × (n+1) as the one-based rank of absolute calibration errors divided by scale, then multiply by the new scale. Floor radii at 0.05 m, truncate negative endpoints to zero and withhold missing predictions. Archive differences may break the exchangeability assumption. These are empirical intervals for widths, never clearance bounds for routes.
+
+Tests cover insufficient calibration samples, weak evidence, positive finite bounds and the transition to uncertain when error increases.
