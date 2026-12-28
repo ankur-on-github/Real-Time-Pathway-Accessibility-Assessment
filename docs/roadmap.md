@@ -47,6 +47,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M13 | [Evidence and uncertainty](m13/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M14 | [Width estimation](m14/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M15 | [Camera geometry and scale](m15/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
+| M16 | [Outdoor benchmarking](m16/README.md) | M16.1 next | M11, M12 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -77,7 +78,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Review the M15 results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Start M16.1. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -208,6 +209,17 @@ Follow the supplied nine-slide template in order. Use its allowed duplicates. Th
 - [x] **M15.5** Compare learned and geometric distances on matched points.
 - [x] **M15.6** Reassess width errors, coverage and deployment limits.
 
+## M16 · Outdoor benchmarking
+
+[Protocol and findings](m16/README.md). M5.2 remains pending.
+
+- [ ] **M16.1** Acquire and verify outdoor stereo and pedestrian data.
+- [ ] **M16.2** Compare monocular and stereo depth outdoors.
+- [ ] **M16.3** Integrate depth with outdoor floor segmentation.
+- [ ] **M16.4** Measure contiguous openings and obstacle boundaries automatically.
+- [ ] **M16.5** Evaluate width error, uncertainty and missing predictions.
+- [ ] **M16.6** Compare end-to-end visual accessibility methods and route regressions.
+
 ## Field tests
 
 **Proposed evaluation set.** Collect three independently arranged layouts in each of the six groups below, for 18 held-out scenes. Use additional scenes for development. Repeated frames of the same arrangement do not count as extra scenes. Keep the example dimensions for the demonstration and vary them in the trials.
@@ -321,5 +333,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M15.4 | Download and verify ten calibrated Middlebury stereo scenes | M15.5 |
 | 29 Dec 2026 | M15.5 | Compare five calibrated and learned methods on 251 matched point pairs | M15.6 |
 | 29 Dec 2026 | M15.6 | Report camera scale and coverage limits with 124 tests passing | Field evidence pending |
+| 29 Dec 2026 | M16 | Define six outdoor experiments and independent scoring splits | M16.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
