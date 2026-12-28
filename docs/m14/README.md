@@ -14,3 +14,9 @@ Results are exploratory because M13 already examined Seoul. Use archive 1 only f
 6. Count width decisions only for intervals wholly above or below 80 and 90 cm. Show withheld cases. Neither threshold has negative Seoul examples. Compare against simulated route outcomes separately.
 
 All raw data and per-image diagnostics remain local.
+
+## M14.1 · Error audit
+
+Run `python width_audit.py` after M13. It verifies the existing model signature, archive manifest and evaluation MAE. The local ranked list is results/m14/largest.csv. [Aggregate counts](audit.json).
+
+Archive 1 had 136 estimates and 34 missing. Errors exceeded 1 m on 60 estimates. Among the 20 largest misses, 19 underestimated width and 10 touched an image boundary. The worst miss was 5.02 m. Interior estimates also underestimated width by 0.94 m on average. Cropping alone cannot explain the observed bias. The reference protocol does not identify an exact image row.
