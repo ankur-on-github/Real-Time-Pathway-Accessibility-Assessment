@@ -43,7 +43,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M9 | Compare methods on independently measured trials | Development checks only | M7, M8 | 2–4 sessions |
 | M10 | Reproducible release, demonstration and report | Prototype checked, field results pending | M9 | 2–3 sessions |
 | M11 | [Dataset and AI development](#m11--dataset-and-ai-development) | Development evaluation complete | M7, M8 | Complete |
-| M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.4 done, M12.5 next | M7–M11 | In progress |
+| M12 | Computer Vision research and BCSE306L Review-1 | M12.1–M12.5 done, M12.6 next | M7–M11 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -74,7 +74,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. M12.5 · Implement and test the comparison. Keep M5.2 pending.
+Continue from research/m12-vision-review. M12.6 · Score results and preserve failures. Keep M5.2 pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -149,7 +149,7 @@ Use Computer Vision as the primary domain. The proposed contribution is a pre-tr
 - [x] **M12.2** Review nine additional papers from 2023–2026. See the [three literature tables and IEEE references](literature-review.md). Recheck the five-year cutoff at submission.
 - [x] **M12.3** [Research gap, proposed method, architecture and KPIs](research-gap.md). Compare false clears and coverage for a fixed camera across connected and disconnected openings. Prior work already covers planning and width estimation.
 - [x] **M12.4** [Freeze 160 paired scenarios, reference labels and scoring rules](experiment.md).
-- [ ] **M12.5** Implement and test the adapted comparator. Run paired trials on split, staggered, near-limit and obscured layouts. Compare geometry alone with optional AI support. Preserve failures.
+- [x] **M12.5** [Run matched clearance comparisons and GPU segmentation stress test](m12/README.md).
 - [ ] **M12.6** Report false clears, false blocks, coverage, uncertainty, counts and p95 latency. Separate segmentation IoU from route outcomes. Report physical width MAE/RMSE only after independent measurement.
 - [ ] **M12.7** Prepare the prescribed Review-1 slides and verify every citation, figure, unit and claim.
 - [ ] **M12.8** Record the 4–5 minute explanation with the presenter’s face clearly visible throughout. Verify sharing, insert the video link on slide 1, export the complete PDF, check the link and submit the PDF in Teams.
@@ -256,5 +256,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 28 Dec 2026 | M12.2 | [Nine supporting papers](literature-review.md) screened and grouped for Review-1. Ten distinct DOIs including the base. | M12.3 formal research gap |
 | 28 Dec 2026 | M12.3 | [Review-1 methodology](research-gap.md) checked against the template and implemented decision rule. All 75 tests passed. Physical validation pending. | M12.4 matched experiment design |
 | 28 Dec 2026 | M12.4 | [Freeze 160 paired scenarios, reference labels and scoring rules](experiment.md) | M12.5 |
+| 28 Dec 2026 | M12.5 | [Run matched clearance comparisons and GPU segmentation stress test](m12/README.md) | M12.6 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

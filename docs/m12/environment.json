@@ -1,0 +1,13 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+  "os": "Windows",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "opencv": "4.14.0",
+  "grid": "60x36",
+  "scale_cm": 5,
+  "torch": "2.14.1+cu126",
+  "epoch": 6,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "checkpoint_sha256": "49292abcf65aa35bf5a5c57c97d67b0c052c47d8625e9d2c47e60c8a0724f358"
+}
