@@ -1,4 +1,6 @@
 import unittest
+import numpy as np
+from study_access import unit
 
 from study_access import outdoor, profile
 
@@ -21,3 +23,9 @@ class AccessTests(unittest.TestCase):
         for row in (self.row, dict(self.row, image="b", status="unknown")):
             with self.assertRaises(ValueError):
                 outdoor([self.row, row])
+
+    def test_unit(self):
+        values = unit(np.array([[3., 4.], [0, 0]]))
+        np.testing.assert_allclose(values, [[.6, .8], [0, 0]])
+        with self.assertRaises(ValueError):
+            unit(np.array([[np.nan]]))

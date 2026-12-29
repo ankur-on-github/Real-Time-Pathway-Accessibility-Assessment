@@ -20,3 +20,9 @@ The M16 width rule missed every clear test frame. An alternative should consider
 - Fit class-balanced ridge classifiers with fixed regularisation on unit-length features. Produce one out-of-fold score per training frame by withholding its entire video. Choose the threshold and descriptor maximising pooled balanced accuracy subject to at most 15% false clears among constrained training frames. Break ties by fewer false clears. Include an always-constrained fallback.
 - Lock the choice before scoring validation or test. Report both descriptors, M16, counts, AUC and per-video variation. Repeat evaluation on unseen scene groups within training as a sensitivity check. Report failures even if the chosen rule loses. M16 already examined the test set, so the comparison is exploratory.
 - Keep the model offline. A human visual label does not measure wheelchair clearance. Leave M5.2 pending and keep live guidance unchanged.
+
+## M17.2 Image descriptors
+
+Install `requirements-ai.txt` and run `python study_access.py extract`. Both descriptors use the same full 160 by 288 RGB view. HOG uses half-resolution grayscale and nine orientation bins. ResNet-18 uses the frozen ImageNet V1 weights, standard channel normalisation and global average pooling without cropping. Unit-normalise both vectors. Check the first four frames per split again in a smaller batch. The local cache stores input fingerprints and features separately from labels.
+
+[Feature checks](features.json) cover 813 frames. The repeat check found a maximum absolute difference of 0.000154 on the initial training subset with reduced precision. Disabling TF32 convolution yielded identical repeated vectors in the sampled batches on CUDA.

@@ -4,12 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
+import os
 
 import cv2
 import numpy as np
 
 from prepare import CACHE, DATA, H, SOURCE, SPLITS, W
 
+os.environ.setdefault("CUDA_MODULE_LOADING", "LAZY")
 OUT = DATA.parent / "results/m17"
 DOC = DATA.parent / "docs/m17"
 
@@ -92,5 +94,76 @@ def audit():
                             shared_rgb=0, mismatched_prepared=0))
 
 
+METHODS = ("hog", "resnet")
+
+
+def unit(x):
+    if x.ndim != 2 or not np.isfinite(x).all():
+        raise ValueError("Expected finite vectors")
+    return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
+
+
+def descriptors(rgb, device=None):
+    import torch
+    from torchvision.models import resnet18, ResNet18_Weights
+    if rgb.dtype != np.uint8 or rgb.shape[1:] != (H, W, 3) or not len(rgb):
+        raise ValueError("Invalid RGB batch")
+    torch.backends.cudnn.allow_tf32 = False
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    hog = cv2.HOGDescriptor((80, 144), (32, 32), (16, 16), (16, 16), 9)
+    contours = np.stack([hog.compute(cv2.resize(cv2.cvtColor(x, cv2.COLOR_RGB2GRAY),
+                                              (80, 144), interpolation=cv2.INTER_AREA)).ravel()
+                         for x in rgb])
+    model = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+    model.fc = torch.nn.Identity()
+    model.to(device).eval()
+    mean = torch.tensor([.485, .456, .406], device=device).view(1, 3, 1, 1)
+    std = torch.tensor([.229, .224, .225], device=device).view(1, 3, 1, 1)
+    vectors = []
+    with torch.inference_mode():
+        for start in range(0, len(rgb), 32):
+            batch = torch.from_numpy(rgb[start:start+32]).to(device).permute(0, 3, 1, 2)
+            vectors.append(model((batch.float()/255 - mean)/std).cpu().numpy())
+    return dict(hog=unit(contours), resnet=unit(np.concatenate(vectors)))
+
+
+def fingerprint(rows):
+    # Bind cached features to ordered images and their exact source bytes.
+    h = hashlib.sha256()
+    for r in rows:
+        h.update(json.dumps(r["image"]).encode())
+        h.update(hashlib.sha256((SOURCE / "images" / r["image"]).read_bytes()).digest())
+    return h.hexdigest()
+
+
+def extract():
+    import torch
+    if torch.cuda.is_available():
+        torch.zeros(1, device="cuda")
+    OUT.mkdir(parents=True, exist_ok=True)
+    result = {"device": "cuda" if torch.cuda.is_available() else "cpu"}
+    for split, rows in metadata().items():
+        rgb = images(rows)
+        values = descriptors(rgb)
+        repeat = descriptors(rgb[:4])
+        errors = {k: float(np.max(np.abs(values[k][:4] - repeat[k]))) for k in METHODS}
+        if max(errors.values()) > 1e-4:
+            raise ValueError("Inconsistent feature extraction")
+        np.savez(OUT / f"{split}.npz", fingerprint=fingerprint(rows), **values)
+        result[split] = dict(shape={k: list(v.shape) for k, v in values.items()}, repeat_max=errors)
+    save("features.json", result)
+
+
+def load_features(rows, split):
+    with np.load(OUT / f"{split}.npz") as archive:
+        if str(archive["fingerprint"]) != fingerprint(rows):
+            raise ValueError("Stale image features. Repeat extraction.")
+        return {m: archive[m].astype(np.float64) for m in METHODS}
+
+
 if __name__ == "__main__":
-    audit()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = {name: globals()[name] for name in ["audit","extract"]}
+    parser.add_argument("action", nargs="?", choices=actions, default="audit")
+    actions[parser.parse_args().action]()

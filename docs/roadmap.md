@@ -60,7 +60,7 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 [Outdoor study and protocol](m17/README.md)
 
 - [x] **M17.1** Audit outdoor images, labels and video separation. Freeze the comparison protocol.
-- [ ] **M17.2** Extract frozen visual features from real outdoor frames and verify reproducibility.
+- [x] **M17.2** Extract frozen visual features from real outdoor frames and verify reproducibility.
 - [ ] **M17.3** Fit and select a classifier with training videos held out in turn.
 - [ ] **M17.4** Evaluate locked models against M16 and inspect errors by video.
 - [ ] **M17.5** Test sensitivity to new scenes and add offline image inference.
@@ -113,7 +113,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M17.2 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M17.3 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -385,5 +385,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M19.6 | [Phone display](android.md) verified 89 replies for 80 synthetic assessments in 9 seconds on TCP loopback | Physical Android check pending |
 | 29 Dec 2026 | M19.6 field check | [Four Android sessions](android.md#android-wi-fi-test), 526 verified replies. Fixed and retested near-expiry flicker. | M5.2 deferred |
 | 29 Dec 2026 | M17.1 | 813 images checked across 24 videos. No cross-split duplicate images. | M17.2 |
+| 29 Dec 2026 | M17.2 | 813 outdoor feature pairs checked on CUDA and CPU. | M17.3 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
