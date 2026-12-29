@@ -51,6 +51,20 @@ The sequence below is the working order. The session ranges are estimates for th
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
+## Proposed release plan
+
+These v1.0 headings are provisional. Review the [security options](security-options.md) first. M19 can start independently. Coordinate contributions through the [contribution guide](../CONTRIBUTING.md).
+
+### M17 Accessibility classification improvements
+
+### M18 Final algorithm integration and optimisation
+
+### M19 Additional modules including cryptography and network security
+
+### M20 Application interface and deployment
+
+### M21 Testing, documentation and final presentation
+
 ## Already working
 
 - [x] **M1.1** Defined the problem, single-camera approach, comparison method and evaluation questions in the proposal and [methodology](methodology.md).
@@ -78,7 +92,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Next session
 
-Continue from research/m12-vision-review. Review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Select a security proposal for M19. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -340,5 +354,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M16.4 | Measure outdoor openings and flag clipped boundaries | M16.5 |
 | 29 Dec 2026 | M16.5 | Compare matched sidewalk widths and decision coverage on Seoul | M16.6 |
 | 29 Dec 2026 | M16.6 | Report outdoor classification failures and verify 512 route regressions | Field evidence pending |
+| 29 Dec 2026 | Planning | Outline M17 through M21 and compare security options | Selection pending |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
