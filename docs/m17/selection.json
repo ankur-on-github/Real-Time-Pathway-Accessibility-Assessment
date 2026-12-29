@@ -1,0 +1,25 @@
+{
+  "selected": "resnet",
+  "training": {
+    "hog": {
+      "threshold": 0.35689565099997755,
+      "n": 571,
+      "clear": 96,
+      "constrained": 475,
+      "correct_clear": 34,
+      "false_clear": 69,
+      "false_constrained": 62,
+      "balanced_accuracy": 0.604451754385965
+    },
+    "resnet": {
+      "threshold": 0.40959705137900526,
+      "n": 571,
+      "clear": 96,
+      "constrained": 475,
+      "correct_clear": 63,
+      "false_clear": 23,
+      "false_constrained": 33,
+      "balanced_accuracy": 0.8039144736842105
+    }
+  }
+}

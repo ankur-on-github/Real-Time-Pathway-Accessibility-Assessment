@@ -161,9 +161,83 @@ def load_features(rows, split):
         return {m: archive[m].astype(np.float64) for m in METHODS}
 
 
+def ridge(x, y):
+    """Balanced squared loss with unit ridge penalty and an unpenalised intercept."""
+    if not set(y.tolist()) == {0, 1} or not np.isfinite(x).all():
+        raise ValueError("Need finite examples from both classes")
+    weights = len(y) / (2 * np.bincount(y)[y])
+    centre = np.average(x, axis=0, weights=weights)
+    z = (x - centre) * np.sqrt(weights[:, None])
+    target = (2.0*y - 1) * np.sqrt(weights)
+    beta = z.T @ np.linalg.solve(z @ z.T + np.eye(len(x)), target)
+    return beta, -float(centre @ beta)
+
+
+def held_out(x, y, groups):
+    scores = np.empty(len(x))
+    for name in np.unique(groups):
+        test = groups == name
+        beta, bias = ridge(x[~test], y[~test])
+        scores[test] = x[test] @ beta + bias
+    return scores
+
+
+def metrics(y, calls):
+    if not len(y) or not np.isin(y, [0, 1]).all() or y.shape != calls.shape:
+        raise ValueError("Invalid labels")
+    clear = int(y.sum())
+    constrained = len(y) - clear
+    tp = int(np.sum(calls & (y == 1)))
+    fp = int(np.sum(calls & (y == 0)))
+    ba = (tp/clear + 1 - fp/constrained)/2 if clear and constrained else None
+    return dict(n=len(y), clear=clear, constrained=constrained, correct_clear=tp,
+                false_clear=fp, false_constrained=clear-tp, balanced_accuracy=ba)
+
+
+def choose(y, scores):
+    if not np.isfinite(scores).all() or set(y.tolist()) != {0, 1}:
+        raise ValueError("Need finite scores and both classes")
+    # Explicit fallback stays all-constrained even when future scores exceed training.
+    best = (0, 0, float("inf"))
+    threshold = None
+    for value in np.unique(scores):
+        counts = metrics(y, scores >= value)
+        fp, n = counts["false_clear"], counts["constrained"]
+        gain = counts["correct_clear"]*n - fp*counts["clear"]
+        key = (gain, -fp, float(value))
+        if 100*fp <= 15*n and key > best:
+            best, threshold = key, float(value)
+    return threshold
+
+
+def classify(scores, threshold):
+    return np.zeros(len(scores), dtype=bool) if threshold is None else scores >= threshold
+
+
+def labels(rows):
+    return np.array([int(r["status"] == "clear") for r in rows])
+
+
+def fit():
+    rows = metadata()["train"]
+    values = load_features(rows, "train")
+    y = labels(rows)
+    groups = np.array([r["source_video"] for r in rows])
+    report, arrays = {}, {}
+    for method, x in values.items():
+        scores = held_out(x, y, groups)
+        threshold = choose(y, scores)
+        report[method] = dict(threshold=threshold, **metrics(y, classify(scores, threshold)))
+        arrays[method], arrays[method+"_bias"] = ridge(x, y)
+    selected = max(METHODS, key=lambda m: (report[m]["balanced_accuracy"], -report[m]["false_clear"]))
+    recipe = dict(selected=selected, training=report)
+    np.savez(OUT / "classifier.npz", recipe=json.dumps(recipe), **arrays)
+    save("selection.json", recipe)
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {name: globals()[name] for name in ["audit","extract"]}
+    actions = {name: globals()[name] for name in ["audit","extract","fit"]}
     parser.add_argument("action", nargs="?", choices=actions, default="audit")
     actions[parser.parse_args().action]()

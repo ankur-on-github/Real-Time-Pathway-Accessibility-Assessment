@@ -26,3 +26,9 @@ The M16 width rule missed every clear test frame. An alternative should consider
 Install `requirements-ai.txt` and run `python study_access.py extract`. Both descriptors use the same full 160 by 288 RGB view. HOG uses half-resolution grayscale and nine orientation bins. ResNet-18 uses the frozen ImageNet V1 weights, standard channel normalisation and global average pooling without cropping. Unit-normalise both vectors. Check the first four frames per split again in a smaller batch. The local cache stores input fingerprints and features separately from labels.
 
 [Feature checks](features.json) cover 813 frames. The repeat check found a maximum absolute difference of 0.000154 on the initial training subset with reduced precision. Disabling TF32 convolution yielded identical repeated vectors in the sampled batches on CUDA.
+
+## M17.3 Training
+
+Run `python study_access.py fit`. Leave one of the 17 training videos out in turn. For each fold, give each class equal total weight, normalise the weights to sum to the training count, centre the features on that fold and regress to +1 for clear and -1 for constrained with a unit ridge penalty. Use greater than or equal to the selected threshold for clear. Refit each model on all training frames. These scores measure selection performance, not independent accuracy. The 15% constraint applies to training only.
+
+[Frozen selection](selection.json) chose ResNet at 0.409597. It classified 63/96 clear frames correctly with 23/475 false clears across the training folds. HOG recovered 34/96 with 69/475 false clears. The classifiers and image-level features stay local.

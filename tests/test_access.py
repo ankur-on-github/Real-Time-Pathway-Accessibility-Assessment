@@ -1,4 +1,5 @@
 import unittest
+from study_access import held_out, choose, classify, metrics
 import numpy as np
 from study_access import unit
 
@@ -29,3 +30,18 @@ class AccessTests(unittest.TestCase):
         np.testing.assert_allclose(values, [[.6, .8], [0, 0]])
         with self.assertRaises(ValueError):
             unit(np.array([[np.nan]]))
+
+    def test_held_out_video_excludes_own_labels(self):
+        x = np.arange(8.).reshape(-1, 1)
+        group = np.repeat([1, 2, 3, 4], 2)
+        y = np.tile([0, 1], 4)
+        before = held_out(x, y, group)
+        y[:2] = [1, 0]
+        np.testing.assert_allclose(before[:2], held_out(x, y, group)[:2])
+
+    def test_budget_and_abstention_free_fallback(self):
+        y = np.array([0, 0, 0, 1])
+        self.assertIsNone(choose(y, np.array([.4, .5, .8, .7])))
+        self.assertFalse(classify(np.array([999]), None).any())
+        self.assertEqual(choose(y, np.array([0., .2, .1, .3])), .3)
+        self.assertIsNone(metrics(y[:2], np.array([True, False]))["balanced_accuracy"])
