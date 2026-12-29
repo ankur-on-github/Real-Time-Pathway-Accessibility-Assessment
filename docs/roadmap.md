@@ -98,7 +98,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ### M21 Testing, documentation and final presentation
 
-- [ ] **M21.1** Refresh the offline walkthrough and project report from verified evidence.
+- [x] **M21.1** Refresh the offline walkthrough and project report from verified evidence.
 - [ ] **M21.2** Check the complete software suite and the shareable classroom build.
 - [ ] **M21.3** Add physical results and complete faculty-specific submissions when available.
 
@@ -129,7 +129,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M21.1 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M21.2 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -412,5 +412,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M20.1 | Exercised desktop controls and verified 1,220 events across eight sessions. | M20.2 |
 | 29 Dec 2026 | M20.2 | Checked all five launcher views and phone restrictions. | M20.3 |
 | 29 Dec 2026 | M20.3 | Clean install verified 35 assessments. 162 tests passed, four optional skips. | M21.1 |
+| 29 Dec 2126 | M21.1 | Decoded 53-second presentation and retained shorter version. | M21.2 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

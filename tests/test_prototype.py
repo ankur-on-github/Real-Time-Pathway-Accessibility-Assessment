@@ -53,6 +53,19 @@ class PrototypeTests(unittest.TestCase):
             with Image.open(out/"pair.png") as image:
                 self.assertEqual(image.size, (780,570))
 
+    def test_extended_walkthrough(self):
+        with tempfile.TemporaryDirectory() as temp:
+            video = produce(Path(temp)/"review", review=True)
+            cap = cv2.VideoCapture(str(video))
+            try:
+                self.assertEqual(cap.get(cv2.CAP_PROP_FPS), 4)
+                self.assertEqual(cap.get(cv2.CAP_PROP_FRAME_COUNT), 212)
+                for index in (119, 144, 168, 211):
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, index)
+                    self.assertTrue(cap.read()[0])
+            finally:
+                cap.release()
+
     def test_walkthrough(self):
         with tempfile.TemporaryDirectory() as temp:
             video = produce(Path(temp)/"movie")

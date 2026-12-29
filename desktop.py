@@ -226,6 +226,8 @@ class Desktop:
         try:
             if tool:
                 args = [sys.executable, "-u", str(ROOT / "main.py"), tool]
+                if tool == "walkthrough":
+                    args.append("--review")
             else:
                 phone = self.phone if self.mode in ("paired", "simulate") else None
                 args = command(self.mode, self.measure.get(), profile=self.profile, phone=phone)

@@ -1,5 +1,7 @@
 """Produce a synthetic, camera-free presentation of the development checks."""
 import argparse
+import json
+from pathlib import Path
 from datetime import datetime
 
 import cv2
@@ -49,7 +51,26 @@ def staggered(settings):
     return page
 
 
-def produce(folder, width=70, margin=10):
+def evidence_pages():
+    docs = Path(__file__).resolve().parent / "docs"
+    scores = json.loads((docs / "m17/evaluation.json").read_bytes())["test"]
+    before, after = scores["m16"], scores["resnet"]
+    yield title_page("What changed on outdoor images?", "Mobile Path Passability    /    143 test frames from four videos", [
+        f"Balanced accuracy    {before['balanced_accuracy']:.1%} to {after['balanced_accuracy']:.1%}",
+        f"False clear calls    {before['false_clear']} to {after['false_clear']} of {after['constrained']} constrained frames",
+        f"The classifier still missed {after['false_constrained']} of {after['clear']} clear frames."])
+    stress = json.loads((docs / "m17/sensitivity.json").read_bytes())["resnet"]["pooled"]
+    yield title_page("Would this work in a new place?", "Separate training study    /    One scene family withheld at a time", [
+        f"Balanced accuracy fell to {stress['balanced_accuracy']:.1%} across the three folds.",
+        "All false clear calls came from the passage group.",
+        "The visual classifier stays offline. Geometry drives the live display."])
+    yield title_page("How does the phone check a decision?", "Physical Android handset    /    Simulated camera input", [
+        "The laptop signs the decision and keeps the camera image local.",
+        "The phone checks the signature and the remaining lifetime.",
+        "When updates paused, the phone withdrew the old guidance."])
+
+
+def produce(folder, width=70, margin=10, *, review=False):
     settings = dict(width=width, margin=margin)
     edge, ref, setup, _ = fixture("Edge box")
     folder.mkdir(parents=True)
@@ -80,10 +101,14 @@ def produce(folder, width=70, margin=10):
         hold(staggered(settings), 22)
         hidden, _, _, mask = fixture("Hidden patch")
         hold(analyse_frame(hidden, ref, setup, "Occluded floor", 5, mask, **settings).preview, 14)
-        hold(title_page("Timing and limits", "60-second development runs on the CPU with default settings", [
-            "Synthetic stream    6.12 assessments/s    /    278 ms p95 delay",
-            "Webcam    1.03 then 0 assessments/s after alignment loss",
-            "A steady camera and physical measurements are still needed."]), 22)
+        if review:
+            for page in evidence_pages():
+                hold(page, 24)
+        timing = json.loads((Path(__file__).resolve().parent / "docs/m18/viewer.json").read_bytes())
+        hold(title_page("Timing and limits", "60 seconds of authenticated simulation with the default profile", [
+            f"Fresh displays    {timing['displayed']}    /    {timing['assessments_per_second']:.1f} per second",
+            f"95th percentile display delay    {timing['delay_ms']['p95']:.0f} ms",
+            "A fixed camera and physical measurements are still needed."]), 22)
     finally:
         out.release()
     return video
@@ -93,6 +118,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--width", type=float, default=70)
     parser.add_argument("--margin", type=float, default=10)
+    parser.add_argument("--review", action="store_true")
     args = parser.parse_args()
     print(produce(RESULTS/datetime.now().strftime("walkthrough-%Y%m%d-%H%M%S-%f"),
-                  args.width, args.margin))
+                  args.width, args.margin, review=args.review))

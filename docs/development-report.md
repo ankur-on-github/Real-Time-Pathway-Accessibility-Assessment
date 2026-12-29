@@ -50,6 +50,12 @@ The [recorded replay](m8-1-transitions.csv) contains a moving box, one injected 
 
 The [60-second benchmark](benchmark.md) on an Intel Core i7-12650H met the provisional throughput and delay targets on a paced synthetic stream. It displayed 6.12 assessments per second with a 278 ms 95th percentile. Both 640 × 480 BisonCam diagnostics lost alignment. The first averaged 1.03 assessments per second and the second produced no fresh display after warm-up. These attempts do not demonstrate continuous real-world operation.
 
+In the [M18 authenticated simulation](m18/README.md), the viewer showed 648 assessments in 60 seconds. The 95th percentile delay was 201 ms. The [Android test](android.md#android-wi-fi-test) verified 526 signed replies in four sessions with simulated input. Replies can repeat an assessment. These checks establish delivery and integrity only.
+
+## Outdoor generalisation
+
+The [M17 comparison](m17/README.md) used 813 real outdoor frames split by source video. Relative to the M16 width rule, the selected classifier increased test balanced accuracy from 42.1% to 64.6% and reduced false clears from 18 to 2 among 114 constrained frames. All 20 missed clear frames were in one video. A separate training-only analysis withholding whole scene families yielded 49.0% pooled balanced accuracy. The classifier stays offline.
+
 ## Limitations and next experiment
 
 The model omits turning radius, chair length, slopes, kerbs and elevated obstructions. Low contrast can hide hazards. Shadows can remove valid space. Feature tracking depends on stationary, distributed landmarks. A frozen image with advancing timestamps may escape detection. This prototype is unsuitable for directing travel.
@@ -58,6 +64,6 @@ Complete the [independent scale checks](field-check.md), compare detected obstac
 
 ## Data provenance and reproduction
 
-[Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) supplied earlier exploratory samples. [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) was reviewed for measured widths. Neither dataset supplies the ten reported results. All reported maps use locally generated fixtures. The [planner](roadmap.md#data-available-when-needed) records other resources considered.
+[Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) supplied earlier exploratory samples. [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) was reviewed for measured widths. The ten development layouts use locally generated fixtures. Mobile supplied the additional outdoor visual labels. The [planner](roadmap.md#data-available-when-needed) records other resources considered.
 
 Use the [setup instructions](../README.md#setup-and-first-run). Run `python main.py compare` for the tables and plots, `python main.py demo` for the replay, and `python main.py walkthrough` for the offline presentation. Timing varies by machine.

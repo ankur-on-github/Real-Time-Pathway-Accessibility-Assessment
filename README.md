@@ -10,7 +10,7 @@ Ankur Yadav and Rishav Kumar
 
 [Setup and first run](#setup-and-first-run) · Double-click **Open Pathway.cmd** for the [desktop launcher](docs/m20/README.md), or use `python main.py` for the authenticated simulation.
 
-Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. The timing card reports the earlier default benchmark.
+Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. Add `--review` for a [53-second classroom walkthrough](docs/m21/README.md) including outdoor results, transfer limitations and Android verification.
 
 [Read the development report](docs/development-report.md) · Physical trials remain pending.
 
