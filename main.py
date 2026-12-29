@@ -19,6 +19,7 @@ COMMANDS = {
     "evidence": ("run_evidence.py",),
     "section": ("photo_section.py",),
     "segment": ("segment.py",),
+    "phone-kit": ("phone_kit.py",),
     "pair": ("secure_live.py", "pair"),
     "verify": ("secure_live.py", "verify"),
     "live": ("live.py",),

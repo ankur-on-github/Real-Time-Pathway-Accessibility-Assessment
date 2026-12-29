@@ -59,3 +59,5 @@ config/local*.py
 *.pem
 *.audit
 *.checkpoint
+phone.crt
+*.pyz

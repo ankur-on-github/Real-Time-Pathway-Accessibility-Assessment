@@ -312,6 +312,8 @@ Anyone can pick up a ready task. Check open issues and pull requests first, then
 
 ## Secure live mode
 
+[Connect an Android phone](docs/android.md) as a paired, read-only display. Generate its Termux receiver with `python main.py phone-kit`. The laptop keeps all camera images local.
+
 Every live or simulated camera assessment requires an approved configuration, mutual TLS, a fresh signed decision matching the preview, and a successful audit write. The footer shows verification status. Press **Q** to exit and check the signed audit checkpoint.
 
 For the classroom demo, run **Open Secure Demo.cmd**. The equivalent commands are

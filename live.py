@@ -1,5 +1,6 @@
 """Live fixed-camera review. No frames are written to disk."""
 import argparse
+from contextlib import nullcontext
 from io import BytesIO
 import json
 from src.live_guard import LiveGuard, prepare
@@ -211,10 +212,14 @@ class LivePredictor:
 def run(args):
     folder, config, data = prepare(args)
     with LiveGuard(folder, config, MAX_AGE) as guard:
-        return display(args, guard, data)
+        from src.phone_link import Link
+        connection = (Link(folder, guard, args.phone_host, args.phone_port, args.phone_cert)
+                      if args.phone_host else nullcontext())
+        with connection as phone:
+            return display(args, guard, data, phone)
 
 
-def display(args, guard, data):
+def display(args, guard, data, phone):
     settings = dict(width=args.width, margin=args.margin, cell=args.cell, extra_error=args.extra_error)
     session = None
     if args.setup:
@@ -311,6 +316,8 @@ def display(args, guard, data):
                 else:
                     verified = True
                     page = shown[1].copy()
+            if phone:
+                phone.update(guard.receiver.current if verified else None)
             cv2.rectangle(page, (0,562), (1120,600), (63,45,19), -1)
             footer = (f"TLS 1.3  |  Signature verified  |  Audit #{guard.audit.count}" if verified else
                       "TLS 1.3  |  No verified guidance")
@@ -385,6 +392,9 @@ def display(args, guard, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phone-host", help="Laptop private IPv4 address for a paired display")
+    parser.add_argument("--phone-port", type=int, default=8443)
+    parser.add_argument("--phone-cert", type=Path)
     parser.add_argument("--folder", type=Path)
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--camera", type=int)
@@ -400,6 +410,12 @@ def main():
     for key in ("width", "margin", "cell", "extra-error"):
         parser.add_argument("--"+key, type=float)
     args = parser.parse_args()
+    if bool(args.phone_host) != bool(args.phone_cert):
+        parser.error("Supply --phone-host and --phone-cert together.")
+    if args.phone_host and not (args.simulate or args.setup):
+        parser.error("Phone display requires simulation or a paired fixed camera.")
+    if not 1 <= args.phone_port <= 65535:
+        parser.error("Invalid phone port.")
     if not np.isfinite(args.seconds) or args.seconds < 0:
         parser.error("Invalid duration")
     if args.change_only and not args.model:
