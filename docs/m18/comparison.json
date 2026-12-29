@@ -1,0 +1,23 @@
+{
+  "outdoor_changes": {
+    "inputs": 24,
+    "runs": 120,
+    "median_ms": 1.65545,
+    "p95_ms": 3.1309400000000003,
+    "sha256": "cfebeb0788a0f0fd8adcdb59871ca4606b27f060cd41639d55c29490c1548f4c"
+  },
+  "simulated_mapping": {
+    "inputs": 8,
+    "runs": 40,
+    "median_ms": 25.49765,
+    "p95_ms": 34.70327499999999,
+    "sha256": "920b4ea40cef170a79bd517a9f6709aa152e6abbec6753c07ce3f17fce12c0c4"
+  },
+  "simulated_route": {
+    "inputs": 16,
+    "runs": 48,
+    "median_ms": 6.0245,
+    "p95_ms": 28.38403,
+    "sha256": "c97aa698907f04f852b56ca0a5581adff903df4213a9bca8c3949c0b8b948be6"
+  }
+}

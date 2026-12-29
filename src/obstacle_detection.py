@@ -16,16 +16,19 @@ def _changes(current, reference):
     valid = (b > 35) & (b < 235)
     gain = float(np.median(a[valid]/b[valid])) if valid.any() else 1.0
     gain = max(0.85, min(1.15, gain))
-    delta = current.astype(np.float32) - reference.astype(np.float32)*gain
-    difference = np.abs(delta).max(axis=2)
-    # Brightness-only changes may be shadows OR neutral-coloured obstacles.
-    # Keep them unknown instead of assuming either free or occupied.
-    # Compare relative colour as well, since a shadow on coloured pavement
-    # can have a large absolute change in just one channel.
-    chroma = np.ptp(delta, axis=2)
-    ratio = (current.astype(np.float32) + 5) / (reference.astype(np.float32) + 5)
-    tint = np.ptp(ratio, axis=2)
-    dark = (current.max(axis=2) < 16) | (reference.max(axis=2) < 16)
+    # Pairwise operations avoid repeated reductions over millions of short RGB rows.
+    def bounds(rgb):
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        return np.minimum(np.minimum(r, g), b), np.maximum(np.maximum(r, g), b)
+
+    left, right = current.astype(np.float32), reference.astype(np.float32)
+    low, high = bounds(left - right*gain)
+    difference = np.maximum(-low, high)
+    chroma = high - low
+    # Keep brightness-only changes ambiguous, including coloured shadows.
+    low, high = bounds((left + 5) / (right + 5))
+    tint = high - low
+    dark = (bounds(current)[1] < 16) | (bounds(reference)[1] < 16)
     ambiguous = (difference >= 24) | dark
     strong = (difference >= 42) & (chroma >= 36) & (tint >= 0.18) & ~dark
     return strong, ambiguous

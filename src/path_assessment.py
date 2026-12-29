@@ -67,20 +67,26 @@ def _search(diameters, required):
     return []
 
 
-def _widest(observed):
+def _widest(observed, *, route=True):
+    import cv2
     import numpy as np
 
+    # A component touching both ends certifies a path for this threshold.
+    # Only reconstruct the winning path, preserving the original BFS tie order.
     options = np.unique(observed[observed > 0])
-    lo, hi, best = 0, len(options), []
+    lo, hi = 0, len(options)
     while lo < hi:
         mid = (lo + hi) // 2
-        path = _search(observed, options[mid])
-        if path:
-            best = path
+        allowed = (observed >= options[mid]).astype(np.uint8)
+        _, components = cv2.connectedComponents(allowed, connectivity=4)
+        if (set(components[0]) & set(components[-1])) - {0}:
             lo = mid + 1
         else:
             hi = mid
-    return best, min((float(observed[p]) for p in best), default=0.0)
+    if not lo:
+        return [], 0.0
+    diameter = options[lo-1]
+    return (_search(observed, diameter) if route else []), float(diameter)
 
 
 def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0,
@@ -115,7 +121,7 @@ def assess(grid, cm_per_cell: float, width_cm: float, margin_cm: float = 0,
     # The optimistic search is for bounding only. Never display its route.
     possible = widest
     if (grid == UNKNOWN).any():
-        _, possible = _widest(_diameters(grid == BLOCKED, cm_per_cell))
+        _, possible = _widest(_diameters(grid == BLOCKED, cm_per_cell), route=False)
     lower = max(0.0, widest - error_cm)
     upper = possible + error_cm if possible else 0.0
     if lower > required or (not error_cm and lower == required):
