@@ -72,3 +72,24 @@ class SecurityTests(unittest.TestCase):
                     self.assertTrue(conn.getpeercert())
                     conn.sendall(b"ok")
                     self.assertEqual(client.recv(2), b"ok")
+
+    def test_audit_integrity(self):
+        from src.audit import Audit, check
+        from src.security import generate
+        key = generate(self.folder, "audit")
+        audit = Audit(self.root, self.folder, "test", key)
+        audit.append("passable")
+        audit.append("closed")
+        def verify():
+            return check(self.root, audit.head, key.public_key())
+        self.assertEqual(verify(), 2)
+        data = audit.path.read_bytes()
+        for changed in (data.replace(b"passable", b"blocked"), b"", data + data,
+                        data.splitlines(keepends=True)[0]):
+            audit.path.write_bytes(changed)
+            with self.assertRaises(ValueError):
+                verify()
+        audit.path.write_bytes(data)
+        audit.head.write_bytes(audit.head.read_bytes().replace(b'"count":2', b'"count":0'))
+        with self.assertRaises(ValueError):
+            verify()

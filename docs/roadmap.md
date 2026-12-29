@@ -65,7 +65,7 @@ Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images,
 
 - [x] **M19.1** Verify signed calibration, reference, model and wheelchair profile before use.
 - [x] **M19.2** Authenticate live decisions over mutual TLS and reject stale or mismatched results.
-- [ ] **M19.3** Protect minimal audit events with a hash chain and separate signed checkpoints.
+- [x] **M19.3** Protect minimal audit events with a hash chain and separate signed checkpoints.
 - [ ] **M19.4** Connect secure mode to the existing camera pipeline and test the full flow in simulation.
 
 Faculty submission tasks are deferred until requirements arrive.
@@ -101,7 +101,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. Complete M19.3 for Approach A. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Complete M19.4 for Approach A. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -367,5 +367,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M19 | Select Approach A and plan options 1, 2 and 6 | M19.1 |
 | 29 Dec 2026 | M19.1 | Verify signed profile and exact input bytes (tests passed) | M19.2 |
 | 29 Dec 2026 | M19.2 | Pair camera and display over mutual TLS and validate signed decisions (tests passed) | M19.3 |
+| 29 Dec 2026 | M19.3 | Chain minimal display events and verify signed checkpoints (tests passed) | M19.4 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
