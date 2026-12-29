@@ -32,3 +32,9 @@ Run `python outdoor_depth.py` with the project Depth Pro environment. The WalkSa
 Run `python outdoor_frames.py` then `python outdoor_masks.py`. The RTX 4060 Laptop GPU produced Depth Pro estimates for 242 original outdoor photos and M11 floor and box predictions at 160 × 288. A pixel stays eligible only if the original mask supports it, the surrounding 3 × 3 depth neighbourhood is finite and positive, and its maximum is at most 1.25 times its minimum. The rule can withhold but never add ground. Model signatures are checked against M13.
 
 [Mask results](masks.json) show 546 withheld test pixels. Compared with the manual floor polygons excluding box regions, IoU went from 93.43% to 93.45% and boundary F1 within two pixels from 61.75% to 61.98%. These are small differences on repeated video frames. No inference of improved real-world safety follows.
+
+## M16.4 · Visible opening boundaries
+
+Run `python outdoor_openings.py` or add `--photo "image.jpg"` for a local preview in results/m16/openings.png. Red points mark detected endpoints. Orange runs touch a frame edge and cyan runs have both ends in view. Each of 11 rows at 60–80% image height keeps distinct spans at least five pixels wide. The metric estimate uses the longest span, median positive depth and focal length as in M13. Require six usable rows. A boundary can be a mask edge, image edge or predicted obstacle region. It need not be a physical wall.
+
+[Results](openings.json) cover 1,573 test rows at 160 × 288. The filtered estimate missed 18 reference openings and predicted 24 extra. Mean endpoint error was 2.90 pixels on 1,494 matched rows. Mean width error including missed and extra spans was 5.33 pixels. A frame edge clipped 886 selected spans. This is an image-space evaluation.

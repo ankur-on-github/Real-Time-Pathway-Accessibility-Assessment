@@ -1,0 +1,46 @@
+{
+  "val": {
+    "raw": {
+      "rows": 1089,
+      "matched": 1057,
+      "missed": 0,
+      "spurious": 3,
+      "clipped": 691,
+      "box_contacts": 4,
+      "width_mae_px": 3.049586776859504,
+      "endpoint_mae_px": 1.933301797540208
+    },
+    "fused": {
+      "rows": 1089,
+      "matched": 1057,
+      "missed": 0,
+      "spurious": 3,
+      "clipped": 691,
+      "box_contacts": 4,
+      "width_mae_px": 3.033976124885216,
+      "endpoint_mae_px": 1.923368022705771
+    }
+  },
+  "test": {
+    "raw": {
+      "rows": 1573,
+      "matched": 1494,
+      "missed": 18,
+      "spurious": 24,
+      "clipped": 886,
+      "box_contacts": 25,
+      "width_mae_px": 5.3725365543547365,
+      "endpoint_mae_px": 2.928714859437751
+    },
+    "fused": {
+      "rows": 1573,
+      "matched": 1494,
+      "missed": 18,
+      "spurious": 24,
+      "clipped": 886,
+      "box_contacts": 25,
+      "width_mae_px": 5.33375715193897,
+      "endpoint_mae_px": 2.9036144578313254
+    }
+  }
+}
