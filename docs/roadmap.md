@@ -63,12 +63,12 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 
 Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images, GPS and personal identifiers from decision messages and logs. Media encryption and anonymisation are outside this milestone.
 
-- [ ] **M19.1** Select a base paper and review 8 to 10 additional papers from the last five years.
-- [ ] **M19.2** Define the research gap, trust assumptions, key management, baselines and evaluation protocol.
-- [ ] **M19.3** Authenticate route decisions over TLS and withdraw obsolete guidance on expiry or configuration change.
-- [ ] **M19.4** Verify signed model and calibration manifests before use and bind their versions to each decision.
-- [ ] **M19.5** Record minimal decision events with chained digests and independently stored signed checkpoints.
-- [ ] **M19.6** Integrate and benchmark all three controls. Report invalid acceptances, valid rejections, withdrawal delay, verification overhead and log coverage separately from vision accuracy.
+- [x] **M19.1** Verify signed calibration, reference, model and wheelchair profile before use.
+- [ ] **M19.2** Authenticate live decisions over mutual TLS and reject stale or mismatched results.
+- [ ] **M19.3** Protect minimal audit events with a hash chain and separate signed checkpoints.
+- [ ] **M19.4** Connect secure mode to the existing camera pipeline and test the full flow in simulation.
+
+Faculty submission tasks are deferred until requirements arrive.
 
 ### M20 Application interface and deployment
 
@@ -101,7 +101,7 @@ Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images,
 
 ## Next session
 
-Continue from research/m12-vision-review. Complete M19.1 for Approach A. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Complete M19.2 for Approach A. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -364,6 +364,7 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M16.5 | Compare matched sidewalk widths and decision coverage on Seoul | M16.6 |
 | 29 Dec 2026 | M16.6 | Report outdoor classification failures and verify 512 route regressions | Field evidence pending |
 | 29 Dec 2026 | Planning | Outline M17 through M21 and compare security options | Selection pending |
+| 29 Dec 2026 | M19 | Select Approach A and plan options 1, 2 and 6 | M19.1 |
+| 29 Dec 2026 | M19.1 | Verify signed profile and exact input bytes (tests passed) | M19.2 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
-| 29 Dec 2026 | M19 | Select Approach A and plan options 1, 2 and 6 | M19.1 |

@@ -55,3 +55,7 @@ config/local*.py
 !/data/videos/.gitkeep
 /results/*
 !/results/.gitkeep
+*.key
+*.pem
+*.audit
+*.checkpoint
