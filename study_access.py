@@ -337,10 +337,30 @@ def predict(path):
                 scope="Offline visual label only. No physical clearance assessment.")
 
 
+def reproduce():
+    """Fail closed on different published counts or changed route behaviour."""
+    from stress_routes import original, noisy, score
+
+    for stage in (audit, extract, fit, evaluate, sensitivity):
+        stage()
+    for name in ("audit.json", "evaluation.json", "sensitivity.json"):
+        if json.loads((DOC / name).read_bytes()) != json.loads((OUT / name).read_bytes()):
+            raise ValueError("Reproduction mismatch in " + name)
+    prior = json.loads((DOC.parent / "m13/stress.json").read_bytes())
+    counts = {}
+    for key, cases in (("paired", original()), ("noise", noisy())):
+        rows = list(cases)
+        if score(rows) != prior[key]["all"]:
+            raise ValueError("Route regression in " + key)
+        counts[key] = len(rows)
+    save("reproduction.json", dict(counts_reproduced=True, route_layouts=counts,
+                                   integration="offline only"))
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {name: globals()[name] for name in ["audit","extract","fit","evaluate","sensitivity"]}
+    actions = {f.__name__: f for f in (audit, extract, fit, evaluate, sensitivity, reproduce)}
     parser.add_argument("action", nargs="?", choices=actions)
     parser.add_argument("--photo")
     args = parser.parse_args()

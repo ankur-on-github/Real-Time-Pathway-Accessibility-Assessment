@@ -48,6 +48,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M14 | [Width estimation](m14/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M15 | [Camera geometry and scale](m15/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M16 | [Outdoor benchmarking](m16/README.md) | Experiments complete, field checks pending | M11, M12 | Evaluated |
+| M17 | [Outdoor classification](m17/README.md) | Evaluated offline, scene transfer failed | M16 | Evaluated |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -64,9 +65,13 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 - [x] **M17.3** Fit and select a classifier with training videos held out in turn.
 - [x] **M17.4** Evaluate locked models against M16 and inspect errors by video.
 - [x] **M17.5** Test sensitivity to new scenes and add offline image inference.
-- [ ] **M17.6** Reproduce the comparison, run route regressions and decide whether integration is justified.
+- [x] **M17.6** Reproduce the comparison, run route regressions and decide whether integration is justified.
 
 ### M18 Final algorithm integration and optimisation
+
+- [ ] **M18.1** Establish a repeatable timing and output comparison on simulated layouts and outdoor image pairs.
+- [ ] **M18.2** Optimise change detection and route search. Require equivalent masks and routes.
+- [ ] **M18.3** Run the authenticated viewer and regression suite. Keep M17 offline.
 
 ### M19 Cryptography and network security
 
@@ -113,7 +118,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M17.6 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M18.1 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -389,5 +394,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M17.3 | ResNet selected on 17 training folds. Threshold frozen. | M17.4 |
 | 29 Dec 2026 | M17.4 | 143 test frames. Balanced accuracy 64.6%, false clears 2/114. | M17.5 |
 | 29 Dec 2026 | M17.5 | ResNet 49.0% pooled across held-out scene families. Keep offline. | M17.6 |
+| 29 Dec 2026 | M17.6 | Reproduced all counts and 512 layout regressions. No live classifier override. | M18.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

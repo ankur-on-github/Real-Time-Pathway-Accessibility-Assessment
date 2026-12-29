@@ -54,3 +54,9 @@ Run `python study_access.py sensitivity`. For each descriptor, hold out an entir
 Run `python main.py visual-study --photo path/to/image.jpg` after fitting. The result is a visual label and ridge score, not a calibrated probability. The expected input is a portrait path photo similar to Mobile. The command uses a local model and saves no image.
 
 [Scene check](sensitivity.json) shows poor transfer. Across outer folds ResNet reached 49.0% balanced accuracy and made 128/475 false clear calls, all in the passage fold. With gravel withheld, inner folds selected the all-constrained fallback. Wide paving had no clear detections. HOG reached 25.3%. Pooling here combines different fitted models. These three scene families are too few to estimate performance on new locations reliably.
+
+## M17.6 Integration decision
+
+Run `python main.py visual-study reproduce` after preparing Mobile and the M16 frames. [Reproduction](reproduction.json) repeated extraction and fitting, matched the published evaluation and scene results, and reproduced all four M13 aggregate methods across 160 paired and 352 perturbed layouts. The simulated layouts check the separate ground-grid algorithm.
+
+**Keep the visual classifier offline.** The severe scene-transfer errors rule out using it to authorise, veto or override a route. For M18, optimise the fixed-camera pipeline with unchanged geometric decisions and mandatory verification. Future evaluation needs independent sites with both labels at each site and measured widths for physical claims.

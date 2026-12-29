@@ -1,0 +1,8 @@
+{
+  "counts_reproduced": true,
+  "route_layouts": {
+    "paired": 160,
+    "noise": 352
+  },
+  "integration": "offline only"
+}

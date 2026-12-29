@@ -1,11 +1,9 @@
 import unittest
-from study_access import predict, scene_family
-from study_access import rank_auc, breakdown
-from study_access import held_out, choose, classify, metrics
-import numpy as np
-from study_access import unit
 
-from study_access import outdoor, profile
+import numpy as np
+
+from study_access import (breakdown, choose, classify, held_out, metrics, outdoor,
+                          predict, profile, rank_auc, scene_family, unit)
 
 
 class AccessTests(unittest.TestCase):

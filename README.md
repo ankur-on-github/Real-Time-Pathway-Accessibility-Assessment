@@ -18,6 +18,8 @@ Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline 
 
 [Proposed M17 through M21](docs/roadmap.md#proposed-release-plan) | [Security module options](docs/security-options.md) | [Secure live mode](#secure-live-mode)
 
+[M17 visual classification](docs/m17/README.md) · Training-video selection improved the Mobile comparison, but scene transfer failed. Offline only.
+
 [M16 outdoor comparison](docs/m16/report.md) · [Methods and limitations](docs/m16/README.md) · Experimental visual classifications did not generalise to the test videos.
 
 [M15 camera geometry](docs/m15/report.md) · [Reproduction steps](docs/m15/README.md) · Experimental scale and stereo results.
