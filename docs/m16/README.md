@@ -38,3 +38,9 @@ Run `python outdoor_frames.py` then `python outdoor_masks.py`. The RTX 4060 Lapt
 Run `python outdoor_openings.py` or add `--photo "image.jpg"` for a local preview in results/m16/openings.png. Red points mark detected endpoints. Orange runs touch a frame edge and cyan runs have both ends in view. Each of 11 rows at 60–80% image height keeps distinct spans at least five pixels wide. The metric estimate uses the longest span, median positive depth and focal length as in M13. Require six usable rows. A boundary can be a mask edge, image edge or predicted obstacle region. It need not be a physical wall.
 
 [Results](openings.json) cover 1,573 test rows at 160 × 288. The filtered estimate missed 18 reference openings and predicted 24 extra. Mean endpoint error was 2.90 pixels on 1,494 matched rows. Mean width error including missed and extra spans was 5.33 pixels. A frame edge clipped 886 selected spans. This is an image-space evaluation.
+
+## M16.5 · Width errors and uncertainty
+
+Run `python outdoor_width.py`. Use the 514 Seoul records, treating every third archive 1 row as interval calibration and archives 2 and 3 as evaluation. Each rule uses its own available absolute errors with the 90% rank from M14. The stricter interior rule excludes rows where the widest opening touches the image edge. Missing estimates remain in coverage denominators.
+
+[Results](width.json) on the 230 common photographs gave MAE of 85.63 cm for the original rule, 85.64 cm with depth filtering and 87.91 cm when clipped spans were also excluded. At 90 cm those methods resolved 45, 43 and 20 width comparisons respectively out of all 344 photographs. The field labels do not specify which row the surveyor measured. No reference width fell below 90 cm. The apparent reduction in error on the smaller interior subset alone does not establish an improvement.
