@@ -32,3 +32,17 @@ Install `requirements-ai.txt` and run `python study_access.py extract`. Both des
 Run `python study_access.py fit`. Leave one of the 17 training videos out in turn. For each fold, give each class equal total weight, normalise the weights to sum to the training count, centre the features on that fold and regress to +1 for clear and -1 for constrained with a unit ridge penalty. Use greater than or equal to the selected threshold for clear. Refit each model on all training frames. These scores measure selection performance, not independent accuracy. The 15% constraint applies to training only.
 
 [Frozen selection](selection.json) chose ResNet at 0.409597. It classified 63/96 clear frames correctly with 23/475 false clears across the training folds. HOG recovered 34/96 with 69/475 false clears. The classifiers and image-level features stay local.
+
+## M17.4 Locked comparison
+
+Run `python study_access.py evaluate` from the project root after M16 frame caching. This compares the saved selection with the published training thresholds, reconstructs M16 contiguous scores by image identifier, and confirms the original confusion counts before comparison. AUC gives half credit for ties. Single-class videos have no balanced accuracy.
+
+[Per-video results](evaluation.json) include every outdoor validation and test frame.
+
+| Method | Validation balanced accuracy | Test balanced accuracy | Test AUC | False clear | Missed clear |
+|---|---:|---:|---:|---:|---:|
+| M16 contiguous | 88.2% | 42.1% | 0.330 | 18/114 | 29/29 |
+| HOG | 94.4% | 62.1% | 0.832 | 0/114 | 22/29 |
+| Selected ResNet | 97.2% | 64.6% | 0.939 | 2/114 | 20/29 |
+
+The selected model ranks frames well but the operating threshold misses 20 of the 23 clear frames in a single passage video. It detects all six clear frames at the gate and mislabels one constrained frame there and one in the second passage. HOG made fewer false clears in this sample. Neither model has enough independent evidence for operational clearance. No test-set threshold adjustment was made.

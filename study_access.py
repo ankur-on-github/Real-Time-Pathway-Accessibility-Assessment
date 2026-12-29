@@ -235,9 +235,67 @@ def fit():
     save("selection.json", recipe)
 
 
+def rank_auc(y, scores):
+    clear, constrained = scores[y == 1], scores[y == 0]
+    if not len(clear) or not len(constrained):
+        return None
+    diff = clear[:, None] - constrained
+    return float(np.mean(diff > 0) + .5*np.mean(diff == 0))
+
+
+def breakdown(rows, scores, threshold):
+    y = labels(rows)
+    calls = classify(scores, threshold)
+    videos = np.array([r["source_video"] for r in rows])
+    detail = []
+    for video in np.unique(videos):
+        mask = videos == video
+        scene = rows[np.flatnonzero(mask)[0]]["scene"]
+        detail.append(dict(scene=scene, **metrics(y[mask], calls[mask])))
+    return dict(**metrics(y, calls), auc=rank_auc(y, scores), videos=detail)
+
+
+def locked_model():
+    with np.load(OUT / "classifier.npz") as pack:
+        recipe = json.loads(str(pack["recipe"]))
+        locked = json.loads((DOC / "selection.json").read_bytes())
+        if recipe["selected"] != locked["selected"]:
+            raise ValueError("Selected model changed")
+        for method in METHODS:
+            a = locked["training"][method]["threshold"]
+            b = recipe["training"][method]["threshold"]
+            if a != b and (a is None or b is None or abs(a-b) > 1e-6):
+                raise ValueError("Training threshold changed")
+        return locked, {k: (pack[k], float(pack[k+"_bias"])) for k in METHODS}
+
+
+def evaluate():
+    from outdoor_compare import features
+    from outdoor_masks import frames
+    recipe, models = locked_model()
+    groups = metadata()
+    result = {}
+    baseline = json.loads((DOC.parent / "m16/visual.json").read_bytes())["contiguous"]
+    for split in ("val", "test"):
+        rows = groups[split]
+        values = load_features(rows, split)
+        widths = {r["image"]: features(mask, depth)["contiguous"]
+                  for r, _, mask, depth, _, _ in frames(split)}
+        scores = np.array([widths[r["image"]] for r in rows])
+        original = breakdown(rows, scores, baseline["threshold"])
+        reference = baseline["validation" if split == "val" else "test"]
+        if any(original[k] != reference[k] for k in ("n", "clear", "false_clear", "false_constrained")):
+            raise ValueError("M16 counts changed")
+        result[split] = {"m16": original}
+        for method, (beta, bias) in models.items():
+            result[split][method] = breakdown(rows, values[method] @ beta + bias,
+                                               recipe["training"][method]["threshold"])
+    save("evaluation.json", result)
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {name: globals()[name] for name in ["audit","extract","fit"]}
+    actions = {name: globals()[name] for name in ["audit","extract","fit","evaluate"]}
     parser.add_argument("action", nargs="?", choices=actions, default="audit")
     actions[parser.parse_args().action]()

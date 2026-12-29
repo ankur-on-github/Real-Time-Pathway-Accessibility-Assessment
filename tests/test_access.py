@@ -1,4 +1,5 @@
 import unittest
+from study_access import rank_auc, breakdown
 from study_access import held_out, choose, classify, metrics
 import numpy as np
 from study_access import unit
@@ -45,3 +46,15 @@ class AccessTests(unittest.TestCase):
         self.assertFalse(classify(np.array([999]), None).any())
         self.assertEqual(choose(y, np.array([0., .2, .1, .3])), .3)
         self.assertIsNone(metrics(y[:2], np.array([True, False]))["balanced_accuracy"])
+
+    def test_auc_and_single_class(self):
+        y = np.array([0, 1, 1])
+        self.assertEqual(rank_auc(y, np.array([.2, .2, .3])), .75)
+        self.assertIsNone(rank_auc(y[1:], np.ones(2)))
+
+    def test_breakdown_preserves_denominators(self):
+        group = [self.row, dict(self.row, source_video="w", status="constrained")]
+        result = breakdown(group, np.array([.4, .4]), .4)
+        self.assertEqual(result["false_clear"], 1)
+        self.assertEqual(result["balanced_accuracy"], .5)
+        self.assertEqual(sum(d["n"] for d in result["videos"]), 2)
