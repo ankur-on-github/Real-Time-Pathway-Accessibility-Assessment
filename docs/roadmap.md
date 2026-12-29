@@ -413,7 +413,7 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M20.1 | Exercised desktop controls and verified 1,220 events across eight sessions. | M20.2 |
 | 29 Dec 2026 | M20.2 | Checked all five launcher views and phone restrictions. | M20.3 |
 | 29 Dec 2026 | M20.3 | Clean install verified 35 assessments. 162 tests passed, four optional skips. | M21.1 |
-| 29 Dec 2126 | M21.1 | Decoded 53-second presentation and retained shorter version. | M21.2 |
-| 29 Dec 2126 | M21.2 | 167 tests passed. Clean archive and 212 video frames verified. | M21.3 |
+| 29 Dec 2026 | M21.1 | Decoded 53-second presentation and retained shorter version. | M21.2 |
+| 29 Dec 2026 | M21.2 | 167 tests passed. Clean archive and 212 video frames verified. | M21.3 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
