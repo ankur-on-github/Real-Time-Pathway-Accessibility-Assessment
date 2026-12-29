@@ -16,7 +16,7 @@ Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline 
 
 [Dataset and AI workflow](docs/datasets.md) · Double-click **Open AI Image or Video.cmd** with the local trained checkpoint to inspect predicted free space and obstacle regions. This tool does not measure distances.
 
-[Proposed M17 through M21](docs/roadmap.md#proposed-release-plan) | [Security module options](docs/security-options.md)
+[Proposed M17 through M21](docs/roadmap.md#proposed-release-plan) | [Security module options](docs/security-options.md) | [Secure live mode](#secure-live-mode)
 
 [M16 outdoor comparison](docs/m16/report.md) · [Methods and limitations](docs/m16/README.md) · Experimental visual classifications did not generalise to the test videos.
 
@@ -309,3 +309,17 @@ The [project planner](docs/roadmap.md) tracks milestones, dependencies, completi
 ## Team and contributions
 
 Anyone can pick up a ready task. Check open issues and pull requests first, then share the task ID, scope and working branch. Credit collaborators for code, measurements, testing, analysis, documentation and review. See the [contribution guide](CONTRIBUTING.md) for the workflow and the [code of conduct](CODE_OF_CONDUCT.md) for community expectations.
+
+## Secure live mode
+
+Run these commands in the active project environment. Pair once in a new private folder outside the repository. Use a different folder for each approved configuration.
+
+```powershell
+python secure_live.py pair --simulate
+python secure_live.py run --seconds 10
+python secure_live.py verify
+```
+
+For a fixed camera, replace `--simulate` with `--setup setup.json --empty empty.png --width 70 --margin 10` during pairing. Supply the same setup and empty image files on run. If using an M11 checkpoint, supply `--model best.pt` on both commands. Use `--folder PATH` on all three commands for a custom pairing directory. The default is `.pathway-secure` in your home folder. Press Q to close or use `--headless` for a timed console run.
+
+Only approve trusted inputs. Two processes on this computer exchange signed statuses over mutual TLS. Keep the pairing directory private. Local keys and checkpoints depend on OS permissions. Someone with control of that directory can replace trust material or roll back both logs and checkpoints. No raw frames are transmitted or saved by this mode. Audit statuses are stored in plaintext. Other entry points retain their original behaviour. This prototype has no physical clearance validation.

@@ -93,3 +93,32 @@ class SecurityTests(unittest.TestCase):
         audit.head.write_bytes(audit.head.read_bytes().replace(b'"count":2', b'"count":0'))
         with self.assertRaises(ValueError):
             verify()
+
+    def test_simulated_camera_to_display(self):
+        from secure_live import enrol, run
+        from src.audit import check
+        from src.security import public
+        folder = self.root / "simulation"
+        enrol(folder, dict(simulate=True, camera=0, width=70, margin=10, cell=5, extra_error=0), {})
+        count = run(folder, {}, 2, True)
+        self.assertGreater(count, 0)
+        head, = (folder / "checkpoints").glob("*.checkpoint")
+        self.assertGreaterEqual(check(folder / "events", head, public(folder, "audit")), count + 1)
+
+    def test_silent_camera_withdraws_status(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        from secure_live import monitor
+        from src.channel import Receiver, message
+        from src.security import generate, encode
+        key = generate(self.folder, "camera")
+        receiver = Receiver(key.public_key(), "id", "profile", 1)
+        data = message(key, "id", "profile", SimpleNamespace(number=1, at=10), "passable")
+        wire, audit = Mock(), Mock()
+        wire.pending.side_effect = [True, False, True]
+        wire.recv.side_effect = [encode(data) + b"\n", b""]
+        with patch("secure_live.monotonic", side_effect=[10, 10.1, 11]), \
+                patch("secure_live.select.select", return_value=([], [], [])):
+            self.assertEqual(monitor(wire, receiver, audit, True), 1)
+        self.assertIsNone(receiver.current)
+        self.assertEqual([c.args[0] for c in audit.append.call_args_list], ["passable", "unavailable"])

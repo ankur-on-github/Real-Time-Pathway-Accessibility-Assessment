@@ -130,7 +130,7 @@ class Session:
         self.setup, self.ref, self.settings = setup, ref, settings
         self.alignment = Alignment(ref)
 
-    def process(self, sample, timings=None):
+    def process(self, sample, timings=None, *, status_only=False):
         start = now()
         if sample.rgb.shape != self.ref.shape:
             return "Resolution changed", None
@@ -143,6 +143,8 @@ class Session:
                                   f"{self.setup.setup_id[:24]}    /    Frame {sample.number}", timings=timings, **self.settings)
         if decision["cause"] == "hidden_camera":
             return decision["reason"], None
+        if status_only:
+            return None, decision["status"]
         return None, cv2.cvtColor(np.asarray(page), cv2.COLOR_RGB2BGR)
 
 
