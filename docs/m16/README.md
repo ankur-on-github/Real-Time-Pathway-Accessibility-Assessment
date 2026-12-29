@@ -44,3 +44,19 @@ Run `python outdoor_openings.py` or add `--photo "image.jpg"` for a local previe
 Run `python outdoor_width.py`. Use the 514 Seoul records, treating every third archive 1 row as interval calibration and archives 2 and 3 as evaluation. Each rule uses its own available absolute errors with the 90% rank from M14. The stricter interior rule excludes rows where the widest opening touches the image edge. Missing estimates remain in coverage denominators.
 
 [Results](width.json) on the 230 common photographs gave MAE of 85.63 cm for the original rule, 85.64 cm with depth filtering and 87.91 cm when clipped spans were also excluded. At 90 cm those methods resolved 45, 43 and 20 width comparisons respectively out of all 344 photographs. The field labels do not specify which row the surveyor measured. No reference width fell below 90 cm. The apparent reduction in error on the smaller interior subset alone does not establish an improvement.
+
+## M16.6 · Visual decisions and regression
+
+[Report](report.md) · [Visual scores by scene](visual.json) · [Manual-mask diagnostic](diagnostic.json)
+
+Between 60% and 80% image height, the first three scores use the minimum across rows of total free pixels, longest contiguous floor run, or longest run after the depth veto. The fourth uses the largest radius admitting a four-connected path through the filtered band. Normalise by image width. These are perspective-dependent visual features. No metric scale or wheelchair dimensions enter the Mobile classifier.
+
+Select a threshold for each score on 99 outdoor validation frames, maximising balanced accuracy and resolving ties by fewer incorrect clear calls then higher threshold. The 10 clear validation examples came from one scene type. On 143 outdoor test frames all methods gave 42.1% balanced accuracy. In a follow-up using the manual masks at the unchanged contiguous threshold, all 29 clear frames were still missed. The width rule alone does not capture the human concept of a constrained path. Do not enable these methods in live navigation.
+
+The 160 paired and 352 stress layouts reproduced the four M13 methods’ aggregate counts. These are regression checks of the existing ground-grid algorithm, not validation of the new image methods. All 135 software tests passed. M5.2 remains deferred.
+
+### Reproduce from the project root
+
+- `python main.py outdoor-study --published` rebuilds the report from Git aggregates with standard Python.
+- `python main.py outdoor-study` runs the benchmark with M13–M14 data, the prepared Mobile split, frozen weights, project depth and AI dependencies, requests and 7-Zip. Predictions stay under results/m16.
+- `python main.py openings --photo "image.jpg"` saves the research overlay. It does not issue a wheelchair route decision.

@@ -1,0 +1,246 @@
+{
+  "total": {
+    "threshold": 1.0,
+    "test_auc": 0.308227465214761,
+    "validation": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "correct_constrained": 68,
+      "false_clear": 21,
+      "false_constrained": 0,
+      "accuracy": 0.7878787878787878,
+      "balanced_accuracy": 0.8820224719101124
+    },
+    "test": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 0,
+      "correct_constrained": 96,
+      "false_clear": 18,
+      "false_constrained": 29,
+      "accuracy": 0.6713286713286714,
+      "balanced_accuracy": 0.42105263157894735
+    },
+    "scenes": {
+      "outdoor_gate_area": {
+        "n": 46,
+        "clear": 6,
+        "constrained": 40,
+        "correct_clear": 0,
+        "correct_constrained": 22,
+        "false_clear": 18,
+        "false_constrained": 6,
+        "accuracy": 0.4782608695652174,
+        "balanced_accuracy": 0.275
+      },
+      "outdoor_passage_1": {
+        "n": 38,
+        "clear": 0,
+        "constrained": 38,
+        "correct_clear": 0,
+        "correct_constrained": 38,
+        "false_clear": 0,
+        "false_constrained": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null
+      },
+      "outdoor_passage_2": {
+        "n": 59,
+        "clear": 23,
+        "constrained": 36,
+        "correct_clear": 0,
+        "correct_constrained": 36,
+        "false_clear": 0,
+        "false_constrained": 23,
+        "accuracy": 0.6101694915254238,
+        "balanced_accuracy": 0.5
+      }
+    }
+  },
+  "contiguous": {
+    "threshold": 1.0,
+    "test_auc": 0.32985480943738654,
+    "validation": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "correct_constrained": 68,
+      "false_clear": 21,
+      "false_constrained": 0,
+      "accuracy": 0.7878787878787878,
+      "balanced_accuracy": 0.8820224719101124
+    },
+    "test": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 0,
+      "correct_constrained": 96,
+      "false_clear": 18,
+      "false_constrained": 29,
+      "accuracy": 0.6713286713286714,
+      "balanced_accuracy": 0.42105263157894735
+    },
+    "scenes": {
+      "outdoor_gate_area": {
+        "n": 46,
+        "clear": 6,
+        "constrained": 40,
+        "correct_clear": 0,
+        "correct_constrained": 22,
+        "false_clear": 18,
+        "false_constrained": 6,
+        "accuracy": 0.4782608695652174,
+        "balanced_accuracy": 0.275
+      },
+      "outdoor_passage_1": {
+        "n": 38,
+        "clear": 0,
+        "constrained": 38,
+        "correct_clear": 0,
+        "correct_constrained": 38,
+        "false_clear": 0,
+        "false_constrained": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null
+      },
+      "outdoor_passage_2": {
+        "n": 59,
+        "clear": 23,
+        "constrained": 36,
+        "correct_clear": 0,
+        "correct_constrained": 36,
+        "false_clear": 0,
+        "false_constrained": 23,
+        "accuracy": 0.6101694915254238,
+        "balanced_accuracy": 0.5
+      }
+    }
+  },
+  "depth": {
+    "threshold": 1.0,
+    "test_auc": 0.32985480943738654,
+    "validation": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "correct_constrained": 68,
+      "false_clear": 21,
+      "false_constrained": 0,
+      "accuracy": 0.7878787878787878,
+      "balanced_accuracy": 0.8820224719101124
+    },
+    "test": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 0,
+      "correct_constrained": 96,
+      "false_clear": 18,
+      "false_constrained": 29,
+      "accuracy": 0.6713286713286714,
+      "balanced_accuracy": 0.42105263157894735
+    },
+    "scenes": {
+      "outdoor_gate_area": {
+        "n": 46,
+        "clear": 6,
+        "constrained": 40,
+        "correct_clear": 0,
+        "correct_constrained": 22,
+        "false_clear": 18,
+        "false_constrained": 6,
+        "accuracy": 0.4782608695652174,
+        "balanced_accuracy": 0.275
+      },
+      "outdoor_passage_1": {
+        "n": 38,
+        "clear": 0,
+        "constrained": 38,
+        "correct_clear": 0,
+        "correct_constrained": 38,
+        "false_clear": 0,
+        "false_constrained": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null
+      },
+      "outdoor_passage_2": {
+        "n": 59,
+        "clear": 23,
+        "constrained": 36,
+        "correct_clear": 0,
+        "correct_constrained": 36,
+        "false_clear": 0,
+        "false_constrained": 23,
+        "accuracy": 0.6101694915254238,
+        "balanced_accuracy": 0.5
+      }
+    }
+  },
+  "connected": {
+    "threshold": 0.99375,
+    "test_auc": 0.3297035692679976,
+    "validation": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "correct_constrained": 68,
+      "false_clear": 21,
+      "false_constrained": 0,
+      "accuracy": 0.7878787878787878,
+      "balanced_accuracy": 0.8820224719101124
+    },
+    "test": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 0,
+      "correct_constrained": 96,
+      "false_clear": 18,
+      "false_constrained": 29,
+      "accuracy": 0.6713286713286714,
+      "balanced_accuracy": 0.42105263157894735
+    },
+    "scenes": {
+      "outdoor_gate_area": {
+        "n": 46,
+        "clear": 6,
+        "constrained": 40,
+        "correct_clear": 0,
+        "correct_constrained": 22,
+        "false_clear": 18,
+        "false_constrained": 6,
+        "accuracy": 0.4782608695652174,
+        "balanced_accuracy": 0.275
+      },
+      "outdoor_passage_1": {
+        "n": 38,
+        "clear": 0,
+        "constrained": 38,
+        "correct_clear": 0,
+        "correct_constrained": 38,
+        "false_clear": 0,
+        "false_constrained": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null
+      },
+      "outdoor_passage_2": {
+        "n": 59,
+        "clear": 23,
+        "constrained": 36,
+        "correct_clear": 0,
+        "correct_constrained": 36,
+        "false_clear": 0,
+        "false_constrained": 23,
+        "accuracy": 0.6101694915254238,
+        "balanced_accuracy": 0.5
+      }
+    }
+  }
+}
