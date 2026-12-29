@@ -35,3 +35,40 @@ class SecurityTests(unittest.TestCase):
         path.write_text(json.dumps(record))
         with self.assertRaises(ValueError):
             manifest(self.folder)
+
+    def test_signed_route(self):
+        from types import SimpleNamespace
+        from src.channel import message, Receiver
+        from src.security import generate
+        key = generate(self.folder, "sender")
+        receiver = Receiver(key.public_key(), "session", "chair", 1)
+        def packet(seq=1, session="session", config="chair", at=10):
+            return message(key, session, config, SimpleNamespace(number=seq, at=at), "passable")
+
+        self.assertEqual(receiver.accept(packet(), 10.1), "passable")
+        self.assertEqual(receiver.visible(11), "unavailable")
+        changed = packet(2)
+        changed["payload"]["status"] = "blocked"
+        for bad in (packet(), packet(2, "old"), packet(2, config="other"),
+                    packet(2, at=11), packet(2, at=9), changed):
+            with self.assertRaises(ValueError):
+                receiver.accept(bad, 10.2)
+            self.assertEqual(receiver.visible(10.2), "unavailable")
+        self.assertEqual(receiver.accept(packet(2), 10.3), "passable")
+
+    def test_mutual_tls(self):
+        import socket
+        from concurrent.futures import ThreadPoolExecutor
+        from src.channel import pair, context
+        pair(self.folder)
+        with ThreadPoolExecutor(1) as pool:
+            a, b = socket.socketpair()
+            a.settimeout(3)
+            b.settimeout(3)
+            server = pool.submit(context(self.folder, True).wrap_socket, a, server_side=True)
+            with context(self.folder, False).wrap_socket(b, server_hostname="camera") as client:
+                with server.result() as conn:
+                    self.assertEqual(conn.version(), "TLSv1.3")
+                    self.assertTrue(conn.getpeercert())
+                    conn.sendall(b"ok")
+                    self.assertEqual(client.recv(2), b"ok")
