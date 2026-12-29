@@ -5,7 +5,9 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import filedialog, messagebox, simpledialog
+
+from src.phone_link import address
 
 ROOT = Path(__file__).resolve().parent
 NAVY = "#112c40"
@@ -18,15 +20,34 @@ MODES = {
                  "Watch the opening change as a box crosses the path."),
     "live": ("Camera check", "Webcam diagnostic", "Open diagnostic",
              "Check alignment and capture timing. Guidance stays hidden."),
+    "paired": ("Fixed camera", "Paired camera", "Open viewer",
+               "Select trusted inputs for an existing signed camera profile."),
+    "offline": ("Offline tools", "Offline research", "Open calibration",
+                "Prepare geometry or generate a synthetic replay without live guidance."),
     "verify": ("Audit history", "Signed records", "Verify history",
                "Check the simulation log against signed checkpoints on this laptop."),
 }
 
 
-def command(mode, benchmark=False):
+def command(mode, benchmark=False, *, profile=None, phone=None):
     if mode not in MODES:
         raise ValueError("Unknown mode")
-    args = [sys.executable, "-u", str(ROOT / "main.py"), mode]
+    if phone and mode not in ("simulate", "paired"):
+        raise ValueError("Only the simulation or a paired camera can publish guidance.")
+    if mode == "offline":
+        return [sys.executable, "-u", str(ROOT / "calibrate.py")]
+    args = [sys.executable, "-u", str(ROOT / "main.py"), "live" if mode == "paired" else mode]
+    if mode == "paired":
+        if not profile:
+            raise ValueError("Choose a signed profile and its matching files first.")
+        for name in ("folder", "setup", "empty", "model"):
+            if name in profile:
+                args.extend(["--"+name, str(profile[name])])
+            elif name != "model":
+                raise ValueError("Missing " + name)
+    if phone:
+        host, cert = phone
+        args.extend(["--phone-host", address(host), "--phone-cert", str(cert)])
     if mode == "verify":
         return args + ["--simulate"]
     if mode == "live":
@@ -66,7 +87,9 @@ class Desktop:
         self.root = root
         root.title("Pathway | Accessibility research")
         root.configure(bg=PAPER)
-        root.minsize(890, 540)
+        root.minsize(910, 580)
+        self.profile = None
+        self.phone = None
         self.busy = False
         self.messages = queue.Queue()
         self.measure = tk.BooleanVar(root)
@@ -94,7 +117,8 @@ class Desktop:
         diagram.pack(side="left", padx=(0, 20))
         controls = tk.Frame(hero, bg=WHITE)
         controls.pack(side="left", fill="both", expand=True)
-        label(controls, "Verification required", 13, TEAL, True).pack(fill="x")
+        self.security = label(controls, "Verification required", 13, TEAL, True)
+        self.security.pack(fill="x")
         self.hint = label(controls, "", 10, wraplength=320)
         self.hint.pack(fill="x", pady=(3, 5))
         self.check = tk.Checkbutton(controls, text="Measure for 60 seconds", variable=self.measure,
@@ -123,9 +147,72 @@ class Desktop:
         self.title.configure(text=subtitle)
         self.note.configure(text=note)
         self.start.configure(text=action)
-        self.check.configure(state="disabled" if mode == "verify" else "normal")
+        self.check.configure(state="disabled" if mode in ("verify", "offline") else "normal")
+        for child in self.options.winfo_children():
+            child.destroy()
+        if mode == "paired":
+            button(self.options, "Change profile" if self.profile else "Choose profile",
+                   self.pick_profile, NAVY).pack(side="left", padx=(0, 8))
+        if mode in ("paired", "simulate"):
+            button(self.options, "Remove phone" if self.phone else "Add Android display",
+                   self.pick_phone, NAVY).pack(side="left")
+        if mode == "offline":
+            for name, action in (("Generate replay", "demo"), ("Compare layouts", "compare"),
+                                 ("Create walkthrough", "walkthrough")):
+                button(self.options, name, lambda key=action: self.launch(key), NAVY).pack(side="left", padx=(0, 6))
         self.hint.configure(text="Verify simulation sessions on disk." if mode == "verify"
                             else "Press Q in the viewer to close and verify the audit log.")
+
+        self.security.configure(text="Offline analysis" if mode == "offline" else "Verification required")
+        if mode == "offline":
+            self.hint.configure(text="Generated files stay in the local results folder.")
+
+    def pick_phone(self):
+        if self.busy:
+            return
+        if self.phone:
+            self.phone = None
+        else:
+            host = simpledialog.askstring("Android display", "Laptop IPv4 address on a trusted private network")
+            if not host:
+                return
+            try:
+                address(host)
+            except ValueError as exc:
+                messagebox.showerror("Invalid address", str(exc))
+                return
+            cert = filedialog.askopenfilename(title="Select the verified phone certificate",
+                                              filetypes=[("Public certificate", "*.crt")])
+            if not cert:
+                return
+            self.phone = (host, cert)
+        self.select(self.mode)
+
+    def pick_profile(self):
+        from src.security import manifest
+        if self.busy:
+            return
+        folder = filedialog.askdirectory(title="Select an existing pairing directory")
+        if not folder:
+            return
+        try:
+            approved = manifest(Path(folder))
+            if approved["profile"]["simulate"] or not {"empty", "setup"} <= approved["files"].keys():
+                raise ValueError("Select a paired fixed camera.")
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            messagebox.showerror("Profile unavailable", str(exc))
+            return
+        profile = {"folder": folder}
+        for name, title in (("setup", "calibration JSON"), ("empty", "empty reference image"),
+                            ("model", "model checkpoint")):
+            if name in approved["files"]:
+                path = filedialog.askopenfilename(title="Select matching " + title)
+                if not path:
+                    return
+                profile[name] = path
+        self.profile = profile
+        self.write("Camera profile selected. File integrity will be checked on launch.")
+        self.select(self.mode)
 
     def write(self, text):
         self.log.configure(state="normal")
@@ -133,13 +220,21 @@ class Desktop:
         self.log.see("end")
         self.log.configure(state="disabled")
 
-    def launch(self):
+    def launch(self, tool=None):
         if self.busy:
             return
-        args = command(self.mode, self.measure.get())
+        try:
+            if tool:
+                args = [sys.executable, "-u", str(ROOT / "main.py"), tool]
+            else:
+                phone = self.phone if self.mode in ("paired", "simulate") else None
+                args = command(self.mode, self.measure.get(), profile=self.profile, phone=phone)
+        except ValueError as exc:
+            self.write(str(exc))
+            return
         self.busy = True
         self.start.configure(state="disabled")
-        self.write("Starting " + MODES[self.mode][1])
+        self.write("Starting " + (tool or MODES[self.mode][1]))
         threading.Thread(target=self.worker, args=(args,), daemon=True).start()
 
     def worker(self, args):
