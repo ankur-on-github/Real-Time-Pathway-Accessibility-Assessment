@@ -49,6 +49,9 @@ The sequence below is the working order. The session ranges are estimates for th
 | M15 | [Camera geometry and scale](m15/README.md) | Research runs complete, field checks pending | M11, M12 | Evaluated |
 | M16 | [Outdoor benchmarking](m16/README.md) | Experiments complete, field checks pending | M11, M12 | Evaluated |
 | M17 | [Outdoor classification](m17/README.md) | Evaluated offline, scene transfer failed | M16 | Evaluated |
+| M18 | [Vision performance](m18/README.md) | Verified on simulation | M17 | Complete |
+| M19 | [Authenticated decisions](android.md) | Android tested with simulated input | M8 | Complete |
+| M20 | Desktop and local deployment | In progress | M18, M19 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -71,7 +74,7 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 
 - [x] **M18.1** Establish a repeatable timing and output comparison on simulated layouts and outdoor image pairs.
 - [x] **M18.2** Optimise change detection and route search. Require equivalent masks and routes.
-- [ ] **M18.3** Run the authenticated viewer and regression suite. Keep M17 offline.
+- [x] **M18.3** Run the authenticated viewer and regression suite. Keep M17 offline.
 
 ### M19 Cryptography and network security
 
@@ -88,6 +91,10 @@ Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images,
 Faculty submission tasks are deferred until requirements arrive.
 
 ### M20 Application interface and deployment
+
+- [ ] **M20.1** Provide one desktop entry point for the authenticated demo, camera and audit verification.
+- [ ] **M20.2** Connect approved camera profiles, Android display settings and offline tools.
+- [ ] **M20.3** Build and validate a local classroom distribution from tracked files only.
 
 ### M21 Testing, documentation and final presentation
 
@@ -118,7 +125,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M18.3 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M20.1 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -397,5 +404,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M17.6 | Reproduced all counts and 512 layout regressions. No live classifier override. | M18.1 |
 | 29 Dec 2026 | M18.1 | Timed 24 real image pairs and 16 simulated grid cases. | M18.2 |
 | 29 Dec 2026 | M18.2 | All output hashes matched. 150 randomised routes matched BFS. | M18.3 |
+| 29 Dec 2026 | M18.3 | 648 displays in 60 seconds, 164 tests passed, 512 layouts matched. | M20.1 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

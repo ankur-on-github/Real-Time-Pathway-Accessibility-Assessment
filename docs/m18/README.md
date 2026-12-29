@@ -19,3 +19,9 @@ Run `python profile_vision.py` for the [comparison](comparison.json). Pairwise c
 | Simulated route | 42.35 ms | 6.02 ms |
 
 The before and after hashes agree on all three workloads. A separate 150-case randomised check compares each route with exhaustive breadth-first search, including tied widths and single-row or single-column maps. These short runs do not measure end-to-end display delay.
+
+## M18.3 Integrated viewer
+
+Run `python main.py simulate --benchmark` then `python main.py verify --simulate`. The [60-second window](viewer.json) on this machine included 648 fresh displays (10.8/s) and 155.6 ms median and 201.4 ms p95 delay. No pauses or pre-display expiries occurred. The full session verified 651 audit events including shutdown and assessments outside the scoring window. This was a simulated camera with the 70 cm profile, 10 cm margins, 5 cm grid and no AI veto or phone. It measures end-to-end laptop software delay, excluding physical sensor and monitor delays.
+
+All 164 tests passed. The 160 paired and 352 perturbed M13 layouts matched their prior aggregate counts for every method. Do not infer field readiness or attribute the entire difference from M8 timing to this optimisation. M5.2 remains pending.
