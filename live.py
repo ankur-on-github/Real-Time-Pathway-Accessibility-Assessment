@@ -1,5 +1,8 @@
 """Live fixed-camera review. No frames are written to disk."""
 import argparse
+from io import BytesIO
+import json
+from src.live_guard import LiveGuard, prepare
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
 import os
@@ -130,7 +133,7 @@ class Session:
         self.setup, self.ref, self.settings = setup, ref, settings
         self.alignment = Alignment(ref)
 
-    def process(self, sample, timings=None, *, status_only=False):
+    def process(self, sample, timings=None, *, status_only=False, outcome=None):
         start = now()
         if sample.rgb.shape != self.ref.shape:
             return "Resolution changed", None
@@ -143,6 +146,8 @@ class Session:
                                   f"{self.setup.setup_id[:24]}    /    Frame {sample.number}", timings=timings, **self.settings)
         if decision["cause"] == "hidden_camera":
             return decision["reason"], None
+        if outcome is not None:
+            outcome["status"] = decision["status"]
         if status_only:
             return None, decision["status"]
         return None, cv2.cvtColor(np.asarray(page), cv2.COLOR_RGB2BGR)
@@ -204,16 +209,23 @@ class LivePredictor:
 
 
 def run(args):
+    folder, config, data = prepare(args)
+    with LiveGuard(folder, config, MAX_AGE) as guard:
+        return display(args, guard, data)
+
+
+def display(args, guard, data):
     settings = dict(width=args.width, margin=args.margin, cell=args.cell, extra_error=args.extra_error)
     session = None
     if args.setup:
-        session = Session(Calibration.load(args.setup), np.asarray(read_image(args.empty)), settings)
+        setup = Calibration(**json.loads(data["setup"]))
+        session = Session(setup, np.asarray(read_image(BytesIO(data["empty"]))), settings)
     test = session is None
     size = session.setup.image_size if session else None
     source = SimulatedCamera if args.simulate else Camera
     camera = source(args.camera, size)
     if args.model:
-        settings["predictor"] = LivePredictor(args.model)
+        settings["predictor"] = LivePredictor(BytesIO(data["model"]))
         settings["change_only"] = args.change_only
     pool = ThreadPoolExecutor(max_workers=1)
     camera.thread.start()
@@ -226,18 +238,21 @@ def run(args):
     recovery = None
     pauses = 0
     try:
-        cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
+        if not args.headless:
+            cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
 
         def click(event, x, y, flags, param):
             if (event == cv2.EVENT_LBUTTONDOWN and calibration is not None
                     and 0 <= x < 640 and 0 <= y < 480 and len(clicks) < 4):
                 clicks.append((x,y))
 
-        cv2.setMouseCallback(WINDOW, click)
+        if not args.headless:
+            cv2.setMouseCallback(WINDOW, click)
         while not args.seconds or now()-start < args.seconds:
             if args.benchmark and ((warm and now()-warm >= 60) or (not warm and now()-start > 15)):
                 break
             fresh = None
+            verified = False
             sample = camera.latest
             if stale(sample, now()):
                 shown = pending = calibration = recovery = None
@@ -245,7 +260,7 @@ def run(args):
                     paused = "Input stale or disconnected"
                 page = panel(paused or camera.error)
             elif calibration is not None:
-                page = panel("Click far left, far right, near right, near left. Enter accepts. C restarts.",
+                page = panel("Far L, far R, near R, near L. Enter approves this session. C resets.",
                              calibration)
                 for point in clicks:
                     cv2.circle(page, point, 5, (0,180,255), -1)
@@ -270,15 +285,16 @@ def run(args):
                     print("Synthetic" if args.simulate else "Diagnostic only", sample.rgb.shape, flush=True)
             else:
                 if pending and pending.done():
-                    reason, result = pending.result()
+                    reason, result, packet = pending.result()
                     pending = None
                     if reason:
                         paused, shown = reason, None
                         pauses += 1
                         if reason not in ("Camera moved", "Resolution changed"):
                             recovery = Recovery()
-                    elif not stale(submitted, now()):
-                        shown = (submitted, result)
+                    elif result is not None and not stale(submitted, now()):
+                        status = guard.accept(submitted, result, packet)
+                        shown = (submitted, result) if status != "unavailable" else None
                         completed += 1
                         fresh = (submitted, timings)
                     else:
@@ -286,19 +302,27 @@ def run(args):
                 if not pending and not paused and sample.number != last:
                     submitted, last = sample, sample.number
                     timings = {}
-                    pending = pool.submit(session.process, sample, timings)
+                    pending = pool.submit(guard.process, session, sample, timings)
                 if not shown or stale(shown[0], now()):
                     page = panel(paused or "Waiting for a fresh assessment")
                 elif test:
                     page = panel(f"DIAGNOSTIC ONLY   /   No measured scale   /   Processed frame {shown[0].number}",
                                  None if args.private else shown[0].rgb)
                 else:
+                    verified = True
                     page = shown[1].copy()
             cv2.rectangle(page, (0,562), (1120,600), (63,45,19), -1)
-            cv2.putText(page, "R  reconnect and recheck     C  recalibrate empty view     Q  close",
-                        (22,588), cv2.FONT_HERSHEY_SIMPLEX, .56, (240,245,245), 1)
-            cv2.imshow(WINDOW, page)
-            key = cv2.waitKey(15) & 255
+            footer = (f"TLS 1.3  |  Signature verified  |  Audit #{guard.audit.count}" if verified else
+                      "TLS 1.3  |  No verified guidance")
+            mode = "SIMULATION" if args.simulate else "CAMERA"
+            cv2.putText(page, f"{mode}    {footer}    /    R reconnect    Q quit",
+                        (22,588), cv2.FONT_HERSHEY_SIMPLEX, .56, (135,240,195), 1, cv2.LINE_AA)
+            if args.headless:
+                sleep(.015)
+                key = -1
+            else:
+                cv2.imshow(WINDOW, page)
+                key = cv2.waitKey(15) & 255
             if args.benchmark and fresh:
                 frame, metrics = fresh
                 displayed = now()
@@ -308,9 +332,10 @@ def run(args):
                     rows.append(dict(frame=frame.number, seconds=displayed-warm,
                                      delay_ms=(displayed-frame.at)*1000,
                                      expired=stale(frame, displayed), **metrics))
-            if key in (27, ord("q")) or cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+            if key in (27, ord("q")) or (not args.headless and cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1):
                 break
             if key == ord("r"):
+                guard.restart()
                 camera.close()
                 camera = source(args.camera, size)
                 camera.thread.start()
@@ -318,7 +343,7 @@ def run(args):
                 paused, last = "", 0
                 if test:
                     session = None
-            if key == ord("c") and not stale(sample, now()) and not args.private:
+            if key == ord("c") and not stale(sample, now()) and not args.private and not args.simulate and not args.setup:
                 if test and not args.ground:
                     paused = "Restart with --ground WIDTH LENGTH in cm"
                     shown = pending = None
@@ -335,6 +360,7 @@ def run(args):
                     if ground is None:
                         raise ValueError("Provide --ground WIDTH LENGTH to calibrate")
                     setup = Calibration("live", (w,h), points, *ground)
+                    guard.approve_calibration(setup, calibration)
                     session = Session(setup, calibration, settings)
                     size, test, paused = setup.image_size, False, ""
                 except ValueError as exc:
@@ -342,11 +368,12 @@ def run(args):
                 calibration = None
     finally:
         end = now()
+        if not args.headless:
+            cv2.destroyAllWindows()
         camera.close()
         pool.shutdown(wait=True, cancel_futures=True)
         if args.model:
             settings["predictor"].close()
-        cv2.destroyAllWindows()
         print("Fresh assessments", completed, "Last pause", paused or "none")
     if args.benchmark:
         settings["ai_epoch"] = getattr(settings.pop("predictor", None), "epoch", None)
@@ -358,9 +385,11 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--folder", type=Path)
+    parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--camera", type=int)
     parser.add_argument("--setup", type=Path)
-    parser.add_argument("--change-only", action="store_true", help="Veto only newly lost AI support")
+    parser.add_argument("--change-only", action="store_true", default=None, help="Veto only newly lost AI support")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--empty", type=Path)
     parser.add_argument("--ground", nargs=2, type=float, metavar=("WIDTH", "LENGTH"))
@@ -368,9 +397,11 @@ def main():
     parser.add_argument("--simulate", action="store_true", help="Use a paced synthetic camera")
     parser.add_argument("--benchmark", action="store_true", help="Measure 60 seconds after warmup")
     parser.add_argument("--private", action="store_true", help="Hide diagnostic camera image")
-    for key, default in [("width",70), ("margin",10), ("cell",5), ("extra-error",0)]:
-        parser.add_argument("--"+key, type=float, default=default)
+    for key in ("width", "margin", "cell", "extra-error"):
+        parser.add_argument("--"+key, type=float)
     args = parser.parse_args()
+    if not np.isfinite(args.seconds) or args.seconds < 0:
+        parser.error("Invalid duration")
     if args.change_only and not args.model:
         parser.error("--change-only needs --model")
     if args.simulate and (args.setup or args.empty):

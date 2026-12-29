@@ -60,4 +60,4 @@ Complete the [independent scale checks](field-check.md), compare detected obstac
 
 [Mobile Path Passability](https://huggingface.co/datasets/VasilchikovAV/Mobile_path_passability_dataset) supplied earlier exploratory samples. [Seoul Sidewalk Accessibility](https://zenodo.org/records/22908353) was reviewed for measured widths. Neither dataset supplies the ten reported results. All reported maps use locally generated fixtures. The [planner](roadmap.md#data-available-when-needed) records other resources considered.
 
-Use the [setup instructions](../README.md#setup-and-first-run). Run `python main.py compare` for the tables and plots, `python main.py` for the replay, and `python main.py walkthrough` for the offline presentation. Timing varies by machine.
+Use the [setup instructions](../README.md#setup-and-first-run). Run `python main.py compare` for the tables and plots, `python main.py demo` for the replay, and `python main.py walkthrough` for the offline presentation. Timing varies by machine.

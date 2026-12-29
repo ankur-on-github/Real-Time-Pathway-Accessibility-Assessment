@@ -1,4 +1,4 @@
-"""Single entry point for the fixed-camera prototype. Defaults to synthetic replay."""
+"""Single entry point for the fixed-camera prototype. Defaults to authenticated simulation."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -19,6 +19,8 @@ COMMANDS = {
     "evidence": ("run_evidence.py",),
     "section": ("photo_section.py",),
     "segment": ("segment.py",),
+    "pair": ("secure_live.py", "pair"),
+    "verify": ("secure_live.py", "verify"),
     "live": ("live.py",),
     "simulate": ("live.py", "--simulate"),
     "walkthrough": ("walkthrough.py",),
@@ -28,7 +30,7 @@ COMMANDS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=COMMANDS, nargs="?", default="demo")
+    parser.add_argument("mode", choices=COMMANDS, nargs="?", default="simulate")
     parser.add_argument("options", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     script, *defaults = COMMANDS[args.mode]

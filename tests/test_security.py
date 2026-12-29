@@ -122,3 +122,62 @@ class SecurityTests(unittest.TestCase):
             self.assertEqual(monitor(wire, receiver, audit, True), 1)
         self.assertIsNone(receiver.current)
         self.assertEqual([c.args[0] for c in audit.append.call_args_list], ["passable", "unavailable"])
+
+    def test_preview_bound_to_signed_message(self):
+        from time import monotonic
+        from types import SimpleNamespace
+        import numpy as np
+        from secure_live import enrol
+        from src.live_guard import LiveGuard
+
+        class Scene:
+            def process(self, sample, timings, outcome):
+                outcome["status"] = "passable"
+                return None, np.zeros((12, 12, 3), np.uint8)
+
+        folder = self.root / "preview"
+        enrol(folder, {}, {})
+        with LiveGuard(folder, "approved", 1) as guard:
+            sample = SimpleNamespace(number=1, at=monotonic())
+            _, page, record = guard.process(Scene(), sample, {})
+            page[0, 0] = 123
+            with self.assertRaises(ValueError):
+                guard.accept(sample, page, record)
+            self.assertIsNone(guard.receiver.current)
+            page.fill(0)
+            self.assertEqual(guard.accept(sample, page, record), "passable")
+            guard.restart()
+            with self.assertRaises(ValueError):
+                guard.accept(sample, page, record)
+
+    def test_standard_viewer_requires_approved_inputs(self):
+        import live
+        from unittest.mock import patch
+        from secure_live import enrol
+        folder = self.root / "signed"
+        enrol(folder, dict(simulate=True, camera=0, width=70, margin=10, cell=5, extra_error=0), {})
+        with patch("live.Camera") as camera, patch("live.SimulatedCamera") as simulation, patch("sys.stderr"):
+            for args in (["--setup", "missing", "--empty", "missing"],
+                         ["--simulate", "--width", "95"]):
+                with patch("sys.argv", ["live.py", "--folder", str(folder), *args]):
+                    with self.assertRaises(SystemExit):
+                        live.main()
+            camera.assert_not_called()
+            simulation.assert_not_called()
+
+    def test_default_and_simulation_use_guard(self):
+        from unittest.mock import patch
+        import main
+        import live
+        with patch("sys.argv", ["main.py"]), patch("main.subprocess.call") as launch:
+            main.main()
+            self.assertEqual(Path(launch.call_args.args[0][1]).name, "live.py")
+            self.assertIn("--simulate", launch.call_args.args[0])
+        with patch("pathlib.Path.home", return_value=self.root), patch("sys.argv", [
+                "live.py", "--simulate", "--headless", "--seconds", "2"]):
+            live.main()
+        folder = self.root / ".pathway-simulation"
+        log, = (folder / "events").glob("*.audit")
+        records = [json.loads(line)["event"] for line in log.read_bytes().splitlines()]
+        self.assertIn("passable", records)
+        self.assertEqual(records[-1], "closed")

@@ -53,7 +53,7 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Proposed release plan
 
-These v1.0 headings are provisional. Approach A is selected for M19. See the [security options](security-options.md). M19 can start independently. Coordinate contributions through the [contribution guide](../CONTRIBUTING.md).
+These v1.0 headings are provisional. Approach A is selected for M19. See the [security options](security-options.md). M19 verification is mandatory for the live viewer and simulation. Coordinate contributions through the [contribution guide](../CONTRIBUTING.md).
 
 ### M17 Accessibility classification improvements
 
@@ -67,6 +67,7 @@ Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images,
 - [x] **M19.2** Authenticate live decisions over mutual TLS and reject stale or mismatched results.
 - [x] **M19.3** Protect minimal audit events with a hash chain and separate signed checkpoints.
 - [x] **M19.4** Connect secure mode to the existing camera pipeline and test the full flow in simulation.
+- [x] **M19.5** Require verification for the full live viewer and default simulation. Bind each preview to its signed decision and expose audit verification in the launcher.
 
 Faculty submission tasks are deferred until requirements arrive.
 
@@ -369,5 +370,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M19.2 | Pair camera and display over mutual TLS and validate signed decisions (tests passed) | M19.3 |
 | 29 Dec 2026 | M19.3 | Chain minimal display events and verify signed checkpoints (tests passed) | M19.4 |
 | 29 Dec 2026 | M19.4 | Integrate secure camera and display with simulated and trained model runs (tests passed) | Faculty requirements |
+| 29 Dec 2026 | M19.5 | Require authenticated live previews and provide a [demo](../README.md#secure-live-mode) | Field validation deferred |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

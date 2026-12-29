@@ -38,10 +38,10 @@ def context(folder, server):
     return ctx
 
 
-def message(key, session, config, sample, status):
+def message(key, session, config, sample, status, *, preview=None):
     # Explicit allowlist. No frame, coordinates, location or file names on the wire.
     return sign(key, "route-v1", dict(session=session, config=config, seq=sample.number,
-                                     capture=sample.at, status=status))
+                                     capture=sample.at, status=status, preview=preview))
 
 
 class Receiver:
@@ -51,10 +51,11 @@ class Receiver:
         self.max_age, self.last = max_age, 0
         self.current = None
 
-    def accept(self, record, now):
+    def accept(self, record, now, *, preview=None):
         self.current = None
         data = verify(self.key, "route-v1", record)
-        if (not isinstance(data, dict) or set(data) != {"session", "config", "seq", "capture", "status"}
+        if (not isinstance(data, dict) or set(data) != {"session", "config", "seq", "capture", "status", "preview"}
+                or data["preview"] != preview
                 or data["session"] != self.session or data["config"] != self.config
                 or type(data["seq"]) is not int or data["seq"] <= self.last
                 or type(data["capture"]) not in (int, float)

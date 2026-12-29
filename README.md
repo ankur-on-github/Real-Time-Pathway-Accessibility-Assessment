@@ -8,7 +8,7 @@ Ankur Yadav and Rishav Kumar
 
 **[Open the project planner](docs/roadmap.md)** · [Next session](docs/roadmap.md#next-session) · [Field tests](docs/roadmap.md#field-tests) · [Session log](docs/roadmap.md#session-log)
 
-[Setup and first run](#setup-and-first-run) · `python main.py` runs an offline example.
+[Setup and first run](#setup-and-first-run) · Double-click **Open Secure Demo.cmd** or use `python main.py` for the authenticated simulation.
 
 Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. The timing card reports the earlier default benchmark.
 
@@ -72,9 +72,9 @@ The local `results/benchmark-…/` folder contains a summary and per-frame timin
 
 Double-click **Open Live Camera.cmd** for a webcam diagnostic. This exercises the route pipeline with temporary geometry and suppresses all clearance advice. No frames are written to disk. Press Q to close and R to reconnect and recheck alignment.
 
-- For a measured setup run `python live.py --setup setup.json --empty empty.png`. Keep the fixed camera, crop and resolution unchanged. Use `--camera 1` to select a second device.
+- For a measured setup [pair the inputs](#secure-live-mode) first, then run `python live.py --setup setup.json --empty empty.png`. Keep the fixed camera, crop and resolution unchanged. Use `--camera 1` during pairing to select a second device.
 - To calibrate in memory, run `python live.py --ground 180 300` using your actual rectangle width and length in cm. Press C on an empty view. Click far left, far right, near right and near left, then Enter. C restarts selection. Recalibration reuses the specified dimensions. Do not include obstacles in the reference.
-- The newest frame replaces older waiting frames. A stale view or result expires after one second. Camera movement, missing landmarks or a changed resolution pause the display. Temporary landmark loss requires three consecutive alignment matches to resume. For a camera shift or stale input, restore the original view and press R or recalibrate with C. Alignment relies on distributed background features and can fail in both directions. Do not use this prototype for navigation.
+- The newest frame replaces older waiting frames. A stale view or result expires after one second. Camera movement, missing landmarks or a changed resolution pause the display. Temporary landmark loss requires three consecutive alignment matches to resume. For a camera shift or stale input, restore the original view and press R. Re-pair saved calibrations after changes. Alignment relies on distributed background features and can fail in both directions. Do not use this prototype for navigation.
 
 ## M8.1 · Replay a recorded video
 
@@ -294,7 +294,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover
 ```
 
-Use `.venv/bin/python` on Linux and macOS. The default command records a synthetic video, replays it and prints the path to the annotated MP4. It requires no webcam, downloads or weights after installation. The fixed-camera path runs on CPU. The separate uncalibrated photo experiment uses `requirements-depth.txt`, optional CUDA and model weights.
+Use `.venv/bin/python` on Linux and macOS. The default command opens the authenticated simulation. Use `python main.py demo` to generate an offline replay MP4. It requires no webcam, downloads or weights after installation. The fixed-camera path runs on CPU. The separate uncalibrated photo experiment uses `requirements-depth.txt`, optional CUDA and model weights.
 
 Use `python main.py calibration` for the calibration example, `scenes` or `limits` for paired images, `simulate` for the moving obstacle, `compare` for the development report, and `live` to open the webcam. Pass options after a mode, for example `python main.py simulate --benchmark`.
 
@@ -312,14 +312,23 @@ Anyone can pick up a ready task. Check open issues and pull requests first, then
 
 ## Secure live mode
 
-Run these commands in the active project environment. Pair once in a new private folder outside the repository. Use a different folder for each approved configuration.
+Every live or simulated camera assessment requires an approved configuration, mutual TLS, a fresh signed decision matching the preview, and a successful audit write. The footer shows verification status. Press **Q** to exit and check the signed audit checkpoint.
+
+For the classroom demo, run **Open Secure Demo.cmd**. The equivalent commands are
 
 ```powershell
-python secure_live.py pair --simulate
-python secure_live.py run --seconds 10
-python secure_live.py verify
+python main.py simulate
+python main.py verify --simulate
 ```
 
-For a fixed camera, replace `--simulate` with `--setup setup.json --empty empty.png --width 70 --margin 10` during pairing. Supply the same setup and empty image files on run. If using an M11 checkpoint, supply `--model best.pt` on both commands. Use `--folder PATH` on all three commands for a custom pairing directory. The default is `.pathway-secure` in your home folder. Press Q to close or use `--headless` for a timed console run.
+The built-in simulation creates its own pairing under `.pathway-simulation` in your home folder on first use. Webcam diagnostics use `.pathway-diagnostic`. Diagnostics suppress guidance until you explicitly approve the session calibration with Enter. The saved calibration path requires prior pairing. Use a fresh private folder outside the repository for each configuration.
 
-Only approve trusted inputs. Two processes on this computer exchange signed statuses over mutual TLS. Keep the pairing directory private. Local keys and checkpoints depend on OS permissions. Someone with control of that directory can replace trust material or roll back both logs and checkpoints. No raw frames are transmitted or saved by this mode. Audit statuses are stored in plaintext. Other entry points retain their original behaviour. This prototype has no physical clearance validation.
+```powershell
+python main.py pair --setup setup.json --empty empty.png --width 70 --margin 10 --folder "$HOME/paired-camera"
+python main.py live --setup setup.json --empty empty.png --folder "$HOME/paired-camera"
+python main.py verify --folder "$HOME/paired-camera"
+```
+
+If using a trained checkpoint, supply `--model datasets/model/best.pt` at pairing and launch. For a custom synthetic profile, pair with `--simulate` and use `main.py simulate` with the same folder. Never approve unfamiliar inputs. To run without a window, add `--headless --seconds 10`.
+
+The full viewer uses two local TLS endpoints in one process. The compact `secure_live.py run` viewer uses two processes. Only signed status metadata crosses the connection, including a preview digest in the full viewer. Keys and checkpoints rely on OS permissions. Full control of the pairing directory permits trust replacement or rollback. Audit statuses are plaintext. Offline analysis, replay and training are separate research tools. Verification cannot establish physical safety.

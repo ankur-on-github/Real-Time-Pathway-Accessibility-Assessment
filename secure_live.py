@@ -1,4 +1,4 @@
-"""Run the opt-in M19 local camera and authenticated status display."""
+"""Pair devices, verify logs or run the compact authenticated status display."""
 import argparse
 from io import BytesIO
 import json
@@ -17,17 +17,10 @@ import numpy as np
 from calibrate import Calibration, read_image
 from live import Camera, MAX_AGE, Session, SimulatedCamera, panel, stale
 from src.audit import Audit, check
-from src.channel import context, message, pair, Receiver
-from src.security import (approve, checked_inputs, digest, encode, generate,
+from src.channel import context, message, Receiver
+from src.live_guard import enrol
+from src.security import (checked_inputs, digest, encode,
                           manifest, private, public)
-
-
-def enrol(folder, profile, paths):
-    approve(folder, profile, paths)
-    pair(folder)
-    generate(folder, "audit")
-    for sub in ("events", "checkpoints"):
-        (folder / sub).mkdir(mode=0o700)
 
 
 def producer(sock, folder, paths, seconds):
@@ -156,22 +149,26 @@ def run(folder, paths, seconds, headless):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["pair", "run", "verify"])
-    parser.add_argument("--folder", type=Path, default=Path.home() / ".pathway-secure")
+    parser.add_argument("--folder", type=Path)
     parser.add_argument("--simulate", action="store_true")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--seconds", type=float, default=0)
     parser.add_argument("--camera", type=int)
+    parser.add_argument("--cell", type=float)
+    parser.add_argument("--extra-error", type=float)
+    parser.add_argument("--change-only", action="store_true")
     parser.add_argument("--width", type=float)
     parser.add_argument("--margin", type=float)
     for name in ("setup", "empty", "model"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
-    folder = args.folder.resolve()
+    demo_verify = args.action == "verify" and args.simulate
+    folder = (args.folder or Path.home() / (".pathway-simulation" if demo_verify else ".pathway-secure")).resolve()
     if folder.is_relative_to(Path(__file__).resolve().parent):
         parser.error("Store pairing material outside the project.")
     paths = {k: getattr(args, k) for k in ("setup", "empty", "model") if getattr(args, k)}
-    if args.action != "pair" and (args.simulate or any(v is not None for v in
-                                                      (args.camera, args.width, args.margin))):
+    if args.action != "pair" and ((args.simulate and not demo_verify) or args.change_only or any(v is not None for v in
+                                                      (args.camera, args.width, args.margin, args.cell, args.extra_error))):
         parser.error("Use a new pairing folder for a different camera or profile.")
     if args.action == "pair":
         if args.simulate and ("setup" in paths or "empty" in paths):
@@ -182,7 +179,14 @@ def main():
         margin = 10 if args.margin is None else args.margin
         if not (math.isfinite(width) and math.isfinite(margin) and width > 0 and margin >= 0):
             parser.error("Invalid chair width or margin.")
-        enrol(folder, dict(width=width, margin=margin, cell=5, extra_error=0,
+        cell = 5 if args.cell is None else args.cell
+        error = 0 if args.extra_error is None else args.extra_error
+        if not (math.isfinite(cell) and cell > 0 and math.isfinite(error) and error >= 0):
+            parser.error("Invalid grid size or error.")
+        if args.change_only and not args.model:
+            parser.error("--change-only requires --model")
+        enrol(folder, dict(width=width, margin=margin, cell=cell, extra_error=error,
+                           change_only=args.change_only,
                            simulate=args.simulate, camera=args.camera or 0), paths)
         print("Paired", folder)
     elif args.action == "run":
