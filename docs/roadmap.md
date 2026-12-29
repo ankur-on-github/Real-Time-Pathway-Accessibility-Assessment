@@ -52,6 +52,7 @@ The sequence below is the working order. The session ranges are estimates for th
 | M18 | [Vision performance](m18/README.md) | Verified on simulation | M17 | Complete |
 | M19 | [Authenticated decisions](android.md) | Android tested with simulated input | M8 | Complete |
 | M20 | [Desktop and local deployment](m20/README.md) | Clean Windows run tested | M18, M19 | Complete |
+| M21 | [Classroom review](m21/README.md) | Software checked, field and submission tasks pending | M20 | In progress |
 
 **First integrated prototype** comes at M7. **Final project** includes the live experiment, the comparison with summed free space and the report. If time is short, preserve the measured trials and report. Use a recorded demonstration if necessary and describe any missing live capability honestly.
 
@@ -99,7 +100,7 @@ Faculty submission tasks are deferred until requirements arrive.
 ### M21 Testing, documentation and final presentation
 
 - [x] **M21.1** Refresh the offline walkthrough and project report from verified evidence.
-- [ ] **M21.2** Check the complete software suite and the shareable classroom build.
+- [x] **M21.2** Check the complete software suite and the shareable classroom build.
 - [ ] **M21.3** Add physical results and complete faculty-specific submissions when available.
 
 ## Already working
@@ -129,7 +130,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M21.2 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M21.3 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -413,5 +414,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M20.2 | Checked all five launcher views and phone restrictions. | M20.3 |
 | 29 Dec 2026 | M20.3 | Clean install verified 35 assessments. 162 tests passed, four optional skips. | M21.1 |
 | 29 Dec 2126 | M21.1 | Decoded 53-second presentation and retained shorter version. | M21.2 |
+| 29 Dec 2126 | M21.2 | 167 tests passed. Clean archive and 212 video frames verified. | M21.3 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
