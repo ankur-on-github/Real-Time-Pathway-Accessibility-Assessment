@@ -81,6 +81,16 @@ class PhoneTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             view.accept(self.link.response("d", 4), "d", 0, 0)
 
+    def test_near_expiry_cannot_flash_back_on_screen(self):
+        view = Display(self.trust)
+        self.publish()
+        self.assertEqual(view.accept(self.link.response("a", 1), "a", 0, .01), "passable")
+        self.publish(age=.90)
+        self.assertEqual(view.accept(self.link.response("b", 2), "b", 0, .01), "unavailable")
+        self.assertEqual(view.accept(self.link.response("c", 3), "c", 0, .01), "unavailable")
+        self.publish()
+        self.assertEqual(view.accept(self.link.response("d", 4), "d", 0, .01), "passable")
+
     def test_signature_profile_and_binding(self):
         self.publish()
         packet = self.link.response("a", 1)

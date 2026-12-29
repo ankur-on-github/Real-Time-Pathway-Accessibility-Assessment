@@ -54,4 +54,19 @@ For a measured camera, replace `simulate` with `live` and include the paired `--
 - Both devices retain their own private keys. The package contains receiver code and public trust data. Both endpoints require TLS 1.3 and authenticate the peer. One paired display connects at a time.
 - Each reply signs a fresh phone challenge, session, profile digest, sequence, status and remaining capture lifetime with Ed25519. The phone subtracts the entire round trip from that lifetime. Monotonic clocks need no synchronisation. Certificate checks require correct calendar dates.
 - Only verified and audited results feed the display. Multiple polls may refer to one camera assessment. Laptop logs cannot establish that a person saw a particular update.
-- Testing used separate processes on laptop TCP loopback. Physical Android operation, wireless latency, screen lock and background behaviour remain unverified. M5.2 remains pending.
+- The receiver withdraws guidance with less than 150 ms of remaining lifetime. It applies the same limit to incoming replies to avoid briefly redisplaying an expiring decision.
+
+## Android Wi-Fi test
+
+On 29 December 2026 a physical Android handset connected to the laptop hotspot. The laptop ran simulated vision input. The handset ran the packaged Termux client. Each session used the same paired certificates with a new connection. Counts below come from the laptop assessment counter, the handset's verified reply counter and the signed audit check.
+
+| Run | Fresh assessments | Verified phone replies | Verified audit events |
+| --- | ---: | ---: | ---: |
+| Initial connection | 166 | 206 | 167 |
+| Reconnection | 95 | 113 | 96 |
+| Three-second pause before fix | 82 | 85 | 83 |
+| Repeat after fix | 104 | 122 | 105 |
+
+For the two pause tests, the test harness held the last published assessment from seconds 2 to 5 after the first poll while the laptop continued processing. The phone continued to poll. In the first test a nearly expired passable decision briefly returned. After the fix the phone withdrew guidance at reply 24, showed no intervening clearance, resumed at reply 48 and cleared again at shutdown at reply 122. All three classification states appeared on the handset.
+
+These are functional observations. Network latency, screen lock, background behaviour and independent physical clearance measurements remain unverified. M5.2 remains pending.

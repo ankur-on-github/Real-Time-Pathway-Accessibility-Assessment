@@ -69,7 +69,7 @@ Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images,
 - [x] **M19.4** Connect secure mode to the existing camera pipeline and test the full flow in simulation.
 - [x] **M19.5** Require verification for the full live viewer and default simulation. Bind each preview to its signed decision and expose audit verification in the launcher.
 - [x] **M19.6** Implement the [Android display](android.md) with mutual TLS and signed status replies. Verify the packaged receiver on laptop loopback.
-- [ ] **M19.6 field check** Pair a physical Android handset on a trusted private network. Test state changes, disconnects and expiry on the phone.
+- [x] **M19.6 field check** [Physical Android Wi-Fi test](android.md#android-wi-fi-test) with simulated input. Verified pairing, reconnection, withdrawal on expiry and shutdown, and recovery.
 
 Faculty submission tasks are deferred until requirements arrive.
 
@@ -104,7 +104,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. Check M19.6 on a physical Android handset when available. Await faculty submission requirements for M19. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Await faculty submission requirements for M19. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -374,5 +374,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M19.4 | Integrate secure camera and display with simulated and trained model runs (tests passed) | Faculty requirements |
 | 29 Dec 2026 | M19.5 | Require authenticated live previews and provide a [demo](../README.md#secure-live-mode) | Field validation deferred |
 | 29 Dec 2026 | M19.6 | [Phone display](android.md) verified 89 replies for 80 synthetic assessments in 9 seconds on TCP loopback | Physical Android check pending |
+| 29 Dec 2026 | M19.6 field check | [Four Android sessions](android.md#android-wi-fi-test), 526 verified replies. Fixed and retested near-expiry flicker. | M5.2 deferred |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

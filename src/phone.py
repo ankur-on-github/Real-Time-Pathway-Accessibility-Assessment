@@ -15,6 +15,7 @@ from .channel import identity
 from .security import digest, verify
 
 PURPOSE = "phone-status-v1"
+DISPLAY_RESERVE = .15  # Avoid re-showing a nearly expired decision between polls.
 STATES = ("passable", "uncertain", "blocked", "unavailable")
 
 
@@ -68,7 +69,7 @@ class Display:
         self.session, self.last = data["session"], data["seq"]
         # Entire round trip counts against the remaining laptop capture budget.
         self.deadline = started + data["ttl_ms"] / 1000
-        if started <= received < self.deadline:
+        if started <= received and self.deadline - received >= DISPLAY_RESERVE:
             self.state = data["status"]
         return self.state
 
@@ -87,7 +88,7 @@ def watch(wire, trust, render=show):
     try:
         while True:
             start = now()
-            if view.state != "unavailable" and view.deadline - start < .15:
+            if view.state != "unavailable" and view.deadline - start < DISPLAY_RESERVE:
                 view.state = "unavailable"
                 render(view.state, trust["simulation"], view.last)
                 previous = view.state
