@@ -1,0 +1,50 @@
+{
+  "splits": {
+    "train": {
+      "frames": 571,
+      "videos": 17,
+      "clear": 96,
+      "constrained": 475,
+      "clear_videos": 6,
+      "mixed_videos": 4,
+      "scenes": {
+        "outdoor_gravel_path": 74,
+        "outdoor_gravel_path_clear": 24,
+        "outdoor_gravel_path_low_object": 50,
+        "outdoor_passage_1": 178,
+        "outdoor_passage_2": 205,
+        "outdoor_wide_paved": 40
+      }
+    },
+    "val": {
+      "frames": 99,
+      "videos": 3,
+      "clear": 10,
+      "constrained": 89,
+      "clear_videos": 1,
+      "mixed_videos": 1,
+      "scenes": {
+        "outdoor_gravel_path_low_object": 36,
+        "outdoor_passage_1": 29,
+        "outdoor_passage_2": 34
+      }
+    },
+    "test": {
+      "frames": 143,
+      "videos": 4,
+      "clear": 29,
+      "constrained": 114,
+      "clear_videos": 2,
+      "mixed_videos": 1,
+      "scenes": {
+        "outdoor_gate_area": 46,
+        "outdoor_passage_1": 38,
+        "outdoor_passage_2": 59
+      }
+    }
+  },
+  "unique_rgb": 813,
+  "shared_videos": 0,
+  "shared_rgb": 0,
+  "mismatched_prepared": 0
+}

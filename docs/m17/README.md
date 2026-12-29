@@ -1,0 +1,22 @@
+# M17 | Outdoor visual classification
+
+[Planner](../roadmap.md) · [M16 baseline](../m16/report.md) · [Dataset details](../datasets.md)
+
+## M17.1 Data audit and protocol
+
+Run `python study_access.py` after preparing Mobile Path Passability. The [audit](audit.json) decoded all 813 outdoor images, checked their dimensions and compared each resized RGB array with the prepared split. All matched. No identical resized frames or source videos crossed splits. Nearby views of the same place can still recur.
+
+| Split | Frames | Clear | Constrained | Videos | Videos containing clear frames |
+|---|---:|---:|---:|---:|---:|
+| Train | 571 | 96 | 475 | 17 | 6 |
+| Validation | 99 | 10 | 89 | 3 | 1 |
+| Test | 143 | 29 | 114 | 4 | 2 |
+
+The M16 width rule missed every clear test frame. An alternative should consider scene appearance and obstacles throughout the image. Mobile supplies the relevant human labels. Seoul supplies survey widths and ETH3D supplies depth, so neither is a valid extra source of clear/constrained labels.
+
+### Protocol before model fitting
+
+- Compare a frozen ImageNet ResNet-18 embedding against a lower-cost gradient orientation descriptor. Use RGB images alone at inference. Never give the classifier filenames, video or scene IDs, human obstacle annotations, or target masks.
+- Fit class-balanced ridge classifiers with fixed regularisation on unit-length features. Produce one out-of-fold score per training frame by withholding its entire video. Choose the threshold and descriptor maximising pooled balanced accuracy subject to at most 15% false clears among constrained training frames. Break ties by fewer false clears. Include an always-constrained fallback.
+- Lock the choice before scoring validation or test. Report both descriptors, M16, counts, AUC and per-video variation. Repeat evaluation on unseen scene groups within training as a sensitivity check. Report failures even if the chosen rule loses. M16 already examined the test set, so the comparison is exploratory.
+- Keep the model offline. A human visual label does not measure wheelchair clearance. Leave M5.2 pending and keep live guidance unchanged.
