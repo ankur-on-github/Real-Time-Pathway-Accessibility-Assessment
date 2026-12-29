@@ -69,7 +69,7 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 
 ### M18 Final algorithm integration and optimisation
 
-- [ ] **M18.1** Establish a repeatable timing and output comparison on simulated layouts and outdoor image pairs.
+- [x] **M18.1** Establish a repeatable timing and output comparison on simulated layouts and outdoor image pairs.
 - [ ] **M18.2** Optimise change detection and route search. Require equivalent masks and routes.
 - [ ] **M18.3** Run the authenticated viewer and regression suite. Keep M17 offline.
 
@@ -118,7 +118,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M18.1 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M18.2 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -395,5 +395,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M17.4 | 143 test frames. Balanced accuracy 64.6%, false clears 2/114. | M17.5 |
 | 29 Dec 2026 | M17.5 | ResNet 49.0% pooled across held-out scene families. Keep offline. | M17.6 |
 | 29 Dec 2026 | M17.6 | Reproduced all counts and 512 layout regressions. No live classifier override. | M18.1 |
+| 29 Dec 2026 | M18.1 | Timed 24 real image pairs and 16 simulated grid cases. | M18.2 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
