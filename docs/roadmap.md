@@ -92,7 +92,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ### M20 Application interface and deployment
 
-- [ ] **M20.1** Provide one desktop entry point for the authenticated demo, camera and audit verification.
+- [x] **M20.1** Provide one desktop entry point for the authenticated demo, camera and audit verification.
 - [ ] **M20.2** Connect approved camera profiles, Android display settings and offline tools.
 - [ ] **M20.3** Build and validate a local classroom distribution from tracked files only.
 
@@ -125,7 +125,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M20.1 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M20.2 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -405,5 +405,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M18.1 | Timed 24 real image pairs and 16 simulated grid cases. | M18.2 |
 | 29 Dec 2026 | M18.2 | All output hashes matched. 150 randomised routes matched BFS. | M18.3 |
 | 29 Dec 2026 | M18.3 | 648 displays in 60 seconds, 164 tests passed, 512 layouts matched. | M20.1 |
+| 29 Dec 2026 | M20.1 | Exercised desktop controls and verified 1,220 events across eight sessions. | M20.2 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

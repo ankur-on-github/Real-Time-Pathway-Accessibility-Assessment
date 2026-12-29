@@ -8,7 +8,7 @@ Ankur Yadav and Rishav Kumar
 
 **[Open the project planner](docs/roadmap.md)** · [Next session](docs/roadmap.md#next-session) · [Field tests](docs/roadmap.md#field-tests) · [Session log](docs/roadmap.md#session-log)
 
-[Setup and first run](#setup-and-first-run) · Double-click **Open Secure Demo.cmd** or use `python main.py` for the authenticated simulation.
+[Setup and first run](#setup-and-first-run) · Double-click **Open Pathway.cmd** for the [desktop launcher](docs/m20/README.md), or use `python main.py` for the authenticated simulation.
 
 Run `python main.py walkthrough --width 70 --margin 10` for a 35-second offline presentation. The output stays under results. The timing card reports the earlier default benchmark.
 

@@ -6,6 +6,7 @@ import sys
 
 
 COMMANDS = {
+    "desktop": ("desktop.py",),
     "demo": ("replay.py", "--demo"),
     "calibration": ("calibrate.py", "--demo"),
     "scenes": ("map_ground.py", "--demo"),
