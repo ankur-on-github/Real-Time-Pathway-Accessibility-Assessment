@@ -53,13 +53,22 @@ The sequence below is the working order. The session ranges are estimates for th
 
 ## Proposed release plan
 
-These v1.0 headings are provisional. Review the [security options](security-options.md) first. M19 can start independently. Coordinate contributions through the [contribution guide](../CONTRIBUTING.md).
+These v1.0 headings are provisional. Approach A is selected for M19. See the [security options](security-options.md). M19 can start independently. Coordinate contributions through the [contribution guide](../CONTRIBUTING.md).
 
 ### M17 Accessibility classification improvements
 
 ### M18 Final algorithm integration and optimisation
 
-### M19 Additional modules including cryptography and network security
+### M19 Cryptography and network security
+
+Approach A covers options 1, 2 and 6. Keep raw footage local and exclude images, GPS and personal identifiers from decision messages and logs. Media encryption and anonymisation are outside this milestone.
+
+- [ ] **M19.1** Select a base paper and review 8 to 10 additional papers from the last five years.
+- [ ] **M19.2** Define the research gap, trust assumptions, key management, baselines and evaluation protocol.
+- [ ] **M19.3** Authenticate route decisions over TLS and withdraw obsolete guidance on expiry or configuration change.
+- [ ] **M19.4** Verify signed model and calibration manifests before use and bind their versions to each decision.
+- [ ] **M19.5** Record minimal decision events with chained digests and independently stored signed checkpoints.
+- [ ] **M19.6** Integrate and benchmark all three controls. Report invalid acceptances, valid rejections, withdrawal delay, verification overhead and log coverage separately from vision accuracy.
 
 ### M20 Application interface and deployment
 
@@ -92,7 +101,7 @@ These v1.0 headings are provisional. Review the [security options](security-opti
 
 ## Next session
 
-Continue from research/m12-vision-review. Select a security proposal for M19. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. Complete M19.1 for Approach A. Revisit M17 later and review M16 before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -357,3 +366,4 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | Planning | Outline M17 through M21 and compare security options | Selection pending |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
+| 29 Dec 2026 | M19 | Select Approach A and plan options 1, 2 and 6 | M19.1 |

@@ -2,7 +2,7 @@
 
 [Release plan](roadmap.md#proposed-release-plan) | [Contribution guide](../CONTRIBUTING.md)
 
-Proposals for M19. No module has been selected or implemented. Security work can begin independently of M17 and M18 using simulated route outputs. M5.2 remains pending.
+**Approach A selected for M19.** Options 1, 2 and 6 are planned. No security module has been implemented. The remaining options are alternatives. Security work can begin independently of M17 and M18 using simulated route outputs. M5.2 remains pending.
 
 ## Which problem should we solve?
 
