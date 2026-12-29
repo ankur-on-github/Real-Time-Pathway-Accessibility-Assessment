@@ -1,4 +1,5 @@
 import unittest
+from study_access import predict, scene_family
 from study_access import rank_auc, breakdown
 from study_access import held_out, choose, classify, metrics
 import numpy as np
@@ -58,3 +59,22 @@ class AccessTests(unittest.TestCase):
         self.assertEqual(result["false_clear"], 1)
         self.assertEqual(result["balanced_accuracy"], .5)
         self.assertEqual(sum(d["n"] for d in result["videos"]), 2)
+
+    def test_scene_variants_share_outer_fold(self):
+        for a, b in (("passage_1", "passage_2"), ("gravel_path_clear", "gravel_path_low_object")):
+            self.assertEqual(scene_family({"scene": "outdoor_"+a}), scene_family({"scene": "outdoor_"+b}))
+
+    def test_prediction_cannot_claim_physical_fit(self):
+        from unittest.mock import patch
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            photo = Path(tmp)/"photo.png"
+            Image.new("RGB", (60, 100)).save(photo)
+            recipe = {"selected": "hog", "training": {"hog": {"threshold": .4}}}
+            with patch("study_access.locked_model", return_value=(recipe, {"hog": (np.ones(1), 0)})), \
+                    patch("study_access.descriptors", return_value={"hog": np.ones((1, 1))}):
+                result = predict(photo)
+            self.assertEqual(result["visual_label"], "clear")
+            self.assertIn("No physical", result["scope"])

@@ -46,3 +46,11 @@ Run `python study_access.py evaluate` from the project root after M16 frame cach
 | Selected ResNet | 97.2% | 64.6% | 0.939 | 2/114 | 20/29 |
 
 The selected model ranks frames well but the operating threshold misses 20 of the 23 clear frames in a single passage video. It detects all six clear frames at the gate and mislabels one constrained frame there and one in the second passage. HOG made fewer false clears in this sample. Neither model has enough independent evidence for operational clearance. No test-set threshold adjustment was made.
+
+## M17.5 Scene sensitivity and offline prediction
+
+Run `python study_access.py sensitivity`. For each descriptor, hold out an entire training scene family (all passages, all gravel variants or wide paving). Use only remaining videos for inner threshold selection and refit on those remaining images. This sensitivity check uses training data only. No evaluation frames enter the fits.
+
+Run `python main.py visual-study --photo path/to/image.jpg` after fitting. The result is a visual label and ridge score, not a calibrated probability. The expected input is a portrait path photo similar to Mobile. The command uses a local model and saves no image.
+
+[Scene check](sensitivity.json) shows poor transfer. Across outer folds ResNet reached 49.0% balanced accuracy and made 128/475 false clear calls, all in the passage fold. With gravel withheld, inner folds selected the all-constrained fallback. Wide paving had no clear detections. HOG reached 25.3%. Pooling here combines different fitted models. These three scene families are too few to estimate performance on new locations reliably.

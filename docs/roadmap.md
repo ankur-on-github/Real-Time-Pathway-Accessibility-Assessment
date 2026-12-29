@@ -63,7 +63,7 @@ These v1.0 headings are provisional. Approach A is selected for M19. See the [se
 - [x] **M17.2** Extract frozen visual features from real outdoor frames and verify reproducibility.
 - [x] **M17.3** Fit and select a classifier with training videos held out in turn.
 - [x] **M17.4** Evaluate locked models against M16 and inspect errors by video.
-- [ ] **M17.5** Test sensitivity to new scenes and add offline image inference.
+- [x] **M17.5** Test sensitivity to new scenes and add offline image inference.
 - [ ] **M17.6** Reproduce the comparison, run route regressions and decide whether integration is justified.
 
 ### M18 Final algorithm integration and optimisation
@@ -113,7 +113,7 @@ Faculty submission tasks are deferred until requirements arrive.
 
 ## Next session
 
-Continue from research/m12-vision-review. M17.5 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
+Continue from research/m12-vision-review. M17.6 next. Await faculty submission requirements for M19. Review outdoor results before any deployment. Keep M5.2 deferred and M12.8 personal submission pending.
 
 ### M5.2 · Prove the scale in a real scene
 
@@ -388,5 +388,6 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M17.2 | 813 outdoor feature pairs checked on CUDA and CPU. | M17.3 |
 | 29 Dec 2026 | M17.3 | ResNet selected on 17 training folds. Threshold frozen. | M17.4 |
 | 29 Dec 2026 | M17.4 | 143 test frames. Balanced accuracy 64.6%, false clears 2/114. | M17.5 |
+| 29 Dec 2026 | M17.5 | ResNet 49.0% pooled across held-out scene families. Keep offline. | M17.6 |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.

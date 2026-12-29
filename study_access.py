@@ -293,9 +293,60 @@ def evaluate():
     save("evaluation.json", result)
 
 
+def scene_family(row):
+    # Keep all gravel variants and both passage identifiers together.
+    return row["scene"].split("_")[1]
+
+
+def sensitivity():
+    rows = metadata()["train"]
+    values = load_features(rows, "train")
+    y = labels(rows)
+    videos = np.array([r["source_video"] for r in rows])
+    families = np.array([scene_family(r) for r in rows])
+    result = {}
+    for method, x in values.items():
+        calls = np.zeros(len(rows), dtype=bool)
+        details = {}
+        for name in np.unique(families):
+            hold = families == name
+            train = ~hold
+            score = held_out(x[train], y[train], videos[train])
+            threshold = choose(y[train], score)
+            beta, bias = ridge(x[train], y[train])
+            calls[hold] = classify(x[hold] @ beta + bias, threshold)
+            details[str(name)] = dict(threshold=threshold, **metrics(y[hold], calls[hold]))
+        result[method] = dict(pooled=metrics(y, calls), families=details)
+    save("sensitivity.json", result)
+
+
+def predict(path):
+    from PIL import Image, ImageOps
+    with Image.open(path) as source:
+        rgb = np.asarray(ImageOps.exif_transpose(source).convert("RGB"))
+    frame = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_AREA)
+    recipe, models = locked_model()
+    method = recipe["selected"]
+    beta, bias = models[method]
+    threshold = recipe["training"][method]["threshold"]
+    score = descriptors(frame[None])[method].astype(np.float64) @ beta + bias
+    if not np.isfinite(score).all():
+        raise ValueError("Invalid score")
+    return dict(visual_label="clear" if classify(score, threshold)[0] else "constrained",
+                score=float(score[0]), threshold=threshold, descriptor=method,
+                scope="Offline visual label only. No physical clearance assessment.")
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {name: globals()[name] for name in ["audit","extract","fit","evaluate"]}
-    parser.add_argument("action", nargs="?", choices=actions, default="audit")
-    actions[parser.parse_args().action]()
+    actions = {name: globals()[name] for name in ["audit","extract","fit","evaluate","sensitivity"]}
+    parser.add_argument("action", nargs="?", choices=actions)
+    parser.add_argument("--photo")
+    args = parser.parse_args()
+    if args.photo and args.action:
+        parser.error("Use --photo alone")
+    if args.photo:
+        print(json.dumps(predict(args.photo), indent=2))
+    else:
+        actions[args.action or "audit"]()
