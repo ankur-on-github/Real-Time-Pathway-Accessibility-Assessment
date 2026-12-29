@@ -1,0 +1,51 @@
+{
+  "device": "cuda",
+  "train": {
+    "shape": {
+      "hog": [
+        571,
+        1152
+      ],
+      "resnet": [
+        571,
+        512
+      ]
+    },
+    "repeat_max": {
+      "hog": 0.0,
+      "resnet": 0.0
+    }
+  },
+  "val": {
+    "shape": {
+      "hog": [
+        99,
+        1152
+      ],
+      "resnet": [
+        99,
+        512
+      ]
+    },
+    "repeat_max": {
+      "hog": 0.0,
+      "resnet": 0.0
+    }
+  },
+  "test": {
+    "shape": {
+      "hog": [
+        143,
+        1152
+      ],
+      "resnet": [
+        143,
+        512
+      ]
+    },
+    "repeat_max": {
+      "hog": 0.0,
+      "resnet": 0.0
+    }
+  }
+}

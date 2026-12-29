@@ -1,0 +1,100 @@
+{
+  "single": {
+    "frames": 1,
+    "device": "cuda",
+    "epoch": 6,
+    "metric_clearance": null,
+    "first_ms": 273.42,
+    "median_after_first_ms": null
+  },
+  "sequence": {
+    "frames": 29,
+    "device": "cuda",
+    "epoch": 6,
+    "metric_clearance": null,
+    "first_ms": 5.72,
+    "median_after_first_ms": 4.73
+  },
+  "paired": [
+    {
+      "change_only": "passable",
+      "change_only_cm": 180.0,
+      "scene": "Empty",
+      "original": "passable",
+      "summed": "passable",
+      "fused": "uncertain",
+      "original_cm": 180.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "passable",
+      "change_only_cm": 120.0,
+      "scene": "Edge box",
+      "original": "passable",
+      "summed": "passable",
+      "fused": "uncertain",
+      "original_cm": 120.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "blocked",
+      "change_only_cm": 55.0,
+      "scene": "Centre box",
+      "original": "blocked",
+      "summed": "passable",
+      "fused": "blocked",
+      "original_cm": 55.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "uncertain",
+      "change_only_cm": 50.0,
+      "scene": "Hidden patch",
+      "original": "uncertain",
+      "summed": "passable",
+      "fused": "uncertain",
+      "original_cm": 50.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "uncertain",
+      "change_only_cm": 50.0,
+      "scene": "Shadow",
+      "original": "uncertain",
+      "summed": "passable",
+      "fused": "uncertain",
+      "original_cm": 50.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "uncertain",
+      "change_only_cm": 80.0,
+      "scene": "Gap 85 cm",
+      "original": "uncertain",
+      "summed": "uncertain",
+      "fused": "uncertain",
+      "original_cm": 80.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "uncertain",
+      "change_only_cm": 90.0,
+      "scene": "Gap 90 cm",
+      "original": "uncertain",
+      "summed": "uncertain",
+      "fused": "uncertain",
+      "original_cm": 90.0,
+      "fused_cm": 0.0
+    },
+    {
+      "change_only": "uncertain",
+      "change_only_cm": 95.0,
+      "scene": "Gap 95 cm",
+      "original": "uncertain",
+      "summed": "uncertain",
+      "fused": "uncertain",
+      "original_cm": 95.0,
+      "fused_cm": 0.0
+    }
+  ]
+}

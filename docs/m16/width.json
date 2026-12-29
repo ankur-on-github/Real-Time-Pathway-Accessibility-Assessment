@@ -1,0 +1,136 @@
+{
+  "evaluation": 344,
+  "common": 230,
+  "raw": {
+    "available": {
+      "n": 272,
+      "mae_m": 0.93550057551412,
+      "rmse_m": 1.2430946985513127,
+      "bias_m": -0.415238736389281,
+      "within_3cm": 8
+    },
+    "matched": {
+      "n": 230,
+      "mae_m": 0.8563320268360841,
+      "rmse_m": 1.163323169668698,
+      "bias_m": -0.5799069923658173,
+      "within_3cm": 7
+    },
+    "calibration": 46,
+    "radius_m": 2.7267592962146114,
+    "decisions": {
+      "80": {
+        "n": 344,
+        "available": 272,
+        "hits": 264,
+        "actual_below": 0,
+        "above": 52,
+        "below": 0,
+        "uncertain": 220,
+        "missing": 72,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 272,
+        "hits": 264,
+        "actual_below": 0,
+        "above": 45,
+        "below": 0,
+        "uncertain": 227,
+        "missing": 72,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  },
+  "fused": {
+    "available": {
+      "n": 272,
+      "mae_m": 0.9315089534145983,
+      "rmse_m": 1.2396637484122133,
+      "bias_m": -0.4236089221522153,
+      "within_3cm": 8
+    },
+    "matched": {
+      "n": 230,
+      "mae_m": 0.8563709737192048,
+      "rmse_m": 1.1621371791709905,
+      "bias_m": -0.5824428231078905,
+      "within_3cm": 7
+    },
+    "calibration": 46,
+    "radius_m": 2.7267592962146114,
+    "decisions": {
+      "80": {
+        "n": 344,
+        "available": 272,
+        "hits": 264,
+        "actual_below": 0,
+        "above": 50,
+        "below": 0,
+        "uncertain": 222,
+        "missing": 72,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 272,
+        "hits": 264,
+        "actual_below": 0,
+        "above": 43,
+        "below": 0,
+        "uncertain": 229,
+        "missing": 72,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  },
+  "interior": {
+    "available": {
+      "n": 230,
+      "mae_m": 0.8791211580778542,
+      "rmse_m": 1.1953652344998449,
+      "bias_m": -0.6041172652043537,
+      "within_3cm": 8
+    },
+    "matched": {
+      "n": 230,
+      "mae_m": 0.8791211580778542,
+      "rmse_m": 1.1953652344998449,
+      "bias_m": -0.6041172652043537,
+      "within_3cm": 8
+    },
+    "calibration": 39,
+    "radius_m": 2.7244443916331225,
+    "decisions": {
+      "80": {
+        "n": 344,
+        "available": 230,
+        "hits": 224,
+        "actual_below": 0,
+        "above": 24,
+        "below": 0,
+        "uncertain": 206,
+        "missing": 114,
+        "false_above": 0,
+        "false_below": 0
+      },
+      "90": {
+        "n": 344,
+        "available": 230,
+        "hits": 224,
+        "actual_below": 0,
+        "above": 20,
+        "below": 0,
+        "uncertain": 210,
+        "missing": 114,
+        "false_above": 0,
+        "false_below": 0
+      }
+    }
+  }
+}

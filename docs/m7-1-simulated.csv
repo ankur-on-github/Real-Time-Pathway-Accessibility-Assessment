@@ -1,0 +1,11 @@
+scene,cm_per_cell,width_cm,margin_per_side_cm,required_cm,status,widest_confirmed_cm,min_row_total_cm
+Empty,5,70,10,90,passable,180.0,180
+Empty,1,70,10,90,passable,180.0,180
+Edge box,5,70,10,90,passable,120.0,120
+Edge box,1,70,10,90,passable,120.0,120
+Centre box,5,70,10,90,blocked,55.0,110
+Centre box,1,70,10,90,blocked,56.0,111
+Hidden patch,5,70,10,90,uncertain,50.0,100
+Hidden patch,1,70,10,90,uncertain,51.0,102
+Shadow,5,70,10,90,uncertain,50.0,100
+Shadow,1,70,10,90,uncertain,51.0,101

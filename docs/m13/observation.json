@@ -1,0 +1,32 @@
+{
+  "mobile": {
+    "images": 143,
+    "videos": 4,
+    "pairs": 139,
+    "device": "cuda",
+    "single": {
+      "iou": 0.9343373642930715,
+      "precision": 0.960515119466412,
+      "recall": 0.9716575297135401,
+      "false_positive_pixels": 94754
+    },
+    "agreement": {
+      "iou": 0.8912151096019346,
+      "precision": 0.9731927127931135,
+      "recall": 0.9136443058971814,
+      "false_positive_pixels": 59702
+    }
+  },
+  "simulation": {
+    "single": {
+      "definite": 80,
+      "false_clear": 0,
+      "false_block": 0
+    },
+    "pair": {
+      "definite": 88,
+      "false_clear": 0,
+      "false_block": 0
+    }
+  }
+}

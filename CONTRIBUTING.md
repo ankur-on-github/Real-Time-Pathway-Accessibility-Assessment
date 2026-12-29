@@ -4,19 +4,19 @@ Anyone can pick up a ready task. Code, measurements, test cases, dataset checks,
 
 ## Pick a task and coordinate
 
-1. Check the [planner and session log](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/blob/feature/dataset-ai/docs/roadmap.md), [issues](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/issues) and open pull requests first.
+1. Check the [planner and session log](docs/roadmap.md), [issues](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/issues) and open pull requests first.
 2. Open or claim an issue with the task ID, scope, files or scene IDs, base branch and a check for success. One person coordinates each issue. Others can join or take a separate part. Agree on shared interfaces before editing.
 3. If you pause, leave the branch and commit, checks completed, blockers and next action. Release the task if someone else can continue. There are no permanent roles or daily commit quotas.
 
 ## Branch and commit
 
-Use `main` for independent changes. The integrated prototype currently lives on `feature/dataset-ai`. Start dependent work there and target that same branch for review. Check the planner for a newer base before starting. External contributors can work from a fork using the project remote as the base.
+Start work from the latest `origin/main` and target `main` for review. Check the planner for the current task. External contributors can work from a fork using the project remote as the base.
 
 For example, a collaborator fixing issue 42 on the prototype would run these commands.
 
 ```bash
 git fetch origin
-git switch -c fix/42-clear-stale-route origin/feature/dataset-ai
+git switch -c fix/42-clear-stale-route origin/main
 git config --get user.name
 git config --get user.email
 ```

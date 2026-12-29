@@ -1,0 +1,288 @@
+{
+  "val": {
+    "m16": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "false_clear": 21,
+      "false_constrained": 0,
+      "balanced_accuracy": 0.8820224719101124,
+      "auc": 0.8820224719101123,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 29,
+          "clear": 0,
+          "constrained": 29,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 34,
+          "clear": 0,
+          "constrained": 34,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gravel_path_low_object",
+          "n": 36,
+          "clear": 10,
+          "constrained": 26,
+          "correct_clear": 10,
+          "false_clear": 21,
+          "false_constrained": 0,
+          "balanced_accuracy": 0.5961538461538461
+        }
+      ]
+    },
+    "hog": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "false_clear": 10,
+      "false_constrained": 0,
+      "balanced_accuracy": 0.9438202247191011,
+      "auc": 0.9348314606741573,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 29,
+          "clear": 0,
+          "constrained": 29,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 34,
+          "clear": 0,
+          "constrained": 34,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gravel_path_low_object",
+          "n": 36,
+          "clear": 10,
+          "constrained": 26,
+          "correct_clear": 10,
+          "false_clear": 10,
+          "false_constrained": 0,
+          "balanced_accuracy": 0.8076923076923077
+        }
+      ]
+    },
+    "resnet": {
+      "n": 99,
+      "clear": 10,
+      "constrained": 89,
+      "correct_clear": 10,
+      "false_clear": 5,
+      "false_constrained": 0,
+      "balanced_accuracy": 0.9719101123595506,
+      "auc": 1.0,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 29,
+          "clear": 0,
+          "constrained": 29,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 34,
+          "clear": 0,
+          "constrained": 34,
+          "correct_clear": 0,
+          "false_clear": 4,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gravel_path_low_object",
+          "n": 36,
+          "clear": 10,
+          "constrained": 26,
+          "correct_clear": 10,
+          "false_clear": 1,
+          "false_constrained": 0,
+          "balanced_accuracy": 0.9807692307692307
+        }
+      ]
+    }
+  },
+  "test": {
+    "m16": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 0,
+      "false_clear": 18,
+      "false_constrained": 29,
+      "balanced_accuracy": 0.42105263157894735,
+      "auc": 0.3298548094373866,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 38,
+          "clear": 0,
+          "constrained": 38,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 23,
+          "clear": 23,
+          "constrained": 0,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 23,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 36,
+          "clear": 0,
+          "constrained": 36,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gate_area",
+          "n": 46,
+          "clear": 6,
+          "constrained": 40,
+          "correct_clear": 0,
+          "false_clear": 18,
+          "false_constrained": 6,
+          "balanced_accuracy": 0.275
+        }
+      ]
+    },
+    "hog": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 7,
+      "false_clear": 0,
+      "false_constrained": 22,
+      "balanced_accuracy": 0.6206896551724138,
+      "auc": 0.8321234119782214,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 38,
+          "clear": 0,
+          "constrained": 38,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 23,
+          "clear": 23,
+          "constrained": 0,
+          "correct_clear": 1,
+          "false_clear": 0,
+          "false_constrained": 22,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 36,
+          "clear": 0,
+          "constrained": 36,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gate_area",
+          "n": 46,
+          "clear": 6,
+          "constrained": 40,
+          "correct_clear": 6,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": 1.0
+        }
+      ]
+    },
+    "resnet": {
+      "n": 143,
+      "clear": 29,
+      "constrained": 114,
+      "correct_clear": 9,
+      "false_clear": 2,
+      "false_constrained": 20,
+      "balanced_accuracy": 0.646400483968542,
+      "auc": 0.9385964912280702,
+      "videos": [
+        {
+          "scene": "outdoor_passage_1",
+          "n": 38,
+          "clear": 0,
+          "constrained": 38,
+          "correct_clear": 0,
+          "false_clear": 0,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 23,
+          "clear": 23,
+          "constrained": 0,
+          "correct_clear": 3,
+          "false_clear": 0,
+          "false_constrained": 20,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_passage_2",
+          "n": 36,
+          "clear": 0,
+          "constrained": 36,
+          "correct_clear": 0,
+          "false_clear": 1,
+          "false_constrained": 0,
+          "balanced_accuracy": null
+        },
+        {
+          "scene": "outdoor_gate_area",
+          "n": 46,
+          "clear": 6,
+          "constrained": 40,
+          "correct_clear": 6,
+          "false_clear": 1,
+          "false_constrained": 0,
+          "balanced_accuracy": 0.9875
+        }
+      ]
+    }
+  }
+}

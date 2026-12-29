@@ -1,0 +1,4 @@
+-r requirements.txt
+requests>=2.31
+torch>=2.6
+torchvision>=0.21

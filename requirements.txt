@@ -1,2 +1,4 @@
 numpy
-opencv-python
+opencv-python>=4.8,<5
+Pillow>=10.1
+cryptography>=44

@@ -1,0 +1,11 @@
+{
+  "n": 143,
+  "clear": 29,
+  "constrained": 114,
+  "correct_clear": 0,
+  "correct_constrained": 99,
+  "false_clear": 15,
+  "false_constrained": 29,
+  "accuracy": 0.6923076923076923,
+  "balanced_accuracy": 0.4342105263157895
+}

@@ -1,0 +1,88 @@
+{
+  "hog": {
+    "pooled": {
+      "n": 571,
+      "clear": 96,
+      "constrained": 475,
+      "correct_clear": 10,
+      "false_clear": 284,
+      "false_constrained": 86,
+      "balanced_accuracy": 0.25313596491228074
+    },
+    "families": {
+      "gravel": {
+        "threshold": null,
+        "n": 148,
+        "clear": 64,
+        "constrained": 84,
+        "correct_clear": 0,
+        "false_clear": 0,
+        "false_constrained": 64,
+        "balanced_accuracy": 0.5
+      },
+      "passage": {
+        "threshold": 0.20692330774096168,
+        "n": 383,
+        "clear": 24,
+        "constrained": 359,
+        "correct_clear": 5,
+        "false_clear": 252,
+        "false_constrained": 19,
+        "balanced_accuracy": 0.25319173630454966
+      },
+      "wide": {
+        "threshold": 0.2844383110469053,
+        "n": 40,
+        "clear": 8,
+        "constrained": 32,
+        "correct_clear": 5,
+        "false_clear": 32,
+        "false_constrained": 3,
+        "balanced_accuracy": 0.3125
+      }
+    }
+  },
+  "resnet": {
+    "pooled": {
+      "n": 571,
+      "clear": 96,
+      "constrained": 475,
+      "correct_clear": 24,
+      "false_clear": 128,
+      "false_constrained": 72,
+      "balanced_accuracy": 0.49026315789473685
+    },
+    "families": {
+      "gravel": {
+        "threshold": null,
+        "n": 148,
+        "clear": 64,
+        "constrained": 84,
+        "correct_clear": 0,
+        "false_clear": 0,
+        "false_constrained": 64,
+        "balanced_accuracy": 0.5
+      },
+      "passage": {
+        "threshold": 0.33764689915805124,
+        "n": 383,
+        "clear": 24,
+        "constrained": 359,
+        "correct_clear": 24,
+        "false_clear": 128,
+        "false_constrained": 0,
+        "balanced_accuracy": 0.8217270194986073
+      },
+      "wide": {
+        "threshold": 0.3657555325131341,
+        "n": 40,
+        "clear": 8,
+        "constrained": 32,
+        "correct_clear": 0,
+        "false_clear": 0,
+        "false_constrained": 8,
+        "balanced_accuracy": 0.5
+      }
+    }
+  }
+}

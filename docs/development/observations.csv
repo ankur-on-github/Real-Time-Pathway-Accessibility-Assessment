@@ -1,0 +1,11 @@
+scene_id,group,grid,reference,measured_gap_cm,predicted_gap_cm,connected,summed,reason,required_cm,error_cm,connected_cm,summed_cm,connected_low,connected_high,summed_low,summed_high
+Empty,clear,Empty.npy,passable,180,180.0,passable,passable,clearance,90,5,180.0,180,175.0,185.0,175,185
+Edge box,edge,Edge-box.npy,passable,120,120.0,passable,passable,clearance,90,5,120.0,120,115.0,125.0,115,125
+Centre box,split,Centre-box.npy,blocked,60,60.0,blocked,passable,insufficient_width,90,5,55.0,110,50.0,65.0,105,120
+Hidden patch,hidden,Hidden-patch.npy,passable,,,uncertain,passable,hidden_ground,90,5,50.0,100,45.0,185.0,95,185
+Shadow,hidden,Shadow.npy,passable,,,uncertain,passable,hidden_ground,90,5,50.0,100,45.0,185.0,95,185
+Gap 85 cm,limit,Gap-85-cm.npy,blocked,85,85.0,uncertain,uncertain,hidden_and_measurement,90,5,80.0,80,75.0,90.0,75,90
+Gap 90 cm,limit,Gap-90-cm.npy,passable,90,90.0,uncertain,uncertain,measurement,90,5,90.0,90,85.0,95.0,85,95
+Gap 95 cm,limit,Gap-95-cm.npy,passable,95,95.0,uncertain,uncertain,measurement,90,5,95.0,95,90.0,100.0,90,100
+Stagger 40,staggered,Stagger-40.npy,blocked,,,blocked,passable,insufficient_width,90,5,53.15073013305664,110,48.15073013305664,58.15073013305664,105,115
+Stagger 150,staggered,Stagger-150.npy,passable,,,passable,passable,clearance,90,5,110.0,110,105.0,115.0,105,115

@@ -1,0 +1,17 @@
+scene,cm_per_cell,width_cm,margin_per_side_cm,required_cm,status,widest_confirmed_cm,min_row_total_cm,grid_error_cm,extra_error_cm,error_cm,lower_cm,upper_cm,cause
+Empty,5,70,10,90,passable,180.0,180,5,0,5,175.0,185.0,clearance
+Empty,1,70,10,90,passable,180.0,180,1.0,0,1.0,179.0,181.0,clearance
+Edge box,5,70,10,90,passable,120.0,120,5,0,5,115.0,125.0,clearance
+Edge box,1,70,10,90,passable,120.0,120,1.0,0,1.0,119.0,121.0,clearance
+Centre box,5,70,10,90,blocked,55.0,110,5,0,5,50.0,65.0,insufficient_width
+Centre box,1,70,10,90,blocked,56.0,111,1.0,0,1.0,55.0,61.0,insufficient_width
+Hidden patch,5,70,10,90,uncertain,50.0,100,5,0,5,45.0,185.0,hidden_ground
+Hidden patch,1,70,10,90,uncertain,51.0,102,1.0,0,1.0,50.0,181.0,hidden_ground
+Shadow,5,70,10,90,uncertain,50.0,100,5,0,5,45.0,185.0,hidden_ground
+Shadow,1,70,10,90,uncertain,51.0,101,1.0,0,1.0,50.0,181.0,hidden_ground
+Gap 85 cm,5,70,10,90,uncertain,80.0,80,5,0,5,75.0,90.0,hidden_and_measurement
+Gap 85 cm,1,70,10,90,blocked,84.0,84,1.0,0,1.0,83.0,86.0,insufficient_width
+Gap 90 cm,5,70,10,90,uncertain,90.0,90,5,0,5,85.0,95.0,measurement
+Gap 90 cm,1,70,10,90,uncertain,90.0,90,1.0,0,1.0,89.0,91.0,measurement
+Gap 95 cm,5,70,10,90,uncertain,95.0,95,5,0,5,90.0,100.0,measurement
+Gap 95 cm,1,70,10,90,passable,96.0,96,1.0,0,1.0,95.0,97.0,clearance

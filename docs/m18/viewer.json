@@ -1,0 +1,43 @@
+{
+  "seconds": 60,
+  "displayed": 648,
+  "assessments_per_second": 10.8,
+  "queue_ms": {
+    "median": 36.24764999767649,
+    "p95": 75.29881000191381
+  },
+  "alignment_ms": {
+    "median": 2.175450001232093,
+    "p95": 3.4527450021414547
+  },
+  "mapping_ms": {
+    "median": 33.566599999176105,
+    "p95": 40.9336999997322
+  },
+  "route_ms": {
+    "median": 3.2867000008991454,
+    "p95": 6.757964998178067
+  },
+  "render_ms": {
+    "median": 28.507699997135205,
+    "p95": 35.00765999779105
+  },
+  "delay_ms": {
+    "median": 155.62860000136425,
+    "p95": 201.36675999747237
+  },
+  "target_met": true,
+  "startup_s": 0.26418499999999767,
+  "settings": {
+    "width": 70,
+    "margin": 10,
+    "cell": 5,
+    "extra_error": 0,
+    "ai_epoch": null,
+    "simulated": true,
+    "pauses": 0,
+    "final_pause": ""
+  },
+  "diagnostic": false,
+  "expired_before_display": 0
+}

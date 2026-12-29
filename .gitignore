@@ -55,3 +55,18 @@ config/local*.py
 !/data/videos/.gitkeep
 /results/*
 !/results/.gitkeep
+
+# Local pairing material, device identifiers and session evidence
+.pathway-*/
+.android/
+adbkey*
+*.crt
+*.cer
+*.audit
+*.checkpoint
+*.pyz
+*.keystore
+*.jks
+*.pptx
+*.ppt
+*.safetensors

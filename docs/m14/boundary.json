@@ -1,0 +1,22 @@
+{
+  "members_sha256": "577e741e14886e7b2a56c22123334bf89724d4777e1ad85f94b6ffd10e2c2d7a",
+  "mobile": {
+    "device": "cuda",
+    "frames": 143,
+    "raw": {
+      "iou": 0.9343373642930715,
+      "precision": 0.6258213045116995,
+      "recall": 0.6093774162620234,
+      "boundary_f1": 0.6174899037236459
+    },
+    "guided": {
+      "iou": 0.9344615701430727,
+      "precision": 0.6293187844177034,
+      "recall": 0.6112640336498314,
+      "boundary_f1": 0.6201600296447646
+    }
+  },
+  "seoul": 514,
+  "changed_images": 514,
+  "changed_pixels": 157795
+}

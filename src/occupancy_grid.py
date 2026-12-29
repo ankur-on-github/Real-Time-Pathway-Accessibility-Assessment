@@ -1,16 +1,18 @@
-"""Represent observed free, blocked and unknown ground cells."""
+"""Ground masks on a uniform grid. Rows run from entrance to exit."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from numpy import ndarray
+FREE, BLOCKED, UNKNOWN = 0, 1, 2
 
 
-def build_grid(
-    changes: ndarray, visible: ndarray, pathway: ndarray
-) -> ndarray:
-    """Represent observed free, blocked and unknown ground cells."""
-    # TODO: Estimate footprints and preserve unobserved areas as unknown.
-    raise NotImplementedError("occupancy_grid is a planned stage.")
+def build_grid(changes, visible, pathway):
+    """Combine aligned, binary footprint, visibility and pathway masks."""
+    import numpy as np
+
+    masks = [np.asarray(mask) for mask in (changes, visible, pathway)]
+    if any(m.ndim != 2 or not m.size or m.shape != masks[0].shape
+           or not np.isin(m, [0, 1, 255]).all() for m in masks):
+        raise ValueError("Use nonempty binary masks of the same 2D shape.")
+    occupied, seen, inside = (m.astype(bool) for m in masks)
+    return np.where(~inside | occupied, BLOCKED,
+                    np.where(seen, FREE, UNKNOWN)).astype(np.uint8)

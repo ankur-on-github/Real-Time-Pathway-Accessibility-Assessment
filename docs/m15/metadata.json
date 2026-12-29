@@ -1,0 +1,18 @@
+{
+  "mobile": {
+    "images": 994,
+    "orientation": 0,
+    "focal_mm": 0,
+    "equivalent_35mm": 0,
+    "camera_model": 0,
+    "focal_plane_x_resolution": 0
+  },
+  "seoul": {
+    "images": 514,
+    "orientation": 0,
+    "focal_mm": 0,
+    "equivalent_35mm": 0,
+    "camera_model": 0,
+    "focal_plane_x_resolution": 0
+  }
+}
