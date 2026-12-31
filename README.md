@@ -2,6 +2,8 @@
 
 **Computer Vision · VIT Chennai · Project Report**
 
+[Start here](AGENTS.md) · [Antigravity handoff and code index](docs/ANTIGRAVITY_HANDOFF.md)
+
 Ankur Yadav and Rishav Kumar
 
 **[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Open an issue](https://github.com/ankur-on-github/Real-Time-Pathway-Accessibility-Assessment/issues/new/choose)**

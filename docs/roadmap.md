@@ -4,7 +4,7 @@
 
 Computer Vision · Project report
 
-Status checked 29 December 2026 · Integrated branch `main`
+Status checked 31 December 2026 · Integrated branch `main`
 
 > **BCSE306L Review-1** · [Computer Vision research plan](#m12--computer-vision-research) · [Base paper](base-paper.md) · [Literature review](literature-review.md) · [Research gap and methodology](research-gap.md). M5.2 and field validation remain pending.
 
@@ -416,5 +416,7 @@ Either teammate can pick up a ready task. Use its ID in the issue or branch desc
 | 29 Dec 2026 | M21.1 | Decoded 53-second presentation and retained shorter version. | M21.2 |
 | 29 Dec 2026 | M21.2 | 167 tests passed. Clean archive and 212 video frames verified. | M21.3 |
 | 29 Dec 2026 | Integration | Bring completed work through `0656e44` into `main`. | M5.2 and final submission pending |
+| 31 Dec 2026 | Handoff | [Antigravity context and test index](ANTIGRAVITY_HANDOFF.md) · 167 tests passed, 512 route checks matched, signed simulation verified. | M21.3 open. M5.2 deferred. |
+| 31 Dec 2026 | Integration | Merged handoff from 9df88f7 into main. Use main for Antigravity sessions. | M21.3 open. M5.2 deferred. |
 
 Run `./.venv/Scripts/python.exe -m unittest discover -v` from the project root on Windows. For each new entry, record the date, task ID, commit or result path, test outcome, any blocker and the next action.
